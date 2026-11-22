@@ -1,11 +1,11 @@
-/* Renders the static pages at build time and powers their interactive examples. */
+/* Renders the static landing page at build time and powers their interactive examples. */
 (() => {
   const browser = typeof document !== 'undefined';
   const copy = browser ? content : require('./copy.js');
   const story = browser ? stories : require('./stories.js');
   const workspace = browser ? workspacePanel : require('./workspace.js');
-  const routes = ['index.html', 'platform.html', 'approach.html', 'owners.html'];
-  const pageNames = ['home', 'platform', 'journey', 'owners'];
+  const demo = browser ? demoExperience : require('./demo.js');
+  const sections = ['apartment', 'product', 'journey', 'owners'];
   const viewNames = ['today', 'reservations', 'reception', 'operations', 'team', 'automation', 'reporting'];
   const mail = 'mailto:hello@delvane.app';
   const paths = {
@@ -35,25 +35,25 @@
     'M74 71 66 64 72 57',
   ];
   const icon = key => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[key]}"/></svg>`;
-  const link = (label, href, style = 'line') => `<a class="action ${style}" href="${href}"><span>${label}</span>${icon(style === 'primary' ? 'out' : 'arrow')}</a>`;
-  const productLink = (view, record) => `platform.html?view=${viewNames[view]}&amp;record=${record}#product`;
+  const link = (label, href, style = 'line', record = '') => `<a class="action ${style}" href="${href}" ${record}><span>${label}</span>${icon(style === 'primary' ? 'out' : 'arrow')}</a>`;
+  const productRecord = (view, record) => `data-open-view="${view}" data-open-record="${record}"`;
 
   function brand() {
-    return '<a class="brand" href="index.html" aria-label="Delvane AI"><img src="favicon.png" alt="" width="30" height="30"><span>Delvane</span></a>';
+    return '<a class="brand" href="#apartment" aria-label="Delvane AI"><img src="favicon.png" alt="" width="30" height="30"><span>Delvane</span></a>';
   }
 
-  function header(d, t, current, lang) {
-    const navigation = routes.map((route, i) =>
-      `<a href="${route}" ${i === current ? 'aria-current="page"' : ''}>${t.nav[i]}</a>`).join('');
+  function header(d, t, lang) {
+    const navigation = sections.map((section,i) =>
+      `<a href="#${section}" data-nav="${section}" ${i === 0 ? 'aria-current="location"' : ''}>${t.nav[i]}</a>`).join('');
     return `<a class="skip" href="#main">${d.skip}</a>
       <header class="masthead"><div class="wrap headerInner">
         ${brand()}
-        <nav id="navigation" aria-label="${d.menu}">${navigation}<a class="mobileDemo" href="${mail}">${t.demo}${icon('out')}</a></nav>
+        <nav id="navigation" aria-label="${d.menu}">${navigation}<a class="mobileDemo" href="#demo" data-nav="demo">${t.demo}${icon('out')}</a></nav>
         <div class="headerTools"><div class="language">
           ${['hu','en'].map(l => `<button type="button" data-lang="${l}" aria-label="${l === 'hu' ? 'Magyar' : 'English'}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('')}
-        </div><a class="headerDemo" href="${mail}">${t.demo}${icon('out')}</a>
+        </div><a class="headerDemo" href="#demo" data-nav="demo">${t.demo}${icon('out')}</a>
         <button type="button" class="menu" aria-controls="navigation" aria-expanded="false" aria-label="${d.menu}">${icon('menu')}${icon('close')}</button></div>
-      </div></header>`;
+      </div><div class="scrollProgress" aria-hidden="true"></div></header>`;
   }
 
   function apartmentUpdate(t, active) {
@@ -62,13 +62,17 @@
       <strong>${title}</strong><p>${description}</p>`;
   }
 
+  function nextApartmentLabel(t, active) {
+    return active + 1 < t.steps.length ? t.apartmentNext + ' ' + t.steps[active+1][1] : t.replay;
+  }
+
   function home(d, t, active) {
     return `<section class="hero wrap" id="apartment" data-apartment="${active}">
       <div class="heroCopy">
         <p class="heroCategory">${d.eyebrow}</p>
         <h1>${t.hero[0]}<br><em>${t.hero[1]}</em></h1>
         <p class="heroLead">${t.lead}</p>
-        ${link(t.explore, routes[1], 'primary')}
+        ${link(t.explore, '#product', 'primary')}
       </div>
       <figure class="apartment" aria-label="${t.apartmentName}">
         <div class="drawingGrid"></div>
@@ -79,24 +83,28 @@
           </svg>
           ${t.steps.map(([,name,,,glyph], i) => `<button type="button" class="pin" style="--x:${apartmentCoords[i][0]}%;--y:${apartmentCoords[i][1]}%" data-step="${i}" aria-pressed="${i === active}" aria-label="${name}">${icon(glyph)}</button>`).join('')}
         </div>
-        <figcaption id="apartment-update" aria-live="polite">${apartmentUpdate(t, active)}</figcaption>
+        <figcaption>
+          <div id="apartment-update" aria-live="polite">${apartmentUpdate(t, active)}</div>
+          <button class="apartmentNext" type="button" data-apartment-next aria-controls="apartment-update">
+            <span>${nextApartmentLabel(t,active)}</span>${icon('arrow')}
+          </button>
+        </figcaption>
       </figure>
-      <div class="dispatch"><div class="dispatchTitle">${t.cycle}<small>${d.sample}</small></div>
+      <div class="dispatch"><div class="dispatchTitle">${t.cycle}<small>${t.pickEvent} · ${d.sample}</small></div>
         <div class="dispatchSteps" role="group" aria-label="${t.cycle}">
           ${t.steps.map(([time,name,,,glyph], i) => `<button type="button" data-step="${i}" aria-pressed="${i === active}" aria-controls="apartment-update">${icon(glyph)}<span><time>${time}</time><strong>${name}</strong></span></button>`).join('')}
         </div>
       </div>
     </section>
     <section class="handoff">
-      <div class="wrap handoffInner"><div><h2>${t.revealTitle}</h2><p>${t.revealBody}</p>${link(t.follow, routes[2])}</div>
-      <div class="handoffRecords"><div class="handoffTop"><img src="favicon.png" alt="" width="23" height="23"><strong>Delvane Business</strong><small>${d.sample}</small></div>
+      <div class="wrap handoffInner"><div><h2>${t.revealTitle}</h2><p>${t.revealBody}</p>${link(t.follow, '#journey')}</div>
+      <div class="handoffRecords" data-enter="stack"><div class="handoffTop"><img src="favicon.png" alt="" width="23" height="23"><strong>Delvane Business</strong><small>${d.sample}</small></div>
         ${[[1,0],[2,0],[3,2]].map(([v,row]) => {
           const [title, unit, status] = d.rows[v][row];
-          return `<a href="${productLink(v,row)}"><span class="handoffIcon">${icon(viewIcons[v])}</span><span><small>${d.sections[v]} · ${unit}</small><strong>${title}</strong></span><span class="handoffStatus">${status}</span>${icon('out')}</a>`;
+          return `<a href="#product" ${productRecord(v,row)}><span class="handoffIcon">${icon(viewIcons[v])}</span><span><small>${d.sections[v]} · ${unit}</small><strong>${title}</strong></span><span class="handoffStatus">${status}</span>${icon('out')}</a>`;
         }).join('')}
       </div></div>
-    </section>
-    <section class="homeOwner wrap"><blockquote>${t.ownerCases[0][2]}</blockquote><div><p>${t.handover}</p>${link(t.ownerLink, routes[3])}</div></section>`;
+    </section>`;
   }
 
   function metrics(d) {
@@ -117,51 +125,51 @@
   }
 
   function product(d, t, view, selected) {
-    return `<section class="product wrap" id="product">
-      <div class="productIntro"><h1>${t.productTitle}</h1><p>${t.productLead}</p></div>
-      <div class="console">
+    return `<div class="platform"><section class="product wrap" id="product">
+      <div class="productIntro"><h2>${t.productTitle}</h2><p>${t.productLead}</p></div>
+      <div class="console" data-enter="console">
         <div class="consoleBar"><span><img src="favicon.png" width="22" height="22" alt="">${d.property}</span><small>${d.sample}</small></div>
         <div class="consoleBody">
           <aside class="consoleNav"><div class="views" role="group" aria-label="${d.workspace}">
             ${d.sections.map((name,i) => `<button type="button" data-view="${i}" aria-pressed="${view === i}" aria-controls="product-screen">${icon(viewIcons[i])}<span>${name}</span></button>`).join('')}
-          </div><a href="${routes[2]}">${t.follow}${icon('out')}</a></aside>
+          </div><a href="#journey">${t.follow}${icon('out')}</a></aside>
           <div class="screen" id="product-screen">${productScreen(d,t,view,selected)}</div>
         </div>
       </div>
-    </section>`;
+    </section></div>`;
   }
 
   function journeyDetail(t, stage) {
     const [,title,body,time,label,status,view,record] = t.stages[stage];
     const next = stage + 1;
-    return `<div class="journeyReading"><time>${time}</time><h2>${title}</h2><p>${body}</p>
-       <div class="journeyActions">${next < t.stages.length ? `<button class="action primary" type="button" data-next="${next}"><span>${t.next}</span>${icon('arrow')}</button>` : link(t.explore, routes[1], 'primary')}</div></div>
+    return `<div class="journeyReading"><time>${time}</time><h3>${title}</h3><p>${body}</p>
+       <div class="journeyActions">${next < t.stages.length ? `<button class="action primary journeyNext" type="button" data-next="${next}"><span>${t.apartmentNext} ${t.stages[next][0]}</span>${icon('arrow')}</button>` : link(t.explore, '#product', 'primary')}</div></div>
       <div class="journeyReceipt"><span class="receiptIcon">${icon(stageIcons[stage])}</span><div><strong>${label}</strong><small>${status}</small></div>
-       <a href="${productLink(view,record)}" aria-label="${t.record} · ${label}">${icon('out')}</a></div>`;
+       <a href="#product" ${productRecord(view,record)} aria-label="${t.record} · ${label}">${icon('out')}</a></div>`;
   }
 
   function journey(d, t, stage) {
-    return `<section class="journey wrap">
-      <div class="journeyIntro"><div><h1>${t.journey}</h1><p>${t.journeyLead}</p></div>
+    return `<div class="journey"><section class="wrap" id="journey">
+      <div class="journeyIntro"><div><h2>${t.journey}</h2><p>${t.journeyLead}</p></div>
         <div class="journeyGuest"><span class="guestMark">AK</span><div><strong>${d.guest}</strong><small>${d.apartment} · ${d.dates} · ${d.sample}</small></div></div></div>
-      <div class="journeyViewer">
+      <div class="journeyViewer" data-enter="journey">
         <ol class="journeyStages" aria-label="${t.stageLabel}" style="--progress:${stage / (t.stages.length - 1) * 100}%">
           ${t.stages.map(([name],i) => `<li><button type="button" data-stage="${i}" aria-current="${stage === i ? 'step' : 'false'}" aria-controls="journey-detail"><span class="stageIcon">${icon(stageIcons[i])}</span><strong>${name}</strong></button></li>`).join('')}
         </ol>
         <div class="journeyDetail" id="journey-detail" aria-live="polite">${journeyDetail(t,stage)}</div>
       </div>
-    </section>`;
+    </section></div>`;
   }
 
   function ownerDetail(t, current) {
     const [unit,state,title,body,cta,view,record] = t.ownerCases[current];
     return `<div class="ownerMeta"><span>${unit}</span><span><i></i>${state}</span></div>
-      <h2>${title}</h2><p>${body}</p>${link(cta, productLink(view,record))}`;
+      <h3>${title}</h3><p>${body}</p>${link(cta, '#product', 'line', productRecord(view,record))}`;
   }
 
   function owners(d, t, current) {
-    return `<section class="owners wrap"><div class="ownersIntro"><p>${d.date} · 14:00</p><h1>${t.ownerTitle}</h1><p>${t.ownerLead}</p></div>
-      <div class="ownerBoard">
+    return `<div class="owners"><section class="wrap" id="owners"><div class="ownersIntro"><p>${d.date} · 14:00</p><h2>${t.ownerTitle}</h2><p>${t.ownerLead}</p></div>
+      <div class="ownerBoard" data-enter="owners">
         <div class="shiftSchedule"><div class="shiftTitle"><h2>${t.boardTitle}</h2><small>${d.sample}</small></div>
           <div class="shiftScale" aria-hidden="true">${['12:00','14:00','16:00','18:00'].map(time => `<span style="--time:${shiftPosition(time)}">${time}</span>`).join('')}</div>
           <div class="shiftRows">${t.ownerCases.map(([name,state],i) =>
@@ -180,30 +188,23 @@
       <div class="permissionSpread"><h2>${t.controlTitle}</h2><div>
         ${d.controls.map(([title,body],i) => `<article>${icon(['team','ops','report'][i])}<div><h3>${title}</h3><p>${body}</p></div></article>`).join('')}
       </div></div>
-    </section>`;
+    </section></div>`;
   }
 
-  const initial = { apartment: 2, stage: 0, owner: 0, view: 0, selected: -1 };
-  function pageIndex(page) {
-    return Math.max(0,routes.indexOf(page));
+  const initial = { apartment: 0, stage: 0, owner: 0, view: 0, selected: -1 };
+  function meta(lang) {
+    return [copy[lang].eyebrow, story[lang].lead];
   }
 
-  function meta(page, lang) {
-    const i = pageIndex(page);
-    const t = story[lang];
-    return [t.nav[i], [t.lead,t.productLead,t.journeyLead,t.ownerLead][i]];
-  }
-
-  function render(page, lang, state = initial) {
+  function render(lang, state = initial) {
     const d = copy[lang];
     const t = story[lang];
-    const i = pageIndex(page);
-    const bodies = [
-      () => home(d,t,state.apartment), () => product(d,t,state.view,state.selected),
-      () => journey(d,t,state.stage), () => owners(d,t,state.owner),
-    ];
-    return header(d,t,i,lang) + `<main id="main" class="${pageNames[i]}">${bodies[i]()}
-      <section class="closing"><div class="wrap"><h2>${t.close}</h2>${link(t.demo,mail,'primary')}</div></section>
+    return header(d,t,lang) + `<main id="main">
+      ${home(d,t,state.apartment)}
+      ${product(d,t,state.view,state.selected)}
+      ${journey(d,t,state.stage)}
+      ${owners(d,t,state.owner)}
+      ${demo.render(lang,icon)}
       </main><footer><div class="wrap">${brand()}<a href="${mail}">hello@delvane.app</a></div></footer>`;
   }
 
@@ -212,8 +213,6 @@
     return;
   }
 
-  const segment = location.pathname.split('/').filter(Boolean).pop() || 'index.html';
-  const page = segment.endsWith('.html') ? segment : segment + '.html';
   const state = { ...initial };
   let lang = 'hu';
   let inboxQuery = '';
@@ -223,7 +222,7 @@
 
   const routeQuery = new URLSearchParams(location.search);
   const linkedView = viewNames.indexOf(routeQuery.get('view'));
-  if (page === routes[1] && linkedView >= 0) {
+  if (linkedView >= 0) {
     state.view = linkedView;
     const record = routeQuery.get('record');
     if (record !== null && /^\d$/.test(record) && copy.hu.rows[linkedView][Number(record)]) {
@@ -233,9 +232,9 @@
 
   function redraw() {
     document.documentElement.lang = lang;
-    document.title = 'Delvane AI — ' + meta(page,lang)[0];
-    document.querySelector('meta[name="description"]').content = meta(page,lang)[1];
-    document.body.innerHTML = render(page,lang,state);
+    document.title = 'Delvane AI — ' + meta(lang)[0];
+    document.querySelector('meta[name="description"]').content = meta(lang)[1];
+    document.body.innerHTML = render(lang,state);
     filterInbox();
   }
 
@@ -282,27 +281,134 @@
     }
   }
 
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  const heroMotion = window.matchMedia('(min-width: 791px) and (prefers-reduced-motion: no-preference)');
+  let chapterElements;
+  let navLinks;
+  let progressBar;
+  let modelFrame;
+  let scrollFrame = 0;
+  let observer;
+
+  function refreshScroll() {
+    scrollFrame = 0;
+    const current = chapterElements.findLastIndex(section => section.getBoundingClientRect().top <= 155);
+    const available = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.transform = `scaleX(${available > 0 ? Math.min(1,Math.max(0,window.scrollY/available)) : 0})`;
+    const active = chapterElements[Math.max(0,current)].id;
+    for (const link of navLinks) {
+      if (link.dataset.nav === active) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+    const progress = heroMotion.matches ? Math.min(Math.max(scrollY,0)/530,1) : 0;
+    modelFrame.style.setProperty('--hero-depth',String(progress));
+  }
+
+  function scheduleScroll() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(refreshScroll);
+  }
+
+  function bindSections() {
+    chapterElements = [...sections,'demo'].map(section => document.getElementById(section));
+    navLinks = [...document.querySelectorAll('[data-nav]')];
+    progressBar = document.querySelector('.scrollProgress');
+    modelFrame = document.querySelector('.modelFrame');
+    observer?.disconnect();
+    if (motion.matches && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-entering');
+          observer.unobserve(entry.target);
+        }
+      }, { threshold: .14 });
+      document.querySelectorAll('[data-enter]').forEach(element => observer.observe(element));
+    }
+    scheduleScroll();
+  }
+
+  function showApartment(index) {
+    if (state.apartment === index) return;
+    state.apartment = index;
+    const hero = document.querySelector('.hero');
+    hero.dataset.apartment = String(index);
+    document.querySelector('#apartment-update').innerHTML = apartmentUpdate(story[lang],index);
+    hero.querySelector('.apartmentNext span').textContent = nextApartmentLabel(story[lang],index);
+    for (const control of hero.querySelectorAll('[data-step]')) {
+      control.setAttribute('aria-pressed',String(Number(control.dataset.step) === index));
+    }
+    if (motion.matches) {
+      modelFrame.animate([
+        { scale:.97, rotate:'-1deg' }, { scale:1.045, rotate:'.5deg', offset:.45 },
+        { scale:1, rotate:'0deg' },
+      ], { duration:650, easing:'cubic-bezier(.2,.72,.28,1)' });
+      hero.querySelector('.apartmentNext .icon').animate([
+        { transform:'translateX(-7px)' }, { transform:'translateX(4px)' }, { transform:'none' },
+      ], { duration:530, easing:'ease-out' });
+      hero.querySelector('.pin[aria-pressed="true"]').animate([
+        { boxShadow:'0 0 0 3px #f8db5499' }, { boxShadow:'0 0 0 37px #f8db5400' },
+      ], { duration:820, easing:'ease-out' });
+    }
+  }
+
+  function openProductRecord(view, record) {
+    state.view = Number(view);
+    state.selected = Number(record);
+    inboxQuery = '';
+    for (const item of document.querySelectorAll('[data-view]')) {
+      item.setAttribute('aria-pressed',String(Number(item.dataset.view) === state.view));
+    }
+    document.querySelector('.screen').innerHTML = productScreen(copy[lang],story[lang],state.view,state.selected);
+    filterInbox();
+  }
+
   if (lang === 'en' || linkedView >= 0) redraw();
+  demo.connect(() => lang,icon);
+  bindSections();
+  window.addEventListener('scroll',scheduleScroll,{passive:true});
+  window.addEventListener('resize',scheduleScroll);
+  heroMotion.addEventListener('change',scheduleScroll);
 
   document.addEventListener('click', event => {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (anchor.dataset.openView !== undefined) {
+        openProductRecord(anchor.dataset.openView,anchor.dataset.openRecord);
+        document.querySelector(`[data-record="${anchor.dataset.openRecord}"]`).focus({preventScroll:true});
+      }
+      const menu = document.querySelector('.menu[aria-expanded="true"]');
+      if (menu) {
+        menu.setAttribute('aria-expanded','false');
+        if (anchor.closest('nav')) {
+          const target = document.getElementById(anchor.hash.slice(1));
+          target?.setAttribute('tabindex','-1');
+          target?.focus({preventScroll:true});
+        }
+      }
+      return;
+    }
     const button = event.target.closest('button');
     if (!button) return;
     const { lang: nextLang, step, stage, next, case: owner, view, record, booking } = button.dataset;
     if (nextLang && nextLang !== lang) {
+      const current = chapterElements.findLastIndex(section => section.getBoundingClientRect().top <= 155);
+      const position = current >= 0 ? chapterElements[current].getBoundingClientRect().top : 0;
       lang = nextLang;
       try { localStorage.setItem('delvane-ai-language',lang); } catch {}
       redraw();
+      bindSections();
+      if (current >= 0) window.scrollBy({ top:chapterElements[current].getBoundingClientRect().top - position, behavior:'instant' });
       document.querySelector(`[data-lang="${lang}"]`).focus({preventScroll:true});
     } else if (button.classList.contains('menu')) {
       button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded') !== 'true'));
-    } else if (step !== undefined && Number(step) !== state.apartment) {
-      state.apartment = Number(step);
-      document.querySelector('.hero').dataset.apartment = step;
-      document.querySelector('figcaption').innerHTML = apartmentUpdate(story[lang],state.apartment);
-      for (const control of document.querySelectorAll('[data-step]')) control.setAttribute('aria-pressed',String(control.dataset.step === step));
+    } else if (button.hasAttribute('data-apartment-next')) {
+      showApartment((state.apartment + 1) % story[lang].steps.length);
+    } else if (step !== undefined) {
+      showApartment(Number(step));
     } else if (stage !== undefined || next !== undefined) {
-      const current = showStage(Number(stage ?? next));
-      if (next !== undefined) current.focus();
+      showStage(Number(stage ?? next));
+      if (next !== undefined) document.querySelector('.journeyActions .action').focus({preventScroll:true});
     } else if (owner !== undefined && Number(owner) !== state.owner) {
       state.owner = Number(owner);
       for (const item of document.querySelectorAll('[data-case]')) item.setAttribute('aria-pressed',String(item === button));

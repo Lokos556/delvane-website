@@ -8,6 +8,9 @@ const stories = {
     apartmentName: 'Duna apartman',
     apartmentAlt: 'A Duna apartman izometrikus metszete hálóval, nappalival és konyhával',
     cycle: 'Az apartman eseményei',
+    pickEvent: 'Válassz eseményt',
+    apartmentNext: 'Következő:',
+    replay: 'Újrakezdés',
     steps: [
       ['09:42', 'Foglalás', 'Megérkezett a foglalás.', 'Anna Kovács három éjszakára foglalt a saját weboldalon. A naptár frissült.', 'calendar'],
       ['10:08', 'Vendégadatok', 'A vendég adatai rendben.', 'Anna megkapta az érkezési linket, és megadta a bejelentkezéshez szükséges adatokat.', 'report'],
@@ -60,6 +63,9 @@ const stories = {
     apartmentName: 'Danube apartment',
     apartmentAlt: 'Isometric cutaway of the Danube apartment with a bedroom, lounge and kitchen',
     cycle: 'Apartment activity',
+    pickEvent: 'Choose an event',
+    apartmentNext: 'Next:',
+    replay: 'Start over',
     steps: [
       ['09:42', 'Reservation', 'A stay is confirmed.', 'Anna Kovács booked three nights on the property’s website. The calendar is up to date.', 'calendar'],
       ['10:08', 'Guest details', 'Guest details are in.', 'The arrival link went to Anna, who supplied the details for check-in.', 'report'],
