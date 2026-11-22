@@ -1,51 +1,112 @@
+/* Bilingual product demo content. All records are fictional. */
 const content = {
-hu: {
- nav:['Rendszer','Működés','Tulajdonosoknak'], contact:'Bemutatót kérek', explore:'A rendszer bemutatása', menu:'Menü', skip:'Ugrás a tartalomhoz',
- hero:['Az apartmanod','önállóan működik.'], lead:'A Delvane összehangolja a foglalásokat, a vendégekkel folytatott levelezést és a helyszíni munkát. Te döntöd el, mikor van szükség rád.',
- eyebrow:'Autonóm apartmanüzemeltetés', plan:'Apartman · alaprajz', unit:'Duna apartman', ready:'Érkezésre kész', clean:'Takarítás kész', incoming:'Következő érkezés', plate:'Térbeli nézet', status:'Mai események', signal:['Foglalás beérkezett','Vendégadatok rögzítve','Apartman előkészítve'],
- intro:'Egy foglalásból egy egész munkanap következik.', introBody:'A Delvane ugyanahhoz a foglaláshoz kapcsolja a vendég üzeneteit, a csapat feladatait és a szükséges adminisztrációt. Mindenki tudja, mi következik.',
- productTitle:'Az irányítás egy helyen.', productLead:'Nézz körül a Delvane Business felületén. Válassz munkaterületet, majd nyiss meg egy tételt a részletekért.', productLabel:'Termékbemutató', sample:'Mintaadatok', workspace:'Munkaterület', property:'Duna apartmanok', all:'Összes apartman', detail:'Részletek', close:'Bezárás', today:'Mai áttekintés', date:'Június 12., péntek', stats:['Érkezés','Távozás','Nyitott feladat'], activity:'Mai események', field:['Egység','Állapot'], sections:['Ma','Foglalások','Recepció','Üzemeltetés','Csapat','Automatizálás','Adatszolgáltatás'],
- sub:['A mai érkezések és a következő teendők.','Közvetlen és közvetítőn keresztül érkezett foglalások.','A vendégek és a helyszíni csapat üzenetei.','Takarítás, javítás és feladatátadás.','Munkakörök és hozzáférések apartmanonként.','Szabályok a foglalás teljes életciklusára.','Az adatszolgáltatás és a számlázás állapota.'],
- rows:[
- [['Önálló bejelentkezés','Duna 02','Kész','A vendég megadta az érkezéshez szükséges adatokat.'],['Takarítás átadása','Duna 04','Folyamatban','A feladatot a takarító átvette. Az apartman állapota a munka lezárásakor frissül.'],['Esti érkezés','Duna 01','18:30','Közvetlen foglalás két főre. Az érkezési tájékoztató elküldve.']],
- [['Anna Kovács','Duna 02','Saját weboldal','Június 12–15. · 2 vendég · Az érkezési adatok rendelkezésre állnak.'],['Milan Weber','Duna 04','Booking.com','Június 12–14. · 2 vendég · A takarítás folyamatban van.'],['Emma Rossi','Duna 01','Airbnb','Június 12–16. · 1 vendég · Várható érkezés 18:30.']],
- [['Anna Kovács','Duna 02','Megválaszolva','„Hol találom a bejáratot?” A vendég megkapta az apartmanhoz tartozó útbaigazítást.'],['Takarítócsapat','Duna 04','Belső üzenet','„Átvettük a feladatot. A lakás 14 órára készen áll.”'],['Emma Rossi','Duna 01','Jóváhagyásra vár','A vendég késői kijelentkezést kér. A választervezet tulajdonosi jóváhagyásra vár.']],
- [['Ágyneműcsere','Duna 04','Folyamatban','Felelős: Júlia · Határidő: 14:00 · A következő vendég délután érkezik.'],['Csaptelep javítása','Duna 01','Kiosztva','Felelős: Márk · A javítást az érkezés előtt kell elvégezni.'],['Érkezés előtti ellenőrzés','Duna 02','Kész','A takarító ellenőrizte a lakást és lezárta a feladatlistát.']],
- [['Júlia Nagy','Duna 04','Takarítás','A saját beosztását és a rá kiosztott takarítási feladatokat látja.'],['Márk Tóth','Duna 01','Karbantartás','Hozzáfér a kiosztott hibajegyekhez és frissítheti azok állapotát.'],['Anna Kiss','Duna 02','Tulajdonos','Kezeli a hozzáféréseket, a szabályokat és a jóváhagyásokat.']],
- [['Érkezési tájékoztató','Foglalás','Aktív','Visszaigazolt foglalás után a rendszer elküldi az érkezéshez szükséges tudnivalókat.'],['Takarítás kiosztása','Távozás','Aktív','Kijelentkezéskor a rendszer feladatot hoz létre a takarítócsapatnak.'],['Késői kijelentkezés','Vendégkérés','Jóváhagyással','A rendszer előkészíti a választ. A kivételről a tulajdonos dönt.']],
- [['NTAK','Napi zárás','Ellenőrzésre kész','A napi adatok előkészítve. A hiányzó tételek a zárás előtt áttekinthetők.'],['VIZA','Vendégadatok','Adatpótlás','Egy érkezéshez még hiányzik egy okmányadat.'],['Számlázás','Duna 02','Előkészítve','A foglaláshoz tartozó számlázási adatok és az idegenforgalmi adó tételei áttekinthetők.']]
- ],
- flowTitle:'A foglalástól a napi zárásig.', flowLead:'Egy tartózkodás útja a Delvane rendszerében.', flowLabel:'Működés', flow:[
- ['Beérkezik a foglalás','A saját weboldal, a Booking.com, az Airbnb és a Szallas.hu foglalásai közös naptárba kerülnek.'],
- ['A vendég felkészül az érkezésre','A Delvane elküldi a tudnivalókat és az adatbekérő hivatkozást. A recepción látható, ha valami hiányzik.'],
- ['A lakás készen áll','A takarító megkapja a feladatlistát, a karbantartó a hibajegyet. A vendég önállóan jelentkezhet be.'],
- ['Távozás után indul a következő kör','Az önálló kijelentkezés után követhető a takarítás, a számlázás, az adózási tételek és az adatszolgáltatás állapota.']],
- ownerTitle:'A szabályokat te adod.',ownerLead:'Határozd meg, mit intézhet a Delvane önállóan, és mely döntésekhez kéred a csapat jóváhagyását.',ownerLabel:'Tulajdonosi kontroll', controls:[['Jogosultságok','A takarító a saját beosztását látja. A karbantartó a rá kiosztott hibákat kezeli.'],['Jóváhagyások','A megszokott feladatok automatikusan futnak. A rendkívüli kérések a megfelelő emberhez kerülnek.'],['Eseménynapló','Foglalásonként visszakövetheted az üzeneteket, a feladatátadásokat és az adminisztráció állapotát.']],
- final:'Nézd meg a saját apartmanodra szabva.',finalBody:'Beszéljük át, hogyan működhet a Delvane a te szálláshelyeden.', more:'A teljes folyamat', ownerLink:'Tulajdonosi lehetőségek', contactLabel:'Kapcsolat', top:'Vissza az oldal tetejére'
-},
-en: {
- nav:['Platform','How it works','For owners'],contact:'Book a demo',explore:'Explore the platform',menu:'Menu',skip:'Skip to content',
- hero:['Apartments on','autopilot.'],lead:'Delvane runs reservations, guest messages and on-site work as one operation. You set the rules and step in when a decision needs you.',
- eyebrow:'Autonomous apartment operations',plan:'Apartment · floor plan',unit:'Danube apartment',ready:'Ready for arrival',clean:'Cleaning complete',incoming:'Next arrival',plate:'Spatial view',status:'Activity today',signal:['Reservation received','Guest details collected','Apartment ready'],
- intro:'A booking sets a whole operation in motion.',introBody:'Delvane ties every message, handover and administrative task to the stay that triggered it. Your team works from the same record, from the first confirmation to the final invoice.',
- productTitle:'Inside the control room.',productLead:'Explore Delvane Business. Choose a workspace and open a record to see the details behind it.',productLabel:'Product tour',sample:'Sample data',workspace:'Workspace',property:'Danube apartments',all:'All apartments',detail:'Details',close:'Close',today:'Today at a glance',date:'Friday, 12 June',stats:['Arrivals','Departures','Open tasks'],activity:'Today’s activity',field:['Unit','Status'],sections:['Today','Reservations','Reception','Operations','Team','Automation','Reporting'],
- sub:['Arrivals and work in progress across your apartments.','Direct and channel bookings in one calendar.','Guest correspondence and team conversations.','Cleaning assignments, repairs and handovers.','Staff roles and property access.','Operating rules across the lifetime of a stay.','Reporting readiness and billing checks.'],
- rows:[
- [['Self check-in','Danube 02','Complete','The guest has supplied the details needed for arrival.'],['Cleaning handover','Danube 04','In progress','The cleaner accepted the assignment. Completing the checklist updates the apartment’s readiness.'],['Evening arrival','Danube 01','18:30','A direct booking for two. Arrival instructions have been delivered.']],
- [['Anna Kovács','Danube 02','Direct website','12–15 June · 2 guests · Arrival details received.'],['Milan Weber','Danube 04','Booking.com','12–14 June · 2 guests · Turnover in progress.'],['Emma Rossi','Danube 01','Airbnb','12–16 June · 1 guest · Expected at 18:30.']],
- [['Anna Kovács','Danube 02','Answered','“Where is the entrance?” The guest received directions specific to this apartment.'],['Cleaning team','Danube 04','Internal','“We have the assignment. The apartment will be ready by 14:00.”'],['Emma Rossi','Danube 01','Needs approval','The guest requested late checkout. A draft response is waiting for the owner.']],
- [['Linen change','Danube 04','In progress','Assigned to Júlia · Due at 14:00 · Next arrival this afternoon.'],['Tap repair','Danube 01','Assigned','Assigned to Márk · Repair scheduled before the next guest arrives.'],['Arrival inspection','Danube 02','Complete','The cleaner checked the apartment and signed off the turnover checklist.']],
- [['Júlia Nagy','Danube 04','Cleaning','Can view her schedule and manage the cleaning tasks assigned to her.'],['Márk Tóth','Danube 01','Maintenance','Can open assigned repair tickets and update their status.'],['Anna Kiss','Danube 02','Owner','Manages team access, operating rules and approvals.']],
- [['Arrival instructions','Reservation','Enabled','A confirmed reservation triggers an apartment-specific arrival message.'],['Cleaning assignment','Departure','Enabled','Checkout creates a turnover task for the cleaning team.'],['Late checkout','Guest request','Approval required','Delvane drafts the reply and routes the exception to the owner.']],
- [['NTAK','Daily close','Ready to review','Daily records are prepared for review, with missing items surfaced before closing.'],['VIZA','Guest records','Details missing','One arrival still needs a document detail.'],['Invoicing','Danube 02','Prepared','Review billing details and local tourism tax items linked to the stay.']]
- ],
- flowTitle:'From booking to daily close.',flowLead:'Follow a single stay through the system.',flowLabel:'Operating sequence',flow:[
- ['A reservation lands','Bookings from your website, Booking.com, Airbnb and Szallas.hu share one calendar.'],
- ['The guest gets the details','Delvane sends arrival instructions and a link for guest details. Reception can see what still needs attention.'],
- ['The apartment is ready','Cleaners receive a checklist, maintenance receives repair tickets, and the guest can check in independently.'],
- ['Checkout starts the next turnover','Track cleaning after self checkout, prepare invoices and tax items, and review the stay’s reporting status.']],
- ownerTitle:'Your rules run the operation.',ownerLead:'Choose what Delvane handles independently and where your team signs off. Every exception has an owner.',ownerLabel:'Owner control',controls:[['Access by role','Cleaners see their schedules. Maintenance staff work from the repair tickets assigned to them.'],['Approval rules','Routine work moves automatically. Exceptions reach the person authorised to decide.'],['Activity history','Trace guest messages, staff handovers and administrative checks back to the reservation.']],
- final:'See it run your apartments.',finalBody:'Walk through a working day with Delvane, using your setup as the starting point.',more:'Follow a stay',ownerLink:'Explore owner controls',contactLabel:'Contact',top:'Back to top'
-}}
-if (typeof module !== 'undefined') module.exports = content;
-
+  hu: {
+    apartment: "Duna 02",
+    guest: "Anna Kovács",
+    dates: "Jún. 12–15.",
+    menu: "Menü",
+    skip: "Ugrás a tartalomhoz",
+    eyebrow: "Autonóm apartmanüzemeltetés",
+    sample: "Mintaadatok",
+    workspace: "Munkaterület",
+    property: "Duna apartmanok",
+    today: "Mai áttekintés",
+    date: "Június 12., péntek",
+    stats: ["Érkezés","Távozás","Nyitott feladat"],
+    sections: ["Ma","Foglalások","Recepció","Üzemeltetés","Csapat","Automatizálás","Adatszolgáltatás"],
+    sub: ["A mai érkezések és a következő teendők.","Közvetlen és közvetítőn keresztül érkezett foglalások.","A vendégek és a helyszíni csapat üzenetei.","Takarítás, javítás és feladatátadás.","Munkakörök és hozzáférések apartmanonként.","Szabályok a foglalás teljes életciklusára.","Az adatszolgáltatás és a számlázás állapota."],
+    rows: [
+      [
+        ["Önálló bejelentkezés","Duna 02","Kész","A vendég megadta az érkezéshez szükséges adatokat."],
+        ["Takarítás átadása","Duna 04","Folyamatban","A feladatot a takarító átvette. Az apartman állapota a munka lezárásakor frissül."],
+        ["Esti érkezés","Duna 01","18:30","Airbnb-foglalás egy főre. Az érkezési tájékoztató elküldve."]
+      ],
+      [
+        ["Anna Kovács","Duna 02","Saját weboldal","Június 12–15. · 2 vendég · Az érkezési adatok rendelkezésre állnak."],
+        ["Milan Weber","Duna 04","Booking.com","Június 12–14. · 2 vendég · A takarítás folyamatban van."],
+        ["Emma Rossi","Duna 01","Airbnb","Június 12–16. · 1 vendég · Várható érkezés 18:30."]
+      ],
+      [
+        ["Anna Kovács","Duna 02","Megválaszolva","„Hol találom a bejáratot?” A vendég megkapta az apartmanhoz tartozó útbaigazítást."],
+        ["Takarítócsapat","Duna 04","Belső üzenet","„Átvettük a feladatot. A lakás 14 órára készen áll.”"],
+        ["Emma Rossi","Duna 01","Jóváhagyásra vár","A vendég késői kijelentkezést kér. A választervezet tulajdonosi jóváhagyásra vár."]
+      ],
+      [
+        ["Ágyneműcsere","Duna 04","Folyamatban","Felelős: Júlia · Határidő: 14:00 · A következő vendég délután érkezik."],
+        ["Csaptelep javítása","Duna 01","Kiosztva","Felelős: Márk · A javítást az érkezés előtt kell elvégezni."],
+        ["Érkezés előtti ellenőrzés","Duna 02","Kész","A takarító ellenőrizte a lakást és lezárta a feladatlistát."]
+      ],
+      [
+        ["Júlia Nagy","Duna 04","Takarítás","A saját beosztását és a rá kiosztott takarítási feladatokat látja."],
+        ["Márk Tóth","Duna 01","Karbantartás","Hozzáfér a kiosztott hibajegyekhez és frissítheti azok állapotát."],
+        ["Anna Kiss","Duna 02","Tulajdonos","Kezeli a hozzáféréseket, a szabályokat és a jóváhagyásokat."]
+      ],
+      [
+        ["Érkezési tájékoztató","Foglalás","Aktív","Visszaigazolt foglalás után a rendszer elküldi az érkezéshez szükséges tudnivalókat."],
+        ["Takarítás kiosztása","Távozás","Aktív","Kijelentkezéskor a rendszer feladatot hoz létre a takarítócsapatnak."],
+        ["Késői kijelentkezés","Vendégkérés","Jóváhagyással","A rendszer előkészíti a választ. A kivételről a tulajdonos dönt."]
+      ],
+      [
+        ["NTAK","Napi zárás","Ellenőrzésre kész","A napi adatok előkészítve. A hiányzó tételek a zárás előtt áttekinthetők."],
+        ["VIZA","Vendégadatok","Adatok rögzítve","Anna bejelentkezéséhez a szükséges vendégadatok rendelkezésre állnak."],
+        ["Számlázás","Duna 02","Előkészítve","A foglaláshoz tartozó számlázási adatok és az idegenforgalmi adó tételei áttekinthetők."]
+      ]
+    ],
+    controls: [["Jogosultságok","A takarító a saját beosztását látja. A karbantartó a rá kiosztott hibákat kezeli."],["Jóváhagyások","A megszokott feladatok automatikusan futnak. A rendkívüli kérések a megfelelő emberhez kerülnek."],["Eseménynapló","Foglalásonként visszakövetheted az üzeneteket, a feladatátadásokat és az adminisztráció állapotát."]]
+  },
+  en: {
+    apartment: "Danube 02",
+    guest: "Anna Kovács",
+    dates: "12–15 Jun",
+    menu: "Menu",
+    skip: "Skip to content",
+    eyebrow: "Autonomous apartment operations",
+    sample: "Sample data",
+    workspace: "Workspace",
+    property: "Danube apartments",
+    today: "Today at a glance",
+    date: "Friday, 12 June",
+    stats: ["Arrivals","Departures","Open tasks"],
+    sections: ["Today","Reservations","Reception","Operations","Team","Automation","Reporting"],
+    sub: ["Arrivals and work in progress across your apartments.","Direct and channel bookings in one calendar.","Guest correspondence and team conversations.","Cleaning assignments, repairs and handovers.","Staff roles and property access.","Operating rules across the lifetime of a stay.","Reporting readiness and billing checks."],
+    rows: [
+      [
+        ["Self check-in","Danube 02","Complete","The guest has supplied the details needed for arrival."],
+        ["Cleaning handover","Danube 04","In progress","The cleaner accepted the assignment. Completing the checklist updates the apartment’s readiness."],
+        ["Evening arrival","Danube 01","18:30","An Airbnb booking for one. Arrival instructions have been delivered."]
+      ],
+      [
+        ["Anna Kovács","Danube 02","Direct website","12–15 June · 2 guests · Arrival details received."],
+        ["Milan Weber","Danube 04","Booking.com","12–14 June · 2 guests · Turnover in progress."],
+        ["Emma Rossi","Danube 01","Airbnb","12–16 June · 1 guest · Expected at 18:30."]
+      ],
+      [
+        ["Anna Kovács","Danube 02","Answered","“Where is the entrance?” The guest received directions specific to this apartment."],
+        ["Cleaning team","Danube 04","Internal","“We have the assignment. The apartment will be ready by 14:00.”"],
+        ["Emma Rossi","Danube 01","Needs approval","The guest requested late checkout. A draft response is waiting for the owner."]
+      ],
+      [
+        ["Linen change","Danube 04","In progress","Assigned to Júlia · Due at 14:00 · Next arrival this afternoon."],
+        ["Tap repair","Danube 01","Assigned","Assigned to Márk · Repair scheduled before the next guest arrives."],
+        ["Arrival inspection","Danube 02","Complete","The cleaner checked the apartment and signed off the turnover checklist."]
+      ],
+      [
+        ["Júlia Nagy","Danube 04","Cleaning","Can view her schedule and manage the cleaning tasks assigned to her."],
+        ["Márk Tóth","Danube 01","Maintenance","Can open assigned repair tickets and update their status."],
+        ["Anna Kiss","Danube 02","Owner","Manages team access, operating rules and approvals."]
+      ],
+      [
+        ["Arrival instructions","Reservation","Enabled","A confirmed reservation triggers an apartment-specific arrival message."],
+        ["Cleaning assignment","Departure","Enabled","Checkout creates a turnover task for the cleaning team."],
+        ["Late checkout","Guest request","Approval required","Delvane drafts the reply and routes the exception to the owner."]
+      ],
+      [
+        ["NTAK","Daily close","Ready to review","Daily records are prepared for review, with missing items surfaced before closing."],
+        ["VIZA","Guest records","Details received","The details needed for Anna’s check-in have been collected."],
+        ["Invoicing","Danube 02","Prepared","Review billing details and local tourism tax items linked to the stay."]
+      ]
+    ],
+    controls: [["Access by role","Cleaners see their schedules. Maintenance staff work from the repair tickets assigned to them."],["Approval rules","Routine work moves automatically. Exceptions reach the person authorised to decide."],["Activity history","Trace guest messages, staff handovers and administrative checks back to the reservation."]]
+  }
+};
+if (typeof module !== "undefined") module.exports = content;

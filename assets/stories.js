@@ -1,0 +1,108 @@
+/* Localized scenarios. Positions and times belong to the example apartment. */
+const stories = {
+  hu: {
+    nav: ['Főoldal', 'Rendszer', 'Hogyan működik', 'Tulajdonosoknak'],
+    demo: 'Bemutató kérése',
+    hero: ['Egy apartman.', 'Összhangban.'],
+    lead: 'A foglalás beérkezik, a vendég útbaigazítást kap, a takarító tudja, mikorra kell végeznie. A Delvane összefogja a napi működést, te pedig a kivételekről döntesz.',
+    apartmentName: 'Duna apartman',
+    apartmentAlt: 'A Duna apartman izometrikus metszete hálóval, nappalival és konyhával',
+    cycle: 'Az apartman eseményei',
+    steps: [
+      ['09:42', 'Foglalás', 'Megérkezett a foglalás.', 'Anna Kovács három éjszakára foglalt a saját weboldalon. A naptár frissült.', 'calendar'],
+      ['10:08', 'Vendégadatok', 'A vendég adatai rendben.', 'Anna megkapta az érkezési linket, és megadta a bejelentkezéshez szükséges adatokat.', 'report'],
+      ['13:40', 'Takarítás', 'Az apartman készen áll.', 'A takarító lezárta az ellenőrzőlistát. A délutáni érkezés előtt nincs további teendő.', 'ops'],
+      ['15:12', 'Bejelentkezés', 'A vendég megérkezett.', 'Anna a telefonjáról követte az érkezési útmutatót és bejelentkezett.', 'check']
+    ],
+    revealTitle: 'A foglalás a naptártól a takarítóig.',
+    revealBody: 'Ugyanaz a foglalás jelenik meg a naptárban, a recepció üzenetei között és a takarító beosztásában.',
+    explore: 'A rendszer megnyitása',
+    follow: 'Kövesd végig a foglalást',
+    ownerLink: 'Nézd meg a tulajdonosi nézetet',
+    productTitle: 'Delvane Business',
+    productLead: 'Nézd meg, milyen adatokkal dolgozik a recepció, hogyan kerül egy feladat a takarítóhoz, és mi vár még jóváhagyásra.',
+    record: 'Tétel megnyitása',
+    activity: 'Érkezések és feladatok',
+    journey: 'Egy foglalás útja',
+    journeyLead: 'Anna három éjszakára foglal. Kövesd végig, mit intéz el a Delvane a visszaigazolástól a napi zárásig.',
+    stageLabel: 'A tartózkodás állomásai',
+    next: 'Következő lépés',
+    stages: [
+      ['Foglalás', 'A naptárban már látszik a foglalás.', 'Anna a szállás saját weboldalán foglal. A Delvane ugyanabban a naptárban kezeli a közvetlen foglalásokat és a Booking.com, az Airbnb, valamint a Szallas.hu foglalásait.', 'Jún. 12. · 09:42', 'Közvetlen foglalás', 'Visszaigazolva', 1, 0],
+      ['Tájékoztatás', 'Anna tudja, merre induljon.', 'A visszaigazolás után a Delvane elküldi az érkezéshez szükséges tudnivalókat. Amikor Anna rákérdez a bejáratra, az apartmanhoz tartozó útbaigazítást kapja meg.', 'Jún. 12. · 09:43', 'Érkezési útmutató', 'Elküldve', 2, 0],
+      ['Vendégadatok', 'Az adatok érkezés előtt beérkeznek.', 'Anna a telefonján megnyitja a vendéglinket és megadja a bejelentkezéshez szükséges adatokat. Az üzemeltető látja, ha valamelyik adat még hiányzik.', 'Jún. 12. · 10:08', 'Vendégadatok', 'Rögzítve', 6, 1],
+      ['Előkészítés', 'Júlia jelzi, hogy kész a lakás.', 'A takarító a következő érkezéshez igazítva kapja meg a feladatot. Amint lezárja az ellenőrzőlistát, az apartman érkezésre készre vált.', 'Jún. 12. · 13:40', 'Érkezés előtti ellenőrzés', 'Kész', 3, 2],
+      ['Érkezés', 'Anna önállóan jelentkezik be.', 'A vendég az érkezési útmutató alapján elfoglalja a lakást. A bejelentkezés állapota a foglalásnál is látható.', 'Jún. 12. · 15:12', 'Önálló bejelentkezés', 'Kész', 0, 0],
+      ['Távozás', 'A kijelentkezés indítja a takarítást.', 'Anna önállóan kijelentkezik. A Delvane a távozáshoz kapcsolja a következő takarítást, így a csapat látja, mikor kezdhet.', 'Jún. 15. · 10:02', 'Takarítás kiosztása', 'Elindítva', 5, 1],
+      ['Napi zárás', 'A foglalás az adminisztrációban is követhető.', 'A számlázási adatok és az idegenforgalmi adó tételei a foglaláshoz tartoznak. Az NTAK- és VIZA-adatszolgáltatás állapota külön ellenőrizhető.', 'Jún. 15.', 'Számlázás', 'Előkészítve', 6, 2]
+    ],
+    ownerTitle: 'Három apartman egy délután.',
+    ownerLead: 'Egyszerre futnak az érkezések és a takarítások. Közben valaki később menne el. Válassz ki egy apartmant, és nézd meg, kinél van a következő lépés.',
+    boardTitle: 'Délutáni érkezések',
+    ownerCases: [
+      ['Duna 01', 'Döntésre vár', '„Maradhatnánk délután kettőig?”', 'Emma késői kijelentkezést kér egy későbbi napra. A Delvane előkészítette a választ. A tulajdonos dönt a kivételről.', 'Kérés a Recepción', 2, 2],
+      ['Duna 02', 'Érkezésre kész', 'Júlia lezárta a takarítást.', 'Júlia a saját feladatlistáján jelzi, hogy végzett. A lakás állapota frissül, így a recepció külön egyeztetés nélkül látja, hogy Anna érkezhet.', 'Ellenőrzőlista megnyitása', 3, 2],
+      ['Duna 04', 'Takarítás alatt', 'A következő érkezés előtt még van feladat.', 'A takarító az ágyneműcserét a következő érkezéshez igazítja. A hibajegyeket a karbantartó a saját feladatai között kezeli.', 'Kiosztott feladat megnyitása', 3, 0]
+    ],
+    manual: 'Külön egyeztetéssel',
+    manualBody: 'Ráírsz a takarítóra, hogy végzett-e, majd külön jelzed a recepciónak, hogy a vendég érkezhet.',
+    managed: 'A Delvane-ben',
+    managedBody: 'Júlia lezárja az ellenőrzőlistát. A recepció ugyanott látja, hogy a lakás készen áll.',
+    controlTitle: 'Mindenki a saját feladatát látja.',
+    handover: 'Az érkezéshez kötött teendők a megfelelő emberhez kerülnek. A kész állapotot minden érintett látja, a rendkívüli kérés pedig nálad landol.',
+    close: 'Mutasd meg, hogyan működik a te apartmanod.',
+  },
+  en: {
+    nav: ['Home', 'Platform', 'How it works', 'For owners'],
+    demo: 'Request a demo',
+    hero: ['One apartment.', 'In sync.'],
+    lead: 'A booking comes in. The guest gets directions. The cleaner knows when the apartment needs to be ready. Delvane coordinates the work and brings the exceptions to you.',
+    apartmentName: 'Danube apartment',
+    apartmentAlt: 'Isometric cutaway of the Danube apartment with a bedroom, lounge and kitchen',
+    cycle: 'Apartment activity',
+    steps: [
+      ['09:42', 'Reservation', 'A stay is confirmed.', 'Anna Kovács booked three nights on the property’s website. The calendar is up to date.', 'calendar'],
+      ['10:08', 'Guest details', 'Guest details are in.', 'The arrival link went to Anna, who supplied the details for check-in.', 'report'],
+      ['13:40', 'Cleaning', 'Ready for the next arrival.', 'The cleaner signed off on the checklist. The apartment is ready for the afternoon arrival.', 'ops'],
+      ['15:12', 'Check-in', 'The guest is checked in.', 'Anna followed the arrival guide on her phone and checked in independently.', 'check']
+    ],
+    revealTitle: 'One booking sets the day in motion.',
+    revealBody: 'The reservation goes into the calendar. The same record connects reception’s messages with the team’s turnaround work.',
+    explore: 'Open the platform',
+    follow: 'Follow the stay',
+    ownerLink: 'See the owner’s day',
+    productTitle: 'Delvane Business',
+    productLead: 'Open a booking, trace a guest conversation, or check what’s holding up an arrival.',
+    record: 'Open the record',
+    activity: 'Arrivals and tasks',
+    journey: 'Follow one stay.',
+    journeyLead: 'Anna books three nights. See how the reservation moves through Delvane, from the first confirmation to the final paperwork.',
+    stageLabel: 'Stay milestones',
+    next: 'Next step',
+    stages: [
+      ['Reservation', 'The dates are on the calendar.', 'Anna books on the property’s website. Delvane brings direct reservations into the same calendar as Booking.com, Airbnb and Szallas.hu bookings.', '12 Jun · 09:42', 'Direct booking', 'Confirmed', 1, 0],
+      ['Guest message', 'Anna knows where to go.', 'Delvane sends the arrival guide with the confirmation. When Anna asks where to find the entrance, she receives directions for her apartment.', '12 Jun · 09:43', 'Arrival guide', 'Sent', 2, 0],
+      ['Guest details', 'The details arrive before Anna does.', 'Anna opens the guest link on her phone and supplies the details needed for check-in. The operator can see what information is still outstanding.', '12 Jun · 10:08', 'Guest details', 'Received', 6, 1],
+      ['Turnover', 'Júlia signs off on the apartment.', 'The cleaner gets an assignment tied to the next arrival. Completing the checklist changes the apartment’s status to ready.', '12 Jun · 13:40', 'Arrival inspection', 'Complete', 3, 2],
+      ['Check-in', 'Anna lets herself in.', 'Anna follows the property’s arrival guide and checks in. The reservation shows that she has arrived.', '12 Jun · 15:12', 'Self check-in', 'Complete', 0, 0],
+      ['Checkout', 'Checkout sets the next clean in motion.', 'Anna checks out on her own. Delvane assigns the turnover against that departure so the cleaner knows when the apartment is free.', '15 Jun · 10:02', 'Cleaning assignment', 'Triggered', 5, 1],
+      ['Daily close', 'The paperwork follows the stay.', 'Invoice details and local tourism tax items stay with the booking. Review NTAK and VIZA reporting readiness from the same workspace.', '15 Jun', 'Invoicing', 'Prepared', 6, 2]
+    ],
+    ownerTitle: 'Three apartments. One busy afternoon.',
+    ownerLead: 'Arrivals and turnovers overlap. One guest has an exception. Select an apartment to see who owns the next move.',
+    boardTitle: 'Afternoon arrivals',
+    ownerCases: [
+      ['Danube 01', 'Decision needed', '“Could we stay until two?”', 'Emma has requested late checkout for a future departure. Delvane has drafted a reply and brought the exception to the owner.', 'Open in Reception', 2, 2],
+      ['Danube 02', 'Ready for arrival', 'Júlia has signed off on the clean.', 'Júlia marks her assignment complete. Reception can see that Anna’s apartment is ready as soon as the checklist is signed off.', 'Open the checklist', 3, 2],
+      ['Danube 04', 'Turnover in progress', 'There’s work before the next arrival.', 'The cleaner sees when the linen change is due. Maintenance staff track assigned repair tickets in their own workspace.', 'Open the assignment', 3, 0]
+    ],
+    manual: 'Coordinating by hand',
+    manualBody: 'Check with the cleaner, then pass the update to reception so they know the guest can arrive.',
+    managed: 'With Delvane',
+    managedBody: 'Júlia signs off on the checklist. Reception sees the apartment is ready as soon as she does.',
+    controlTitle: 'Your team sees the work it owns.',
+    handover: 'Delvane routes each task to the right person and shares its status with the team. You see the decisions that need your approval.',
+    close: 'Bring your next turnover to the demo.'
+  }
+};
+if (typeof module !== 'undefined') module.exports = stories;
