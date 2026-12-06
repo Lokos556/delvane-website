@@ -1,6 +1,6 @@
 # Delvane marketing website
 
-Five destinations cover the stay walkthrough, the app, daily operations, the owner view and a demo request. Each has a Hungarian and an English URL. The homepage follows room 04 across four sample app screens in a stationary device. The app page retains the detailed walkthrough, field guide and credited Historic American Buildings Survey photograph of Fallingwater. All property records shown are illustrative.
+Five destinations cover the stay walkthrough, the app, daily operations, the owner view and a demo request. Each has a Hungarian and an English URL. The homepage follows room 04 through twelve time-stamped sections in the document, with one centred device. Its screen scrolls vertically alongside the journal. The annotated examples cover reservations, messages, repairs, cleaning and shift handover. The app page retains the detailed walkthrough, field guide and credited Historic American Buildings Survey photograph of Fallingwater. All property records shown are illustrative.
 
 ## Preview
 
