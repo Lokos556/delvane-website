@@ -1,7 +1,6 @@
 (function roomJournal(){
  const tour=document.querySelector('.stay-tour');if(!tour)return;
  const stage=tour.querySelector('.tour-stage');
- const device=tour.querySelector('.tour-device');
  const glass=tour.querySelector('.display-glass');
  const film=tour.querySelector('.app-film');
  const viewport=tour.querySelector('.app-viewport');
@@ -22,18 +21,18 @@
  const portrait=matchMedia('(max-width:780px) and (orientation:portrait)');
  const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n));
  const ease=x=>x*x*(3-2*x);
- let entries=[],frame=0,active=-1,height=0,stageStart=0,stageEnd=0,deviceTop=0,deviceBottom=0,viewTop=0,viewBottom=0,sheetH=0,intro;
+ let entries=[],frame=0,active=-1,height=0,stageStart=0,stageEnd=0,viewTop=0,viewBottom=0,sheetH=0,intro;
  function measure(){
-   const sy=scrollY,sbox=stage.getBoundingClientRect(),hardware=device.getBoundingClientRect(),pane=viewport.getBoundingClientRect();
+   const sy=scrollY,sbox=stage.getBoundingClientRect(),pane=viewport.getBoundingClientRect();
    height=sbox.height;
    stageStart=tour.getBoundingClientRect().top+sy;stageEnd=stageStart+tour.offsetHeight-height;
-   deviceTop=hardware.top-sbox.top;deviceBottom=hardware.bottom-sbox.top;
    viewTop=pane.top-sbox.top;viewBottom=pane.bottom-sbox.top;sheetH=pane.height;
    entries=stops.map((article,i)=>{
-     const rect=article.getBoundingClientRect(),tag=article.querySelector('.margin-note span').getBoundingClientRect();
+     const rect=article.getBoundingClientRect();
+     const penOrigin=article.querySelector('[data-pen-origin]')||article.querySelector('.ink-caption');
+     const tag=penOrigin.getBoundingClientRect();
      const face=sheets[i].getBoundingClientRect(),target=sheets[i].querySelector('[data-detail]').getBoundingClientRect();
-     const blocks=['.chapter-title','.chapter-copy'].map(sel=>{const el=article.querySelector(sel),r=el.getBoundingClientRect();return {el,y:r.top+sy,h:r.height}});
-     return {center:rect.top+sy+rect.height/2,tagX:tag.left+tag.width/2,tagY:tag.bottom+sy+4,targetX:target.left+target.width/2,targetY:target.top-face.top+target.height/2,targetW:target.width,blocks};
+     return {center:rect.top+sy+rect.height/2,tagX:tag.left+tag.width/2>target.left+target.width/2?tag.left-3:tag.right+3,tagY:tag.top+tag.height*.5+sy,targetX:target.left+target.width/2,targetY:target.top-face.top+target.height/2,targetW:target.width};
    });
    draw();
  }
@@ -51,7 +50,7 @@
    const sign=sx>e.targetX?1:-1;
    const tx=e.targetX+sign*(e.targetW/2-1),dy=ty-sy,span=Math.abs(sx-tx);
    const bow=clamp(span*.19,7,54)*(active%3===1?-1:1);
-   const c1x=sx-sign*span*.12,c1y=sy+dy*.42+bow;
+   const c1x=sx-sign*span*.35,c1y=sy+dy*.12+bow*.4;
    const c2x=tx+sign*span*.36,c2y=ty-bow;
    stroke.setAttribute('d',`M${sx} ${sy} C${c1x} ${c1y} ${c2x} ${c2y} ${tx} ${ty}`);
    const angle=Math.atan2(ty-c2y,tx-c2x),len=portrait.matches?6:9;
@@ -78,17 +77,7 @@
      if(Math.abs(delta)>1.8)continue;
      const ink=reduced.matches?1:ease(clamp((delta+.55)/.46));
      stops[i].style.setProperty('--ink-reveal',`${ink*100}%`);
-     stops[i].style.setProperty('--trace-left',String(1-ink));
-     stops[i].style.setProperty('--press',String(reduced.matches?1:ink));
-     for(const block of e.blocks){
-       if(!portrait.matches){block.el.style.removeProperty('clip-path');continue}
-       // Let the scrolling lines disappear behind the phone without stray letters beside its bezel.
-       const top=block.y-stageY,bottom=top+block.h;
-       const inset=top+block.h/2<(deviceTop+deviceBottom)/2
-         ?`inset(0 0 ${clamp(bottom-deviceTop+5,0,block.h)}px)`
-         :`inset(${clamp(deviceBottom-top+5,0,block.h)}px 0 0)`;
-       block.el.style.clipPath=inset;
-     }
+     stops[i].style.setProperty('--arrival',String(ink));
    }
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
