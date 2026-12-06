@@ -1,42 +1,41 @@
-// Generate the landing page and compatibility redirects for the former pages.
+'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { createHash } = require('node:crypto');
-const { render, meta } = require('./assets/site.js');
-const sources = ['site.css', 'copy.js', 'stories.js', 'workspace.js', 'demo.js', 'site.js'];
-const hash = createHash('sha256');
-for (const name of sources) hash.update(fs.readFileSync(path.join(__dirname,'assets',name)));
-const revision = hash.digest('hex').slice(0,12);
-const [title,description] = meta('hu');
-const html = `<!doctype html>
-<html lang="hu">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#191c1b">
-<title>Delvane AI — ${title}</title>
-<meta name="description" content="${description}">
-<link rel="icon" href="favicon.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/site.css?v=${revision}">
-${sources.slice(1).map(file => `<script defer src="assets/${file}?v=${revision}"></script>`).join('\n')}
-</head>
-<body>
-${render('hu')}
-</body>
-</html>
-`;
-fs.writeFileSync(path.join(__dirname,'index.html'),html.replace(/[ \t]+$/gm,''));
-
-const retired = { platform: 'product', approach: 'journey', owners: 'owners' };
-for (const [page, section] of Object.entries(retired)) {
-  fs.writeFileSync(path.join(__dirname,page + '.html'), `<!doctype html>
-<html lang="hu"><meta charset="utf-8">
-<title>Delvane AI</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<noscript><meta http-equiv="refresh" content="0;url=./#${section}"></noscript>
-<script>location.replace('./' + location.search + '#${section}');</script>
-<a href="./#${section}">Tovább a Delvane oldalára / Continue to Delvane</a>
-</html>
-`);
+const {createHash} = require('node:crypto');
+const render = require('./assets/edition.cjs');
+const pages = ['index','platform','approach','owners','demo'];
+const families = new Set(['liquid','shift','heron','reveal','antimetal']);
+const revision = createHash('sha256');
+for (const file of ['edition.cjs','field-guide.cjs','product.css','product.js','facade.js','edition.css','edition.js','edition-boot.js','fallingwater.jpg']) revision.update(fs.readFileSync(path.join(__dirname,'assets',file)));
+const hash = revision.digest('hex').slice(0,12);
+for (const en of [false,true]) {
+  const seen = new Set();
+  const titles = new Set();
+  for (const page of pages) {
+    const name = page + (en ? '-en' : '') + '.html';
+    const html = render(page,en,hash,true);
+    const mainHeading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g);
+    if (mainHeading?.length !== 1 || titles.has(mainHeading[0])) throw Error('Distinct main heading required in '+name);
+    titles.add(mainHeading[0]);
+    if (/http-equiv=["']refresh|assets\/redirect\.js/.test(html)) throw Error('Redirect found in '+name);
+    const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] || '';
+    for (const route of ['platform','approach','owners']) {
+      if (!nav.includes('href="'+route+(en?'-en':'')+'.html"')) throw Error('Missing main navigation destination in '+name);
+    }
+    for (const tag of html.match(/<(?:button|a)\b[^>]*>/g) || []) {
+      const classes = tag.match(/\bclass="([^"]*)"/)?.[1].split(/\s+/) || [];
+      const href = tag.match(/\bhref="([^"]+)"/)?.[1];
+      const kind = tag.match(/\bdata-button="([^"]+)"/)?.[1];
+      const regularLink = tag.startsWith('<a ') && !kind && !classes.includes('action') &&
+        !/role="button"/.test(tag) && (['brand','credit','skiplink'].some(c=>classes.includes(c)) ||
+          nav.includes(tag) || html.slice(html.indexOf('<footer')).includes(tag) || href?.startsWith('mailto:'));
+      if (regularLink) continue;
+      if (!families.has(kind) || !classes.includes('action') || !classes.includes(kind)) throw Error('Unrecognized action in '+name+' '+tag);
+      seen.add(kind);
+    }
+    if (!html.includes('href="demo'+(en?'-en':'')+'.html"')) throw Error('Missing demo destination in '+name);
+    fs.writeFileSync(path.join(__dirname,name),html+'\n');
+  }
+  if(seen.size!==families.size) throw Error('All five button families must appear');
 }
+console.log('Built and checked 10 pages across Hungarian and English.');

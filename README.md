@@ -1,14 +1,10 @@
-# Delvane AI marketing website
+# Delvane marketing website
 
-One bilingual landing page presents Delvane Business, the stay walkthrough, the owner view, and the demo request. Hungarian is the first-visit language. The language choice stays in the browser. The old Platform, How it works, and For owners URLs redirect to their sections.
+Five independent pages cover the property, the app, daily operations, the owner view and a demo request. Each has a Hungarian and an English URL. The homepage uses a locally stored Historic American Buildings Survey photograph of Fallingwater. The photo credit links to its Library of Congress catalogue record. App views and shift records are illustrative.
 
 ## Preview
 
-From the repository root run:
-
-    python -m http.server 8000
-
-Open http://localhost:8000/. This serves the site and its interactive examples. Email delivery uses a server function, which the static Python server does not run.
+Run `node build.cjs` followed by `node preview.cjs`. Open `http://127.0.0.1:4819/`. For a phone on the same Wi-Fi, run `node preview.cjs --lan` and use the printed local network address. The preview only serves the published pages and their assets. Its demo endpoint acknowledges a local test without sending mail.
 
 ## Demo request delivery
 
@@ -25,10 +21,8 @@ The form reports success after the email API accepts the request. If delivery fa
 
 References: [Pages Functions and secrets](https://developers.cloudflare.com/pages/functions/bindings/#secrets) · [Resend Email API](https://resend.com/docs/api-reference/emails/send-email).
 
-## Editing
+## Editing and review
 
-- `assets/copy.js` and `assets/stories.js` contain both languages and the example product records.
-- `assets/site.js` runs navigation and the product walkthroughs. `assets/demo.js` handles the bilingual form.
-- `assets/site.css` defines the layout, animation, and reduced-motion behavior.
-- Run `node build.cjs` after editing the assets or templates to regenerate the landing page and compatibility redirects.
-- Regenerate the architectural cutaway with `python assets/render-apartment.py` after geometry changes.
+`assets/edition.cjs` renders the two languages. `assets/edition.css` defines the visual system, the four button families and the reduced-motion layout. `assets/edition-boot.js`, `assets/edition.js` and `assets/facade.js` handle the opening, the phone walkthrough, the drawing view, the owner chart and the form. Fonts, Anime.js and Apache ECharts are served locally. Run `node build.cjs` to regenerate and validate all ten documents. Apache ECharts loads on the owner page only.
+
+The build checks independent destinations, distinct primary headings and the four button families. The visual checks in AGENTS.md additionally require desktop and phone renders and interaction testing. The photographic opening, trace and phone interface were built for this site. The native app and the production hosting configuration are separate from this marketing preview.
