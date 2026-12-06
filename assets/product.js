@@ -7,27 +7,6 @@
   const animate=(element,frames,options)=>!reduce.matches&&element?.animate(frames,options);
   function storage(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
   function store(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
-  const hero=select('.product-hero');
-  if(hero){
-    const stage=select('.product-stage'),intro=select('.product-intro'),replay=select('#replay'),skip=select('#skip-opening');
-    let running=[];
-    function settle(){
-      const skipped=document.activeElement===skip;
-      document.documentElement.classList.remove('opening');intro.inert=false;
-      running.forEach(a=>a.cancel());running=[];skip.hidden=true;replay.hidden=reduce.matches;
-      if(skipped&&!replay.hidden)replay.focus({preventScroll:true});
-    }
-    function play(){
-      settle();if(reduce.matches)return;
-      intro.inert=true;replay.hidden=true;skip.hidden=false;
-      running=[stage.animate([{clipPath:'inset(39% 39% 39% 39% round 12px)'},{clipPath:'inset(37% 37% 37% 37% round 12px)',offset:.16},{clipPath:'inset(0% 0% 0% 0% round 0px)'}],{duration:1220,easing:'cubic-bezier(.36,.02,.18,1)',fill:'both'}),intro.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'translateY(0)'}],{delay:380,duration:680,easing:'cubic-bezier(.17,.7,.2,1)',fill:'both'})];
-      running[0].onfinish=settle;
-    }
-    if(document.documentElement.classList.contains('opening'))play();else settle();
-    skip.addEventListener('click',settle);replay.addEventListener('click',()=>{play();if(!skip.hidden)skip.focus({preventScroll:true})});
-    window.addEventListener('pagehide',settle);reduce.addEventListener('change',settle);
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&running.length)settle()});
-  }
   document.addEventListener('pointerdown',e=>{const b=e.target.closest('.action');if(!b||e.pointerType==='mouse')return;b.classList.add('engaged');setTimeout(()=>b.classList.remove('engaged'),500)},{passive:true});
   const key='delvane-demo-topics-v1',namesKey='delvane-demo-questions-v1';
   const field=select('textarea[name=notes]');

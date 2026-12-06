@@ -12,8 +12,9 @@
     const dest=new URL(current[1]+(preferred==='en'?'-en':'')+'.html',location.href);
     dest.hash=location.hash;dest.search=location.search;location.replace(dest);return;
   }
-  if(current?.[1]==='index'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash){
-    root.classList.add('opening');window.setTimeout(()=>root.classList.remove('opening'),4200);
+  if(current?.[1]==='index'&&['#room-day','#field-guide'].includes(location.hash)){
+    const target=new URL('platform'+(current[2]||'')+'.html',location.href);
+    target.hash=location.hash;location.replace(target);return;
   }
   document.addEventListener('click',e=>{const link=e.target.closest('a[hreflang]');if(link)try{localStorage.setItem('delvane-edition-language',link.hreflang)}catch{}});
 })();

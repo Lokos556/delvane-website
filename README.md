@@ -1,6 +1,6 @@
 # Delvane marketing website
 
-Five independent pages cover the property, the app, daily operations, the owner view and a demo request. Each has a Hungarian and an English URL. The homepage uses a locally stored Historic American Buildings Survey photograph of Fallingwater. The photo credit links to its Library of Congress catalogue record. App views and shift records are illustrative.
+Five destinations cover the stay walkthrough, the app, daily operations, the owner view and a demo request. Each has a Hungarian and an English URL. The homepage follows room 04 across four sample app screens in a stationary device. The app page retains the detailed walkthrough, field guide and credited Historic American Buildings Survey photograph of Fallingwater. All property records shown are illustrative.
 
 ## Preview
 
@@ -23,6 +23,6 @@ References: [Pages Functions and secrets](https://developers.cloudflare.com/page
 
 ## Editing and review
 
-`assets/edition.cjs` renders the two languages. `assets/edition.css` defines the visual system, the four button families and the reduced-motion layout. `assets/edition-boot.js`, `assets/edition.js` and `assets/facade.js` handle the opening, the phone walkthrough, the drawing view, the owner chart and the form. Fonts, Anime.js and Apache ECharts are served locally. Run `node build.cjs` to regenerate and validate all ten documents. Apache ECharts loads on the owner page only.
+`assets/edition.cjs` renders the two languages. `assets/edition.css` defines the visual system, the five button families and the reduced-motion layout. `assets/edition-boot.js`, `assets/edition.js` and `assets/facade.js` handle the opening, the phone walkthrough, the drawing view, the owner chart and the form. Fonts, Anime.js and Apache ECharts are served locally. Run `node build.cjs` to regenerate and validate all ten documents. Apache ECharts loads on the owner page only.
 
-The build checks independent destinations, distinct primary headings and the four button families. The visual checks in AGENTS.md additionally require desktop and phone renders and interaction testing. The photographic opening, trace and phone interface were built for this site. The native app and the production hosting configuration are separate from this marketing preview.
+The build checks independent destinations, distinct primary headings and the five button families. The visual checks in AGENTS.md additionally require desktop and phone renders and interaction testing. The homepage template, responsive device and scroll interactions live in `assets/stay-tour.cjs`, `assets/stay-tour.css` and `assets/stay-tour.js`. The native app and the production hosting configuration are separate from this marketing preview.
