@@ -28,3 +28,6 @@ Two rounds were rendered in monochrome and reverse, at small sizes, mirrored, ro
 
 For the colour preview use forest `#102820`, the menu drawer's pale sage `#E1EADF`, and its active-item lime `#E5FA80`. Doorleaf is the recommended direction. The website and app artwork await the owner's selection.
 
+## Owner selection
+
+On 6 December 2026 the owner chose A, Doorleaf, for the full identity kit and website. The original concept is archived above. The approved website uses the forest lockup on light surfaces and the lime symbol with sage lettering on dark surfaces.

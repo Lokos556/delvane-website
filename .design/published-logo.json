@@ -1,8 +1,23 @@
 {
-  "direction": "Existing Delvane mark before the new identity selection",
-  "inlineSvgSha256": "1a37d25cd6ec153dbdf12528678dab4e661206c8a39136b994d04c624ffbe2cb",
-  "favicons": {
-    "favicon.png": "dcb7b7e003e7a37c90edb44d5ab2db762134eaefd0e19f379643fdfbfd161634",
-    "favicon-light.png": "dcb7b7e003e7a37c90edb44d5ab2db762134eaefd0e19f379643fdfbfd161634"
+  "direction": "A — Doorleaf",
+  "approval": "Selected by the owner on 2026-12-06 from the three-concept review.",
+  "concept": ".design/delvane-concepts/doorleaf.svg",
+  "lockups": {
+    "light": "ab5f77cc77a49a5a06400cf835755738789d71b82f24d9dc56d941673e312bd1",
+    "dark": "b36da058d6e59156456325c742e791fcfbbae4ec74c9b4e2a5e4c86e2ebeb07b"
+  },
+  "assets": {
+    "assets/brand/apple-touch-icon.png": "55ce88c26053945caa213024404eb131f6597b7e87dcdcc14245ed22bacdca84",
+    "assets/brand/doorleaf-horizontal-reverse.svg": "79081bc4658e2e9336999af122ee3863a103205b31dd7ee59eba35b335ae796c",
+    "assets/brand/doorleaf-horizontal.svg": "19d639d2433f86b7598ef8c0018b0c001d30b6e2a7a936758db92a2951680583",
+    "assets/brand/doorleaf-symbol.svg": "526f8cfad5e9c3013ad5c10fd935e55e7f17f2ee445bbf14f93776af8a4992d0",
+    "assets/brand/favicon.svg": "4517078018c393cf3cc669a80db9af574802a017f8f70abc22e0337edb248ab7",
+    "assets/brand/icon-192.png": "c63e2209349d0c5b6346ce31efb30612023522ec7be6a3e15d6a0655a51fb8af",
+    "assets/brand/icon-512.png": "5d4acf81a387b589232825334a4e77f15c87fe09fe759f66e7b2f8f90e838fad",
+    "assets/brand/maskable-512.png": "daeb2ead859f3e1227addfe4eaf506eda18491ab61d5f182fccf7323db1ad447",
+    "favicon-light.png": "c7fbe1d419ea2d5a3ff85112cc020f3c95b655a8fad136637fb1d42d24190e37",
+    "favicon.ico": "efb544438b8eeb040e07eda37faa7f4e3355282c18f6f8b61052e58c33d166bf",
+    "favicon.png": "f83f3682fd26ce4724f99587d7690675d83449e8edeb04aba9e02e0b2f955c36",
+    "site.webmanifest": "16d90b38174f189aa4dd1f56d6fab42bcdb6266d739df8b9b428839ac3873797"
   }
 }
