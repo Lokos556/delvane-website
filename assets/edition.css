@@ -93,4 +93,46 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 }
 @media(max-height:520px){#navlinks{padding:15px 0}.way-link{min-height:44px;font-size:28px}.drawer-head{min-height:50px}.drawer-foot{padding-block:10px}}
 @media(prefers-reduced-motion:reduce){.nav-drawer::backdrop,.nav-drawer,.nav-drawer *{transition:none!important}}
-
+/* The archive photograph is a portrait. Give it the full height of the opening spread. */
+.property-opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);background:#17362b;color:#f4f7ed}
+.property-intro{align-self:center;padding:clamp(40px,6vw,100px) var(--pad)}
+.property-intro h1{font-size:clamp(54px,6.4vw,108px);max-width:12ch;line-height:.98}
+.property-intro p{font-size:clamp(17px,1.36vw,22px);max-width:39ch;margin:28px 0;color:#d9e7d9}
+.property-intro .app-entry-actions{margin:24px 0 0;color:#f0f6e9}
+.archive-portrait{position:relative;min-height:510px;height:clamp(510px,78svh,850px)}
+.archive-portrait img,.tour-postcard img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 53%}
+.archive-portrait figcaption,.tour-postcard figcaption{position:absolute;bottom:12px;right:14px}
+.archive-portrait .credit,.tour-postcard .credit{background:#102820eb;color:#f1f6e9;padding:5px 9px;font:10px/1.4 var(--mono);display:inline-block}
+.app-contents.interior{min-height:0;display:grid;align-items:start;grid-template-columns:1fr 1.2fr;gap:8vw}
+.app-contents h2{font-size:clamp(36px,4.6vw,76px);max-width:14ch}
+.app-contents .index-rows{margin:0}.app-contents dt{font-size:21px}.app-contents dd{font-size:17px;max-width:59ch}
+.report-hint{margin-top:18px;color:#dae6dc}
+.night-lockup{display:none}
+.mast,.drawer-head,.footer{color-scheme:only light}
+.demo-layout form{min-width:0}.demo-layout form section h2{font-size:clamp(28px,3vw,48px);letter-spacing:-.055em;line-height:1.06}
+.demo-layout form section h2:focus:not(:focus-visible){outline:none}
+.demo-layout .visit-step{display:flex;align-items:baseline;gap:12px;font-size:14px;margin:0 0 22px;color:#425c4b}
+.visit-step span{font:12px var(--mono)}
+.demo-layout form section>p:not(.visit-step){margin:14px 0 18px}
+.demo-layout fieldset.dispatch-choices{display:grid;gap:0;margin:24px 0 0;border-top:1px solid #91a592}
+.dispatch-choice{position:relative;cursor:pointer}.demo-layout .dispatch-choice{display:block;margin:0}
+.demo-layout .dispatch-choice input{position:absolute;inset:0 auto auto 0;width:1px;height:1px;min-height:0;padding:0;margin:0;clip-path:inset(50%);overflow:hidden;pointer-events:none}
+.dispatch-choice>span{display:flex;align-items:center;gap:14px;min-height:56px;padding:9px 12px;border-bottom:1px solid #aabbaa;transition:background .16s,color .16s}
+.dispatch-choice svg{width:33px;height:33px;flex:none}
+.dispatch-choice b{font-weight:500}.dispatch-choice input:checked+span{color:#f1f8df;background:#214936}
+.dispatch-choice input:focus-visible+span{outline:3px solid #2c6d50;outline-offset:2px;position:relative;z-index:1}
+.dispatch-choice:hover>span{background:#d4e2cf}
+.dispatch-reply{display:flex;gap:14px;align-items:flex-start;padding:20px 0 0;animation:dispatch-in .23s ease-out}
+.dispatch-reply strong{font-weight:600}.dispatch-reply p{font-size:15px;margin-top:4px}
+.dispatch-stamp{display:grid;place-items:center;width:47px;height:47px;flex:none;border:1px dashed #54715a;border-radius:50%;transform:rotate(-8deg)}
+.dispatch-stamp svg{width:30px}.visit-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:22px}
+.demo-layout select{display:block;width:100%;background:#f7faf4;color:#17362b;font:inherit;border:1px solid #9cad9c;border-radius:0;padding:9px 10px;min-height:45px}
+.demo-layout .two-fields{align-items:end}.demo-layout .two-fields label{min-width:0}
+.demo-layout #form-status:empty{display:none}.demo-layout form.complete #form-status{font-size:24px;line-height:1.28;margin:0}
+html:not(.js) [data-visit]{display:none}
+@keyframes dispatch-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.dispatch-reply{animation:none}.dispatch-choice>span{transition:none}}
+@media(max-width:700px){.property-opening,.app-contents.interior{grid-template-columns:1fr}.property-intro{padding:32px var(--pad) 25px}.property-intro h1{max-width:14ch;font-size:clamp(40px,11vw,66px)}.property-intro p{margin:16px 0}.archive-portrait{min-height:0;height:clamp(360px,54svh,560px)}.property-intro .app-entry-actions{margin:14px 0 0}.demo-layout .two-fields{grid-template-columns:1fr}.visit-actions .action{min-height:44px}}
+.visit-round{border-bottom:1px solid #aabbaa;padding:16px 0}.visit-round p{font-weight:550}.round-options{display:flex;gap:12px;margin-top:8px}.round-options .action{min-height:44px}
+.round-options [aria-pressed=true]{background:#c9dbb0}.night-ledger{display:flex;align-items:center;gap:3px;margin-top:12px;flex-wrap:wrap}.night-ledger span{font-size:12px;margin-right:4px}.night-ledger i{font:13px/30px var(--mono);text-align:center;width:30px;background:#f6f8ee;color:#384f41}.night-ledger .booked{background:#3b5d42;color:#fff;text-decoration:line-through}
+.platform .property-intro .app-entry-actions{margin:24px 0 0}

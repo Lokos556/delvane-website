@@ -11,8 +11,18 @@
  const shortcuts=[...tour.querySelectorAll('[data-group]')],nav=[...tour.querySelectorAll('[data-nav]')];
  const indexToggle=tour.querySelector('#journal-toggle'),indexLinks=tour.querySelector('#journal-links');
  const meter=tour.querySelector('.journal-meter i');
- function setIndex(open){indexLinks.hidden=!open;indexToggle.setAttribute('aria-expanded',String(open))}
- indexToggle.addEventListener('click',()=>setIndex(indexLinks.hidden));
+ let panelAnimation;
+ function setIndex(open){
+   if((indexToggle.getAttribute('aria-expanded')==='true')===open)return;
+   panelAnimation?.cancel();
+   indexToggle.setAttribute('aria-expanded',String(open));indexLinks.inert=!open;
+   if(open)indexLinks.hidden=false;
+   if(reduced.matches||!indexLinks.animate){indexLinks.hidden=!open;return}
+   const closed={opacity:0,transform:'translateY(7px) scale(.98)'},shown={opacity:1,transform:'none'};
+   panelAnimation=indexLinks.animate(open?[closed,shown]:[shown,closed],{duration:open?210:145,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'});
+   panelAnimation.onfinish=()=>{indexLinks.hidden=!open;panelAnimation=null};
+ }
+ indexToggle.addEventListener('click',()=>setIndex(indexToggle.getAttribute('aria-expanded')!=='true'));
  shortcuts.forEach(a=>a.addEventListener('click',()=>{setIndex(false);indexToggle.focus({preventScroll:true})}));
  document.addEventListener('pointerdown',e=>{if(!indexLinks.hidden&&!e.target.closest('.tour-index'))setIndex(false)});
  indexToggle.closest('nav').addEventListener('focusout',e=>{if(!e.currentTarget.contains(e.relatedTarget))setIndex(false)});
@@ -41,6 +51,8 @@
    if(active>=0){stops[active].classList.remove('under-glass');sheets[active].classList.remove('focused-detail')}
    active=i;stops[i].classList.add('under-glass');sheets[i].classList.add('focused-detail');tour.dataset.scene=String(i);
    const group=Math.floor(i/3);
+   indexToggle.querySelector('.chapter-label').textContent=nav[group].textContent;
+   indexToggle.dataset.group=String(group);
    shortcuts.forEach((a,k)=>{if(k===group)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');nav[k].classList.toggle('active',k===group)});
  }
  function drawArrow(e,progress,stageY,opacity){

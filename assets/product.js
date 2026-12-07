@@ -8,7 +8,7 @@
   function storage(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
   function store(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
   document.addEventListener('pointerdown',e=>{const b=e.target.closest('.action');if(!b||e.pointerType==='mouse')return;b.classList.add('engaged');setTimeout(()=>b.classList.remove('engaged'),500)},{passive:true});
-  const key='delvane-demo-topics-v1',namesKey='delvane-demo-questions-v1';
+  const key='delvane-demo-topics-v2',namesKey='delvane-demo-questions-v2';
   const field=select('textarea[name=notes]');
   if(field&&!field.value){
     const ids=storage(key,[]),questions=storage(namesKey,{});

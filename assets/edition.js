@@ -108,7 +108,7 @@
     function render(animate){
       const states=schedule[index],label=keys[index].textContent.trim();
       keys.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
-      const decisions=[tr('A 04-es szobához még ki kell osztani a takarítást.','Room 04 still needs a housekeeping assignment.'),tr('A 04-es szobán dolgoznak. Az érkező vendég a recepción vár választ.','Room 04 is being cleaned. The arriving guest is waiting for a reply from reception.'),tr('A 04-es szoba átadható. A csapat már a 05-ösön dolgozik.','Room 04 can be handed over. The team is now working on room 05.')];
+      const decisions=[tr('A vendégek kijelentkeztek. Két szoba takarításra vár, egy már kész.','After checkout two rooms await cleaning and one is ready.'),tr('Anna a 04-esben takarít. A Delvane már elküldte a vendégnek, hol hagyhatja a csomagjait.','Anna is cleaning room 04. Delvane has sent the luggage drop-off details.'),tr('A 04-es szoba elkészült, a vendég megkapta a bejutási útmutatót.','Room 04 is ready and the guest has received the entry instructions.')];
       q('#owner-decision').textContent=decisions[index];
       reading.textContent=label+' — '+states.map((v,i)=>'0'+(i+4)+' '+stateNames[v]).join(', ')+'.';
       if(!chart)return;
@@ -137,13 +137,18 @@
     const status=q('#form-status'),send=form.querySelector('[type=submit]');let pending=false,previous='',requestId='';
     form.addEventListener('submit',async e=>{
       e.preventDefault();if(pending||!form.reportValidity())return;
-      const payload=JSON.stringify(Object.fromEntries(new FormData(form)));
+      const fields=Object.fromEntries(new FormData(form));
+      const topic=form.querySelector('[name=scenario]:checked');
+      if(topic)fields.notes=[topic.dataset.topic,fields.notes].filter(Boolean).join('\n').slice(0,1500);
+      delete fields.scenario;
+      const payload=JSON.stringify(fields);
       if(previous!==payload){previous=payload;requestId=crypto.randomUUID?.()||''}
       pending=true;send.disabled=true;status.textContent=tr('Küldés folyamatban…','Sending…');
       try{
         const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',...(requestId?{'Idempotency-Key':requestId}:{})},body:payload,signal:AbortSignal.timeout(15000)});
         const result=await response.json();if(!response.ok||!result.ok)throw Error();
         status.textContent=result.preview?tr('A kérés működik. A helyi előnézet nem küld e-mailt.','The request works. This local preview does not send email.'):tr('Megkaptuk a kérésed. E-mailben jelentkezünk.','Your request was received. We’ll follow up by email.');form.reset();previous='';
+        form.dispatchEvent(new Event('visit-complete'));
       }catch{status.textContent=tr('A küldés nem sikerült. Próbáld újra, vagy írj a hello@delvane.app címre.','Couldn’t send your request. Try again or email hello@delvane.app.')}
       finally{pending=false;send.disabled=false}
     });

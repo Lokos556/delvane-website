@@ -197,4 +197,22 @@ html:not(.js) .desk-jot{display:none}
  #stay-room.passage .margin-note{left:auto;right:1.2vw}
  #stay-room.passage .desk-jot{left:4px;right:auto}
 }
+/* Keep the current chapter visible while the reader moves through the day. */
+#journal-toggle{border:0;border-radius:0;background:#193a2d;color:#f2f6e9;min-height:44px;padding:0 14px}
+#journal-toggle:before,#journal-toggle:after,#journal-links .heron:before,#journal-links .heron:after{display:none}
+#journal-toggle .act-label{display:flex;align-items:center;gap:9px}
+.chapter-sign{height:17px;display:inline-flex;align-items:center;gap:3px}
+.chapter-sign i{display:block;width:2px;height:6px;background:#a5bcab;transition:height .22s ease,transform .22s ease,background-color .18s}
+#journal-toggle[data-group="0"] i:nth-child(1),#journal-toggle[data-group="1"] i:nth-child(2),#journal-toggle[data-group="2"] i:nth-child(3),#journal-toggle[data-group="3"] i:nth-child(4){height:16px;background:#e5fa80}
+#journal-toggle[aria-expanded=true] .chapter-sign i{height:13px;transform:rotate(24deg)}
+#journal-toggle:focus-visible,#journal-links a:focus-visible{outline:2px solid #497d54;outline-offset:3px}
+#journal-links{min-width:214px;padding:5px;background:#193a2d;border:0;box-shadow:0 6px 16px #0e221829;transform-origin:bottom right}
+#journal-links .heron{color:#f5f7ed;min-height:46px;justify-content:flex-start;padding:0 10px}
+#journal-links time{color:#c1d4c6}#journal-links [aria-current=step]{background:#34583e}#journal-links [aria-current=step] time{color:#e5fa80}
+.tour-postcard{background:#203f32;color:#f0f5e8;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.tour-postcard figure{position:relative;min-height:0;height:clamp(490px,76svh,800px)}
+.tour-postcard>div{align-self:center;padding:var(--pad)}.tour-postcard h2{font-size:clamp(48px,6vw,100px);max-width:10ch}.tour-postcard p{max-width:34ch;margin:23px 0;font-size:clamp(16px,1.4vw,21px)}
+@media(prefers-color-scheme:dark){body[data-page=index] .mast{background:#102820;color:#eef6e8;border-color:#405c49}body[data-page=index] .mast .brand>svg{display:none}body[data-page=index] .mast .night-lockup{display:block}body[data-page=index] .mast .menu-sign{color:#e5fa80}body[data-page=index] .mast #menu-toggle{color:#eef6e8}}
+@media(prefers-reduced-motion:reduce){.chapter-sign i{transition:none}}
+@media(max-width:700px){.tour-postcard{grid-template-columns:1fr}.tour-postcard figure{height:54svh;min-height:320px}.tour-postcard>div{padding:35px var(--pad) 44px}}
 
