@@ -97,10 +97,10 @@ module.exports = function renderPage(page,en,rev,localPhoto){
     <svg class="estate-photo" viewBox="0 0 1197 786" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs><clipPath id="roof-edge"><path d="M518 160L579 141 620 145 618 150 608 153 624 162 640 174 640 240H510Z"/></clipPath></defs>
       <image href="assets/fallingwater-landscape.jpg" width="1197" height="786"/>
-      <image class="estate-glow" href="assets/brand/doorleaf-symbol.svg" x="540" y="47" width="119" height="119"/>
+      <g class="estate-glow">${mark.replace('<svg ','<svg x="540" y="47" width="119" height="119" ')}</g>
       <image href="assets/fallingwater-landscape.jpg" width="1197" height="786" clip-path="url(#roof-edge)"/>
     </svg>
-    <div class="estate-invite"><h2>${t('A szállásod akkor is működik, amikor te pihensz.','Your property keeps running while you rest.')}</h2>${link('liquid',t('Megnézem a Delvane-t','Explore Delvane'),'demo')}</div>
+    <div class="estate-invite"><h2>${t('A szállásod akkor is működik, amikor te pihensz.','Your property keeps running while you rest.')}</h2><a class="action reveal estate-cta" data-button="reveal" href="${path('demo')}"><span class="estate-arrow before" aria-hidden="true">${chevron}</span><span class="estate-label">${t('Megnézem a Delvane-t','Explore Delvane')}</span><span class="estate-arrow after" aria-hidden="true">${chevron}</span></a></div>
     <div class="estate-devices" aria-hidden="true">${phones}</div>
     <div class="estate-links"><div>${brand(true)}<nav aria-label="${t('Lábléc','Footer')}">${menu}</nav></div>
     <div><b>${t('Kapcsolat','Contact')}</b><a href="mailto:hello@delvane.app">hello@delvane.app</a><a href="${path('demo')}">${nav.demo}</a></div>

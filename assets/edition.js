@@ -154,3 +154,19 @@
     });
   }
 })();
+
+(function footerTap(){
+  const link=document.querySelector('.estate-cta');
+  if(!link)return;
+  let touch=false,timer;
+  link.addEventListener('pointerdown',e=>{touch=e.pointerType==='touch'});
+  link.addEventListener('pointercancel',()=>{touch=false});
+  link.addEventListener('click',e=>{
+    if(!touch||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!e.detail||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    e.preventDefault();
+    if(timer)return;
+    link.classList.add('moving');
+    timer=setTimeout(()=>location.assign(link.href),230);
+  });
+  window.addEventListener('pageshow',()=>{clearTimeout(timer);timer=null;touch=false;link.classList.remove('moving')});
+})();
