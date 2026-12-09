@@ -86,14 +86,16 @@ module.exports = function renderPage(page,en,rev,localPhoto){
   const owners=`<main id="main" class="interior owners">${sectionHead(titles.owners,t('Egy pár korábban érkezett, a vendégházban elkészült az utolsó szoba, estére befutott egy új foglalás is. A Delvane mindegyikről tud. Akkor nézel rá, amikor neked jó.','A booking comes in during dinner. By the time you leave the table, the calendars are updated and the guest has a reply. Open the app whenever you want a look back.'))}<section class="report"><div class="report-top"><h2>${t('Melyik szoba készült el?','Which rooms are ready?')}</h2><span>${t('Udvarház / Mintaadatok','Courtyard House / Sample data')}</span></div><p class="report-hint">${t('Válassz időpontot, és nézd meg, hogyan készültek el a szobák.','Choose a time to see the rooms getting ready.')}</p><div class="chart" id="room-chart" aria-hidden="true"></div><div class="time-pick">${['10:40','13:15','14:05'].map((v,i)=>button('heron',v,`data-report="${i}" aria-pressed="${!i}"`)).join('')}</div><p id="owner-decision"></p><p id="room-reading" aria-live="polite"></p><noscript><p>${t('10:40-kor a 04 és 05 takarításra vár, a 06 kész. 14:05-kor a 04 és a 06 átadható.','At 10:40 rooms 04 and 05 await cleaning and 06 is ready. At 14:05 rooms 04 and 06 are ready.')}</p></noscript></section>${ownerNote}${link('antimetal',t('Megnézem a saját szállásommal','Explore it for my property'),'demo')}</main>`;
 
   const demo=require('./demo-visit.cjs')({t,en,ctl,button,sectionHead,title:titles.demo});
-  const screenRows = rows => rows.map(([a,b])=>`<div class="pocket-row"><span>${a}</span><b>${b}</b></div>`).join('');
-  const pocketScreens = [
-    [t('Foglalások','Bookings'),'04',t('Kerti apartman','Garden apartment'),screenRows([[t('Érkezés','Arrival'),t('Péntek','Friday')],[t('Tartózkodás','Stay'),t('2 éj','2 nights')]])],
-    [t('Üzenetek','Messages'),'14:05',t('Válasz elküldve','Reply sent'),`<p class="pocket-bubble">${t('„Jöhetünk kettőre?”','“Can we arrive at two?”')}</p><p class="pocket-bubble sent">${t('„Igen, kész a szobátok!”','“Yes, your room is ready!”')}</p>`],
-    [t('Érkezések','Arrivals'),'02',t('Mai érkezések','Arrivals today'),screenRows([['04',t('Megérkezett','Checked in')],['06','16:30']])]
+  const screenLocale = en ? 'en' : 'hu';
+  const screens = [
+    `today-${screenLocale}`, en ? 'stay-en' : 'calendar', `inbox-${screenLocale}`,
+    `forecast-${screenLocale}`, 'supplies', `guest-readiness-${screenLocale}`,
+    `coverage-${screenLocale}`, `history-${screenLocale}`
   ];
-  // Repeat the first screen so the track can loop while the same phone is centered.
-  const phones=[...pocketScreens,pocketScreens[0]].map(([name,metric,detail,body],i)=>`<div class="estate-phone" style="--page:${i}"><div class="pocket-glass"><div class="pocket-camera"></div><div class="pocket-app">Delvane Business</div><div class="pocket-screen"><strong>${name}</strong><em>${metric}</em><small>${detail}</small>${body}</div><div class="pocket-home"></div></div></div>`).join('');
+  // The repeated first capture keeps the loop seamless when the track resets.
+  const phones = [...screens, screens[0]].map((screen, i) =>
+    `<div class="estate-phone" style="--page:${i}"><div class="pocket-glass"><img class="pocket-capture" src="assets/app-screens/${screen}.webp" loading="lazy" decoding="async" alt=""></div></div>`
+  ).join('');
   const footer=`<footer id="footer" class="estate-footer"><div class="estate-view">
     <svg class="estate-photo" viewBox="0 0 1197 786" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
       <defs><clipPath id="roof-edge"><path d="M518 160L579 141 620 145 618 150 608 153 624 162 640 174 640 240H510Z"/></clipPath></defs>
