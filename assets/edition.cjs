@@ -94,7 +94,7 @@ module.exports = function renderPage(page,en,rev,localPhoto){
   ];
   const phones=pocketScreens.map(([name,metric,detail,body],i)=>`<div class="estate-phone" style="--page:${i}"><div class="pocket-glass"><div class="pocket-camera"></div><div class="pocket-app">Delvane Business</div><div class="pocket-screen"><strong>${name}</strong><em>${metric}</em><small>${detail}</small>${body}</div><div class="pocket-home"></div></div></div>`).join('');
   const footer=`<footer id="footer" class="estate-footer"><div class="estate-view">
-    <svg class="estate-photo" viewBox="0 0 1197 786" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg class="estate-photo" viewBox="0 0 1197 786" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
       <defs><clipPath id="roof-edge"><path d="M518 160L579 141 620 145 618 150 608 153 624 162 640 174 640 240H510Z"/></clipPath></defs>
       <image href="assets/fallingwater-landscape.jpg" width="1197" height="786"/>
       <g class="estate-glow">${mark.replace('<svg ','<svg x="540" y="47" width="119" height="119" ')}</g>
