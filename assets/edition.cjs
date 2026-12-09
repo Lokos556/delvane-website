@@ -92,14 +92,19 @@ module.exports = function renderPage(page,en,rev,localPhoto){
     [t('Üzenetek','Messages'),'14:05',t('Válasz elküldve','Reply sent'),`<p class="pocket-bubble">${t('„Jöhetünk kettőre?”','“Can we arrive at two?”')}</p><p class="pocket-bubble sent">${t('„Igen, kész a szobátok!”','“Yes, your room is ready!”')}</p>`],
     [t('Érkezések','Arrivals'),'02',t('Mai érkezések','Arrivals today'),screenRows([['04',t('Megérkezett','Checked in')],['06','16:30']])]
   ];
-  const footer=`<footer class="estate-footer"><div class="estate-view">
-    <svg class="estate-photo" viewBox="11 42 333 452" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><clipPath id="terrace"><path d="M10 123L40 99 53 89 66 93 71 103 83 105 93 113 99 102 119 87 132 95 133 129 163 156 203 151 262 136 295 177 295 200 307 211 289 219 301 257 344 255V500H10Z"/></clipPath></defs>
-    <image href="${photo}" width="360" height="500"/><rect width="360" height="500" fill="#133f32" opacity=".29"/>
-    <image class="estate-glow" href="assets/brand/doorleaf-horizontal-reverse.svg" x="21" y="78" width="305" height="64"/>
-    <g clip-path="url(#terrace)"><image href="${photo}" width="360" height="500"/><rect width="360" height="500" fill="#133f32" opacity=".29"/></g></svg>
-    <div class="estate-phone" aria-hidden="true"><div class="pocket-glass"><div class="pocket-camera"></div><div class="pocket-app">Delvane Business</div>${pocketScreens.map(([name,metric,detail,body],i)=>`<div class="pocket-screen" style="--page:${i}"><strong>${name}</strong><em>${metric}</em><small>${detail}</small>${body}</div>`).join('')}<div class="pocket-home"></div></div></div>
-    <div class="estate-invite"><h2>${t('Jó néha csak ott lenni.','Enjoy the place you built.')}</h2>${link('liquid',t('Kipróbálom','Explore Delvane'),'demo')}</div>
-    <div class="estate-credit">${caption}</div></div>
-    <div class="estate-links">${brand(true)}<nav aria-label="${t('Lábléc','Footer')}">${menu}<a href="${path('demo')}">${nav.demo}</a></nav><a href="mailto:hello@delvane.app">hello@delvane.app</a></div></footer>`;
+  const phones=pocketScreens.map(([name,metric,detail,body],i)=>`<div class="estate-phone" style="--page:${i}"><div class="pocket-glass"><div class="pocket-camera"></div><div class="pocket-app">Delvane Business</div><div class="pocket-screen"><strong>${name}</strong><em>${metric}</em><small>${detail}</small>${body}</div><div class="pocket-home"></div></div></div>`).join('');
+  const footer=`<footer id="footer" class="estate-footer"><div class="estate-view">
+    <svg class="estate-photo" viewBox="0 0 1197 786" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><clipPath id="roof-edge"><path d="M518 160L579 141 620 145 618 150 608 153 624 162 640 174 640 240H510Z"/></clipPath></defs>
+      <image href="assets/fallingwater-landscape.jpg" width="1197" height="786"/>
+      <image class="estate-glow" href="assets/brand/doorleaf-symbol.svg" x="540" y="47" width="119" height="119"/>
+      <image href="assets/fallingwater-landscape.jpg" width="1197" height="786" clip-path="url(#roof-edge)"/>
+    </svg>
+    <div class="estate-invite"><h2>${t('A szállásod akkor is működik, amikor te pihensz.','Your property keeps running while you rest.')}</h2>${link('liquid',t('Megnézem a Delvane-t','Explore Delvane'),'demo')}</div>
+    <div class="estate-devices" aria-hidden="true">${phones}</div>
+    <div class="estate-links"><div>${brand(true)}<nav aria-label="${t('Lábléc','Footer')}">${menu}</nav></div>
+    <div><b>${t('Kapcsolat','Contact')}</b><a href="mailto:hello@delvane.app">hello@delvane.app</a><a href="${path('demo')}">${nav.demo}</a></div>
+    <div><b>Delvane Business</b><span>${t('Appnézetek mintaadatokkal.','App previews with sample data.')}</span></div>
+    <div><b>${t('A fénykép','Photograph')}</b><a class="credit" href="https://commons.wikimedia.org/wiki/File:Fallingwater3.jpg">Fallingwater<br>lachrimae72 / CC0</a></div></div></div></footer>`;
   return `<!doctype html><html lang="${en?'en':'hu'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102820"><title>${titles[page]} | Delvane</title><meta name="description" content="${desc}"><link rel="alternate" hreflang="hu" href="${path(page,false)}"><link rel="alternate" hreflang="en" href="${path(page,true)}"><link rel="icon" href="favicon.ico?v=${rev}" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg?v=${rev}" sizes="any"><link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=${rev}"><link rel="manifest" href="site.webmanifest?v=${rev}"><link rel="stylesheet" href="assets/edition.css?v=${rev}"><link rel="stylesheet" href="assets/product.css?v=${rev}">${page==='index'?'<link rel="stylesheet" href="assets/stay-tour.css?v='+rev+'">':''}<script src="assets/edition-boot.js?v=${rev}"></script><script defer src="assets/vendor/animejs/anime.umd.min.js"></script>${page==='owners'?'<script defer src="assets/vendor/echarts/echarts.min.js"></script>':''}<script defer src="assets/edition.js?v=${rev}"></script><script defer src="assets/product.js?v=${rev}"></script>${page==='index'?'<script defer src="assets/stay-tour.js?v='+rev+'"></script>':page==='demo'?'<script defer src="assets/demo-visit.js?v='+rev+'"></script>':''}</head><body data-page="${page}">${defs}<a href="#main" class="skiplink">${t('Ugrás a tartalomra','Skip to content')}</a>${header}${({index:home,platform,approach:ops,owners,demo})[page]}${footer}</body></html>`;
 }

@@ -6,7 +6,7 @@ const render = require('./assets/edition.cjs');
 const pages = ['index','platform','approach','owners','demo'];
 const families = new Set(['liquid','shift','heron','reveal','antimetal']);
 const revision = createHash('sha256');
-for (const file of ['brand/doorleaf-symbol.svg','brand/doorleaf-horizontal.svg','brand/doorleaf-horizontal-reverse.svg','brand/favicon.svg','edition.cjs','stay-tour.cjs','journal-illustrations.cjs','stay-tour.css','stay-tour.js','field-guide.cjs','demo-visit.cjs','demo-visit.js','product.css','product.js','facade.js','edition.css','edition.js','edition-boot.js','fallingwater.jpg']) revision.update(fs.readFileSync(path.join(__dirname,'assets',file)));
+for (const file of ['brand/doorleaf-symbol.svg','brand/doorleaf-horizontal.svg','brand/doorleaf-horizontal-reverse.svg','brand/favicon.svg','edition.cjs','stay-tour.cjs','journal-illustrations.cjs','stay-tour.css','stay-tour.js','field-guide.cjs','demo-visit.cjs','demo-visit.js','product.css','product.js','facade.js','edition.css','edition.js','edition-boot.js','fallingwater.jpg','fallingwater-landscape.jpg']) revision.update(fs.readFileSync(path.join(__dirname,'assets',file)));
 const hash = revision.digest('hex').slice(0,12);
 for (const en of [false,true]) {
   const seen = new Set();

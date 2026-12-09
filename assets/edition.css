@@ -137,20 +137,25 @@ html:not(.js) [data-visit]{display:none}
 .round-options [aria-pressed=true]{background:#c9dbb0}.night-ledger{display:flex;align-items:center;gap:3px;margin-top:12px;flex-wrap:wrap}.night-ledger span{font-size:12px;margin-right:4px}.night-ledger i{font:13px/30px var(--mono);text-align:center;width:30px;background:#f6f8ee;color:#384f41}.night-ledger .booked{background:#3b5d42;color:#fff;text-decoration:line-through}
 .platform .property-intro .app-entry-actions{margin:24px 0 0}
 
-.estate-footer{background:#102820;color:#eff4e8}
-.estate-view{position:relative;isolation:isolate;overflow:hidden;height:clamp(530px,54vw,870px);background:#415c4b}
-.estate-photo{position:absolute;width:100%;height:100%;inset:0;z-index:-3}
-.estate-glow{filter:drop-shadow(0 0 1px #efffd3) drop-shadow(0 0 3px #dafa86)}
-.estate-view:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0a2019ed,transparent 58%);pointer-events:none}
-.estate-invite{position:absolute;bottom:9%;left:var(--pad);width:45%}.estate-invite h2{font-size:clamp(44px,6.8vw,112px);line-height:.96;max-width:10ch;margin:0 0 20px}
-.estate-phone{position:absolute;bottom:7%;right:12%;width:clamp(175px,15vw,252px);aspect-ratio: .485;border-radius:16% / 8%;padding:5px;border:1px solid #e1e3d6;background:linear-gradient(115deg,#c8caba,#373b36 16%,#91968a 75%,#dadccf);box-shadow:4px 16px 35px #06120d75;transform:rotate(5deg)}
-.pocket-glass{height:100%;position:relative;border:4px solid #171c19;border-radius:15% / 7%;overflow:hidden;background:#edf2e8;color:#183a2b}
-.pocket-camera,.pocket-home{position:absolute;left:50%;transform:translateX(-50%);border-radius:16px;background:#121b17}.pocket-camera{top:2.5%;width:28%;height:3.4%}.pocket-home{bottom:2%;height:3px;width:32%}
-.pocket-app{margin:20% 8% 0;font:600 11px/1.3 Space,Arial,sans-serif;border-bottom:1px solid #adc1ae;padding-bottom:7%}
-.pocket-screen{position:absolute;inset:24% 8% 7%;background:#edf2e8;animation:pocket-cycle 12s infinite both;animation-delay:calc(var(--page) * 4s - 12s)}
-.pocket-screen strong,.pocket-screen em,.pocket-screen small{display:block}.pocket-screen strong{font-size:clamp(17px,1.5vw,25px);letter-spacing:-.05em}.pocket-screen em{font:500 clamp(32px,3.8vw,58px)/1 Space,Arial,sans-serif;letter-spacing:-.08em;margin:10% 0 2%}.pocket-screen small{font-size:11px;margin-bottom:12%}.pocket-row{display:flex;justify-content:space-between;border-top:1px solid #b2c7af;padding:6% 0;font-size:11px}.pocket-bubble{font-size:11px;line-height:1.35;padding:7%;background:#d6e5d0;margin-bottom:4%;border-radius:8px}.pocket-bubble.sent{background:#2c503b;color:#fff;margin-left:10%}
-@keyframes pocket-cycle{0%,30%{opacity:1;transform:none}33%,98%{opacity:0;transform:translateY(-7px)}99%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:none}}
-.estate-credit{position:absolute;right:var(--pad);bottom:8px}.estate-credit .credit{font:10px/1.5 var(--mono);color:#e2edde}
-.estate-links{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:36px var(--pad);border-top:1px solid #55705c}.estate-links nav{display:flex;gap:12px 24px;flex-wrap:wrap}.estate-links a:hover{text-decoration:underline;text-underline-offset:4px}.estate-links>a:last-child{font:12px var(--mono)}
-@media(max-width:700px){.estate-view{height:clamp(520px,140vw,650px)}.estate-phone{right:7%;bottom:16%;width:clamp(128px,36vw,185px)}.estate-invite{left:5%;bottom:8%;width:45%}.estate-invite h2{font-size:clamp(33px,8.5vw,50px)}.estate-links{align-items:flex-start;flex-direction:column}.pocket-screen strong{font-size:16px}.pocket-row,.pocket-bubble{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.pocket-screen{animation:none;opacity:0}.pocket-screen:first-of-type,.pocket-app+.pocket-screen{opacity:1}}
+.estate-footer{color:#fff;background:#1f2421}
+.estate-view{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1197/786;min-height:570px}
+.estate-photo{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+.estate-glow{filter:brightness(0) invert(1) drop-shadow(0 0 4px #fff9)}
+.estate-view:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#0002 0%,transparent 55%,#090a0ae0 100%)}
+.estate-invite{position:absolute;left:4%;top:20%;width:35%;text-shadow:0 2px 15px #101611}
+.estate-invite h2{font-size:clamp(34px,4.2vw,86px);line-height:1.04;letter-spacing:-.055em;font-weight:450;text-wrap:pretty}
+.estate-invite .liquid{margin-top:24px;padding:12px 15px 12px 23px;color:white;background:#20292757;border:1px solid #ffffff59;border-radius:99px;backdrop-filter:blur(16px);text-shadow:none}
+.estate-invite .fluid{display:none}.estate-invite .act-glyph{width:30px;height:30px;border:1px solid #fff8;border-radius:50%}.estate-invite .act-glyph svg{left:5px}
+.estate-devices{position:absolute;right:6%;top:10%;width:clamp(175px,17vw,310px);aspect-ratio:.474;perspective:1200px}
+.estate-phone{position:absolute;inset:0;padding:1.6px;border-radius:15% / 7.1%;background:linear-gradient(115deg,#eef0ec,#515451 23%,#a6a8a6 70%,#353b38 90%,#d1d1cb);box-shadow:1px 3px 4px #0008,3px 14px 28px #0004;animation:estate-exchange 15s infinite both;animation-delay:calc(var(--page) * 5s - 15s)}
+.estate-phone:before{content:"";position:absolute;height:13%;width:1.6px;background:#91918b;left:-1px;top:24%;border-radius:1px}
+.pocket-glass{height:100%;position:relative;border:clamp(1.5px,.18vw,3px) solid #151816;border-radius:inherit;overflow:hidden;background:#f3f5ef;color:#193c2c}
+.pocket-glass:before{content:"9:41";position:absolute;top:3%;left:10%;font:600 clamp(7px,.7vw,12px)/1 Arial}.pocket-glass:after{content:"";position:absolute;top:3%;right:9%;width:7%;height:1.35%;border:1px solid #444;border-radius:2px;background:#394239}
+.pocket-camera,.pocket-home{position:absolute;left:50%;transform:translateX(-50%);border-radius:30px;background:#151816}.pocket-camera{top:2.1%;width:24%;height:3.3%}.pocket-home{bottom:1.5%;height:2px;width:32%}
+.pocket-app{margin:21% 8% 0;font:600 clamp(10px,1vw,17px)/1.3 Space,Arial;border-bottom:1px solid #c5d0c3;padding-bottom:7%}
+.pocket-screen{margin:10% 8%}.pocket-screen strong,.pocket-screen small,.pocket-screen em{display:block}.pocket-screen strong{font-size:clamp(17px,1.7vw,32px);line-height:1.05}.pocket-screen em{font:500 clamp(31px,3.8vw,64px)/1 Space,Arial;letter-spacing:-.07em;margin:12% 0 3%}.pocket-screen small{font-size:clamp(10px,.92vw,16px);margin-bottom:14%}.pocket-row{display:flex;justify-content:space-between;border-top:1px solid #bdc9bc;padding:7% 0;font-size:clamp(10px,.87vw,16px)}.pocket-bubble{font-size:clamp(10px,.92vw,17px);line-height:1.4;background:#e1e9dc;border-radius:9px;padding:7%;margin-bottom:5%}.pocket-bubble.sent{margin-left:10%;background:#264b36;color:white}
+@keyframes estate-exchange{0%,28%{opacity:1;transform:none;filter:blur(0)}33.333%{opacity:0;transform:translateY(-28%);filter:blur(7px)}33.34%,94.66%{opacity:0;transform:translateY(28%);filter:blur(7px)}100%{opacity:1;transform:none;filter:blur(0)}}
+.estate-links{position:absolute;inset:auto 4% 4%;display:grid;grid-template-columns:1fr 1fr 1.8fr auto;gap:3%;align-items:start;font-size:clamp(13px,1.15vw,19px);text-shadow:0 1px 6px #0009}
+.estate-links>div,.estate-links nav{display:grid;justify-items:start;gap:6px}.estate-links b,.estate-links .brand{margin-bottom:7px}.estate-links .brand svg{width:94px}.estate-links .credit,.estate-links a,.estate-links span{color:#f4f4ef}.estate-links .credit{font:inherit;background:none;padding:0}.estate-links a:hover{text-decoration:underline}
+@media(max-width:700px){.estate-view{aspect-ratio:auto;min-height:720px;height:91svh;max-height:900px}.estate-invite{left:6%;top:25%;width:44%}.estate-invite h2{font-size:clamp(28px,7vw,45px)}.estate-invite .liquid{min-height:44px;font-size:12px;gap:6px;padding:6px 9px 6px 12px}.estate-devices{right:4%;top:24%;width:clamp(113px,34vw,185px)}.estate-links{inset:auto 6% 4%;grid-template-columns:1fr 1fr;gap:20px 10px;font-size:13px}.estate-links b,.estate-links .brand{margin-bottom:3px}}
+@media(prefers-reduced-motion:reduce){.estate-phone{animation:none;opacity:0}.estate-phone:first-child{opacity:1}}
