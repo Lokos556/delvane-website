@@ -214,19 +214,19 @@
   if(!Element.prototype.animate)return;
   const scenes=[];
   const one=selector=>document.querySelector(selector);
-  function scene(selector,build){
+  function scene(selector,build,mode='enter'){
     const anchor=one(selector);
     if(!anchor)return;
     const tracks=[];
     function track(node,frames,delay=0,end=1){
       if(!node)return;
-      const effect=new KeyframeEffect(node,frames,{duration:1000,fill:'both',easing:'cubic-bezier(.27,.61,.23,1)'});
-      tracks.push({node,delay,end,animation:new Animation(effect,document.timeline),last:-1});
+      const effect=new KeyframeEffect(node,frames,{duration:1000,fill:'both',easing:mode==='scrub'?'cubic-bezier(.42,.04,.5,1)':'cubic-bezier(.38,.03,.28,1)'});
+      tracks.push({node,delay,end,animation:new Animation(effect,document.timeline),last:-1,progress:0});
     }
     const each=(target,fn)=>anchor.querySelectorAll(target).forEach(fn);
     const add=(target,...args)=>track(anchor.querySelector(target),...args);
     build(add,each,track);
-    scenes.push({anchor,tracks});
+    scenes.push({anchor,tracks,mode});
   }
   const rise={translate:['0 100px','0 0'],opacity:[.12,1]};
   const fan=(angle,slide)=>({transform:['perspective(1100px) translateX('+slide+'%) rotateY('+angle+'deg) scale(.75)','perspective(1100px) translateX(0) rotateY(0deg) scale(1)']});
@@ -240,17 +240,24 @@
       transform:['translateY('+(156-98*i)+'%) rotate('+(i-1)*11+'deg) scale('+(1-i*.1)+')','translateY(0) rotate(0deg) scale(1)'],
       opacity:[.3,1]},.065*i,.76+.12*i));
   });
+  scene('#autopilot .emblem',add=>{
+    add('svg',[
+      {transform:'perspective(750px) rotateY(-78deg) scale(.42)'},
+      {transform:'perspective(750px) rotateY(8deg) scale(1.09)',offset:.78},
+      {transform:'perspective(750px) rotateY(0deg) scale(1)'}
+    ]);
+  },'scrub');
   scene('#autopilot',add=>{
-    add('.emblem svg',{transform:['perspective(750px) rotateY(-100deg) scale(.32)','perspective(750px) rotateY(8deg) scale(1.09)','perspective(750px) rotateY(0deg) scale(1)']},0,.97);
     add('h2',{translate:['18% 0','0 0'],opacity:[.1,1]},.15,.85);
     add('p',rise,.3);
   });
   scene('#features',add=>{
     add(':scope > figure',{clipPath:['inset(24% 38% round 180px)','inset(0% 0% round 0px)']});
     add(':scope > figure img',{scale:[1.36,1]});
-  });
+    add(':scope > figure .credit',{opacity:[0,1]},.8);
+  },'scrub');
   scene('#features .journey-rows',(add,each,track)=>{
-    each('article',(n,i)=>track(n,{translate:['28% 0','0 0'],opacity:[0,1]},i*.12,.62+i*.12));
+    each('article',(n,i)=>track(n,{translate:['28% 0','0 0'],opacity:[0,1]},i*.045,.82+i*.045));
   });
   scene('#compare',add=>{
     add('.switcher',{scale:[.6,1],translate:['0 -35px','0 0']},0,.72);
@@ -260,7 +267,7 @@
     add('article:last-child',fan(-48,-38),.09);
   });
   scene('#roi',(add,each,track)=>{
-    each('.inputs > label',(n,i)=>track(n,{clipPath:['inset(-10px 100% -10px 0)','inset(-10px -8px -10px 0)']},i*.11,.67+i*.11));
+    each('.inputs > label',(n,i)=>track(n,{clipPath:['inset(-10px 100% -10px 0)','inset(-10px -8px -10px 0)']},i*.06,.82+i*.06));
   });
   scene('#roi .results',add=>{
     add('.gauge',{scale:[.72,1],rotate:['-7deg','0deg']});
@@ -269,7 +276,7 @@
   });
   scene('#tour',add=>{
     add('.tour-device',{scale:[.52,1],rotate:['-9deg','0deg'],opacity:[.1,1]},0,.93);
-  });
+  },'scrub');
   scene('#connections',(add,each,track)=>{
     add('h2',{translate:['0 65px','0 0'],letterSpacing:['.035em','-.052em']});
     each('details',(n,i)=>track(n,{transform:['perspective(750px) rotateX(-83deg) translateZ(-90px)','perspective(750px) rotateX(0deg) translateZ(0px)']},i*.14,.72+i*.14));
@@ -278,14 +285,14 @@
   scene('#experience .pair',add=>{
     add('.handset:first-child',{translate:['62% 44%','0 0'],rotate:['16deg','0deg']});
     add('.handset:last-child',{translate:['-60% 52%','0 0'],rotate:['-19deg','0deg']},.13);
-  });
+  },'scrub');
   scene('#pricing',(add,each,track)=>{
     add('.quote',{clipPath:['inset(42% 34% round 140px)','inset(-10% -10% round 28px)']},0,.76);
     each('[data-step="0"] .answers button',(n,i)=>track(n,{translate:['0 88px','0 0'],rotate:[(i-1.5)*12+'deg','0deg']},.18+i*.06,.82+i*.06));
   });
   scene('#faq',(add,each,track)=>{
     add('h2',{scale:[1.26,1],translate:['14% 0','0 0']});
-    each('details',(n,i)=>track(n,{translate:[(i%2?'-':'')+'16% 0','0 0'],opacity:[0,1]},i*.06,.58+i*.06));
+    each('details',(n,i)=>track(n,{translate:[(i%2?'-':'')+'16% 0','0 0'],opacity:[0,1]},i*.022,.8+i*.022));
   });
   scene('#footer',add=>{
     add('.estate-view',{clipPath:['inset(0 16% 0 16% round 120px)','inset(0 0% 0 0% round 0px)']});
@@ -293,25 +300,67 @@
     add('.estate-invite',{translate:['0 85px','0 0'],opacity:[0,1]},.17);
     add('.estate-devices',{translate:['0 42%','0 0']});
     add('.estate-links',rise,.24);
-  });
+  },'scrub');
   let frame=0;
   const clamp=x=>Math.min(1,Math.max(0,x));
-  function paint(){
+  // Read layout positions before writing any animation frames. offsetTop
+  // excludes our transforms, so moving a row cannot retrigger its entrance.
+  function layoutTop(node){
+    let top=0;
+    for(let n=node;n;n=n.offsetParent)top+=n.offsetTop;
+    return top;
+  }
+  let previous=0;
+  function paint(now=performance.now()){
     frame=0;
     const height=innerHeight;
-    const positions=scenes.map(({anchor})=>anchor.getBoundingClientRect().top);
-    scenes.forEach(({anchor,tracks},i)=>{
-      const progress=anchor.id==='top'?clamp(-positions[i]/(.88*height)):clamp((height-positions[i])/(height*.63));
+    const dt=Math.min(48,Math.max(0,now-previous));
+    previous=now;
+    const remaining=Math.max(0,document.documentElement.scrollHeight-height-scrollY);
+    const positions=scenes.map(({anchor,tracks,mode})=>{
+      const {top:y,bottom}=anchor.getBoundingClientRect();
+      if(mode==='enter'&&anchor.id!=='top'&&y<height&&bottom>0){
+        const origin=layoutTop(anchor);
+        for(const track of tracks)track.top=y+layoutTop(track.node)-origin;
+      }else for(const track of tracks)track.top=y;
+      return {y,bottom};
+    });
+    let moving=false;
+    scenes.forEach(({anchor,tracks,mode},i)=>{
+      const {y,bottom}=positions[i];
+      const hero=anchor.id==='top';
       const settled=reduced.matches||(anchor!==document.activeElement&&anchor.contains(document.activeElement));
+      // Large scenes unfold through the middle of the viewport. A short
+      // footer must still reach its final pose at the end of the document.
+      const tour=anchor.id==='tour';
+      const start=height*(tour ? .61 : .77);
+      const finish=anchor.id==='footer'?Math.max(height*.23,y-remaining):height*(tour ? .04 : .26);
+      const scrub=remaining<1?1:clamp((start-y)/Math.max(1,start-finish));
       for(const track of tracks){
         const {animation,delay,end}=track;
-        const t=settled?-1:clamp((progress-delay)/(end-delay));
+        let target;
+        if(hero)target=clamp(-y/(height*.94));
+        else if(mode==='scrub')target=scrub;
+        else{
+          // Text and controls finish opening even when the visitor stops.
+          // Hysteresis keeps a small change of direction from flashing rows.
+          if(track.top<height*.8||remaining<1)track.open=true;
+          else if(track.top>height*.92)track.open=false;
+          target=track.open?1:0;
+        }
+        const snap=settled||hero||y>=height||bottom<=0;
+        const step=dt/(mode==='scrub'?590:720);
+        const delta=target-track.progress;
+        if(snap||Math.abs(delta)<=step)track.progress=target;
+        else{track.progress+=Math.sign(delta)*step;moving=true}
+        const t=settled?-1:clamp((track.progress-delay)/(end-delay));
         if(t===track.last)continue;
         track.last=t;
-        if(t<0||(anchor.id==='top'?t===0:t===1))animation.cancel();
+        if(t<0||(hero?t===0:t===1))animation.cancel();
         else animation.currentTime=t*1000;
       }
     });
+    if(moving)queue();
   }
   function queue(){if(!frame)frame=requestAnimationFrame(paint)}
   for(const name of ['scroll','resize','pageshow','focusin','focusout'])addEventListener(name,queue,{passive:true});
