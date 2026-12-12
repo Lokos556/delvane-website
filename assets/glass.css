@@ -80,3 +80,10 @@ section[tabindex="-1"]:focus,footer[tabindex="-1"]:focus{outline:0}
 
 .pocket-capture{background:#eff4ee}
 @media(hover:hover){.rail a:hover:after{pointer-events:none}.rail a:hover span:before{content:"";position:absolute;inset:0 auto 0 -12px;width:13px}}
+
+/* No native tap flash. Preserve a clear focus indicator for keyboard navigation. */
+html,body *,body ::before,body ::after{-webkit-tap-highlight-color:transparent}
+body :is(a,button,input,summary,select):focus-visible{outline:2px solid #33724f;outline-offset:3px}
+body :is(.estate-footer,.core,.desk nav) :is(a,button):focus-visible{outline-color:var(--acid)}
+body .action:active{scale:.973}
+@media(prefers-reduced-motion:no-preference){body .action{transition-property:transform,color,background,scale;transition-duration:.16s,.2s,.2s,.12s}}

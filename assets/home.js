@@ -2,20 +2,6 @@
   const en=document.documentElement.lang==='en';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const q=selector=>document.querySelector(selector);
-  const reveal=entries=>{
-    for(const entry of entries){
-      if(!entry.isIntersecting)continue;
-      observer.unobserve(entry.target);
-      if(!reduced.matches && window.anime){
-        window.anime.animate(entry.target.querySelectorAll('.paperwork div,.journey-rows figure'),{
-          translateY:[30,0],rotate:[-4,0],duration:450,delay:window.anime.stagger(95),ease:'outQuart'
-        });
-      }
-    }
-  };
-  const observer=new IntersectionObserver(reveal,{threshold:.1});
-  observer.observe(q('.interruptions'));
-  document.querySelectorAll('.journey-rows article').forEach(row=>observer.observe(row));
   function handleHash(){
     if(location.hash==='#privacy')q('#privacy').open=true;
     if(location.hash==='#contact')q('#pricing').scrollIntoView();
@@ -37,6 +23,10 @@
       row.querySelectorAll('p').forEach((p,i)=>p.hidden=i!==current);
     });
     if(focus)choices[current].focus();
+    if(window.anime&&!reduced.matches){
+      const paragraphs=document.querySelectorAll('.paths article p:not([hidden])');
+      window.anime.animate(paragraphs,{translateY:[18,0],opacity:[.45,1],duration:265,ease:'outQuart'});
+    }
   }
   choices.forEach((item,i)=>item.addEventListener('click',()=>select(i)));
   switcher.addEventListener('keydown',e=>{
@@ -78,7 +68,7 @@
     const parts=[annualBookings*messages/60,annualBookings*admin/60,properties*coord*52];
     const year=parts.reduce((sum,hours)=>sum+hours,0);
     const saved=year*percent/100;
-    const values={month:year/12,year,saved,days:saved/8,time:year*rate,
+    const values={month:year/12,year,saved,days:saved/8,worth:Math.round(saved*rate),
       external:outside*12*percent/100,total:year*rate+outside*12,
       part0:parts[0],part1:parts[1],part2:parts[2]};
     for(const b of results.querySelectorAll('[data-result]')){
@@ -86,9 +76,10 @@
       if(value===b.textContent)continue;
       b.textContent=value;
       if(b.dataset.result==='days')q('.gauge').classList.toggle('large',value.length>5);
-      if(used&&!reduced.matches&&b.dataset.result==='days'){
+      if(b.dataset.result==='worth')b.parentElement.classList.toggle('long',value.length>11);
+      if(used&&!reduced.matches&&['days','worth'].includes(b.dataset.result)){
         b.getAnimations().forEach(a=>a.cancel());
-        b.animate([{translate:'0 .14em',opacity:.65},{translate:'0 0',opacity:1}],{duration:200});
+        b.animate([{translate:'0 .2em',opacity:.62},{translate:'0 0',opacity:1}],{duration:210,easing:'ease-out'});
       }
     }
     if(!chart)return;

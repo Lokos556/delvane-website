@@ -112,15 +112,31 @@
     Object.assign(spot.style,{width:radius+'px',height:radius+'px',left:x+'px',top:y+'px'});
   }
   new ResizeObserver(positionSpot).observe(stage);
+  const phone=matchMedia('(max-width:780px)');
+  const panels=q('.today-views');
+  function choosePanel(panel){
+    stage.dataset.panel=panel;
+    panels.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.panel===panel)));
+    content.scrollTop=0;
+  }
+  panels.addEventListener('click',e=>{
+    const button=e.target.closest('button');
+    if(button)choosePanel(button.dataset.panel);
+  });
+  content.addEventListener('scroll',positionSpot,{passive:true});
   function showResult(selector){
     const target=content.querySelector(selector);
     const next=q('[data-event]')||q('.finish a');
     next.focus({preventScroll:true});
     if(!target)return;
+    if(target.closest('.forecast'))choosePanel('forecast');
     spotlight=target;
     const box=target.getBoundingClientRect();
     const bar=q('.director').getBoundingClientRect();
-    if(box.top<bar.bottom+22||box.bottom>innerHeight-80){
+    if(phone.matches){
+      const pane=content.getBoundingClientRect();
+      if(box.top<pane.top||box.bottom>pane.bottom)content.scrollTop+=box.top-pane.top-(pane.height-box.height)/2;
+    }else if(box.top<bar.bottom+22||box.bottom>innerHeight-80){
       const offset=box.top+box.height/2-innerHeight*.56;
       window.scrollBy({top:offset,behavior:reduced.matches?'instant':'smooth'});
     }
@@ -202,6 +218,7 @@
     q('.finish').hidden=!!step;
     q('.feedback').textContent=s.notice;
     property.disabled=guided;
+    q('.director').classList.toggle('explore',!guided);
     q('.property-name').textContent=s.name;
     property.value=String(site);
     modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
@@ -275,6 +292,9 @@
     clearSpot();
     q('.workspace-title h2').textContent=filter?t('Találatok','Results'):tabs[tab].getAttribute('aria-label');
     q('.workspace-title time').textContent=date(s.day);
+    panels.hidden=!!filter||tab!==0;
+    choosePanel('core');
+    stage.dataset.view=filter?'search':String(tab);
     if(filter){
       const matches=[];
       views.slice(1).forEach((view,index)=>{
@@ -321,6 +341,10 @@
     if(extra)return simulateExtra(Number(extra.dataset.extra));
     const button=e.target.closest('[data-event]');
     if(button)simulate(Number(button.dataset.event));
+  });
+  document.addEventListener('pointerdown',e=>{
+    const extra=q('.extra-actions[open]');
+    if(extra&&!extra.contains(e.target))extra.open=false;
   });
   q('.business').addEventListener('click',e=>{
     const btn=e.target.closest('[data-tab],[data-open]');

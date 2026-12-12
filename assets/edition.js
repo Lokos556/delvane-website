@@ -108,8 +108,8 @@
       else link.removeAttribute('aria-current');
     }
     for(const link of menu){
-      const on=link.dataset.pageLink===(id==='top'?'index':id==='pricing'?'pricing':null);
-      if(on)link.setAttribute('aria-current',id==='top'?'page':'location');
+      const on=link.dataset.pageLink===(id==='pricing'?'pricing':'index');
+      if(on)link.setAttribute('aria-current',id==='pricing'?'location':'page');
       else link.removeAttribute('aria-current');
     }
   }
@@ -205,4 +205,117 @@
     timer=setTimeout(()=>location.assign(link.href),230);
   });
   window.addEventListener('pageshow',()=>{clearTimeout(timer);timer=null;touch=false;link.classList.remove('moving')});
+})();
+
+// A reversible entrance for each scene. Geometry comes from static containers,
+// never from a child being scaled or translated by the animation.
+(function scrollScenes(){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!Element.prototype.animate)return;
+  const scenes=[];
+  const one=selector=>document.querySelector(selector);
+  function scene(selector,build){
+    const anchor=one(selector);
+    if(!anchor)return;
+    const tracks=[];
+    function track(node,frames,delay=0,end=1){
+      if(!node)return;
+      const effect=new KeyframeEffect(node,frames,{duration:1000,fill:'both',easing:'cubic-bezier(.27,.61,.23,1)'});
+      tracks.push({node,delay,end,animation:new Animation(effect,document.timeline),last:-1});
+    }
+    const each=(target,fn)=>anchor.querySelectorAll(target).forEach(fn);
+    const add=(target,...args)=>track(anchor.querySelector(target),...args);
+    build(add,each,track);
+    scenes.push({anchor,tracks});
+  }
+  const rise={translate:['0 100px','0 0'],opacity:[.12,1]};
+  const fan=(angle,slide)=>({transform:['perspective(1100px) translateX('+slide+'%) rotateY('+angle+'deg) scale(.75)','perspective(1100px) translateX(0) rotateY(0deg) scale(1)']});
+  scene('#top',add=>{
+    add('.opening-copy',{translate:['0 0','0 -16vh'],scale:[1,.8],opacity:[1,0]});
+    add('.handset',{scale:[1,1.2],translate:['0 0','0 -9vh']});
+  });
+  scene('#burden',(add,each,track)=>{
+    add('h2',{clipPath:['inset(0 100% 0 0)','inset(0 0% 0 0)'],translate:['-9% 0','0 0']},0,.76);
+    each('.paperwork div',(n,i)=>track(n,{
+      transform:['translateY('+(156-98*i)+'%) rotate('+(i-1)*11+'deg) scale('+(1-i*.1)+')','translateY(0) rotate(0deg) scale(1)'],
+      opacity:[.3,1]},.065*i,.76+.12*i));
+  });
+  scene('#autopilot',add=>{
+    add('.emblem svg',{transform:['perspective(750px) rotateY(-100deg) scale(.32)','perspective(750px) rotateY(8deg) scale(1.09)','perspective(750px) rotateY(0deg) scale(1)']},0,.97);
+    add('h2',{translate:['18% 0','0 0'],opacity:[.1,1]},.15,.85);
+    add('p',rise,.3);
+  });
+  scene('#features',add=>{
+    add(':scope > figure',{clipPath:['inset(24% 38% round 180px)','inset(0% 0% round 0px)']});
+    add(':scope > figure img',{scale:[1.36,1]});
+  });
+  scene('#features .journey-rows',(add,each,track)=>{
+    each('article',(n,i)=>track(n,{translate:['28% 0','0 0'],opacity:[0,1]},i*.12,.62+i*.12));
+  });
+  scene('#compare',add=>{
+    add('.switcher',{scale:[.6,1],translate:['0 -35px','0 0']},0,.72);
+  });
+  scene('#compare .paths',add=>{
+    add('article:first-child',fan(48,38));
+    add('article:last-child',fan(-48,-38),.09);
+  });
+  scene('#roi',(add,each,track)=>{
+    each('.inputs > label',(n,i)=>track(n,{clipPath:['inset(-10px 100% -10px 0)','inset(-10px -8px -10px 0)']},i*.11,.67+i*.11));
+  });
+  scene('#roi .results',add=>{
+    add('.gauge',{scale:[.72,1],rotate:['-7deg','0deg']});
+    add('.time-chart',{clipPath:['inset(0 100% 0 0)','inset(0 0% 0 0)']},.1,.94);
+    add('.money',{transform:['perspective(450px) rotateX(-86deg)','perspective(450px) rotateX(0deg)']},.34);
+  });
+  scene('#tour',add=>{
+    add('.tour-device',{scale:[.52,1],rotate:['-9deg','0deg'],opacity:[.1,1]},0,.93);
+  });
+  scene('#connections',(add,each,track)=>{
+    add('h2',{translate:['0 65px','0 0'],letterSpacing:['.035em','-.052em']});
+    each('details',(n,i)=>track(n,{transform:['perspective(750px) rotateX(-83deg) translateZ(-90px)','perspective(750px) rotateX(0deg) translateZ(0px)']},i*.14,.72+i*.14));
+  });
+  scene('#experience',add=>add('h2',rise,0,.78));
+  scene('#experience .pair',add=>{
+    add('.handset:first-child',{translate:['62% 44%','0 0'],rotate:['16deg','0deg']});
+    add('.handset:last-child',{translate:['-60% 52%','0 0'],rotate:['-19deg','0deg']},.13);
+  });
+  scene('#pricing',(add,each,track)=>{
+    add('.quote',{clipPath:['inset(42% 34% round 140px)','inset(-10% -10% round 28px)']},0,.76);
+    each('[data-step="0"] .answers button',(n,i)=>track(n,{translate:['0 88px','0 0'],rotate:[(i-1.5)*12+'deg','0deg']},.18+i*.06,.82+i*.06));
+  });
+  scene('#faq',(add,each,track)=>{
+    add('h2',{scale:[1.26,1],translate:['14% 0','0 0']});
+    each('details',(n,i)=>track(n,{translate:[(i%2?'-':'')+'16% 0','0 0'],opacity:[0,1]},i*.06,.58+i*.06));
+  });
+  scene('#footer',add=>{
+    add('.estate-view',{clipPath:['inset(0 16% 0 16% round 120px)','inset(0 0% 0 0% round 0px)']});
+    add('.estate-photo',{scale:[1.19,1]});
+    add('.estate-invite',{translate:['0 85px','0 0'],opacity:[0,1]},.17);
+    add('.estate-devices',{translate:['0 42%','0 0']});
+    add('.estate-links',rise,.24);
+  });
+  let frame=0;
+  const clamp=x=>Math.min(1,Math.max(0,x));
+  function paint(){
+    frame=0;
+    const height=innerHeight;
+    const positions=scenes.map(({anchor})=>anchor.getBoundingClientRect().top);
+    scenes.forEach(({anchor,tracks},i)=>{
+      const progress=anchor.id==='top'?clamp(-positions[i]/(.88*height)):clamp((height-positions[i])/(height*.63));
+      const settled=reduced.matches||(anchor!==document.activeElement&&anchor.contains(document.activeElement));
+      for(const track of tracks){
+        const {animation,delay,end}=track;
+        const t=settled?-1:clamp((progress-delay)/(end-delay));
+        if(t===track.last)continue;
+        track.last=t;
+        if(t<0||(anchor.id==='top'?t===0:t===1))animation.cancel();
+        else animation.currentTime=t*1000;
+      }
+    });
+  }
+  function queue(){if(!frame)frame=requestAnimationFrame(paint)}
+  for(const name of ['scroll','resize','pageshow','focusin','focusout'])addEventListener(name,queue,{passive:true});
+  reduced.addEventListener('change',queue);
+  new ResizeObserver(queue).observe(document.body);
+  paint();
 })();

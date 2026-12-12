@@ -76,14 +76,15 @@ module.exports=function home({t,en,mark,ctl,link,button,icon,capture}){
     </section>
     <section id="roi" class="spread calculator">
       <div class="inputs"><h2>${t('Mennyi időd szabadulhat fel?','How much time could you get back?')}</h2>
-        ${fields.slice(0,2).map(slide).join('')}
-        <details><summary>${icon('settings')}${t('Finomhangolás','Fine-tune')}</summary>${fields.slice(2).map(slide).join('')}
-        <p>${t('Az első négy érték egy szálláshelyre vonatkozik. A becslés a megadott arányban átadható munkát mutatja, napi nyolc órával. Az éves költség az összes saját munka és a külső ügyintézés értéke, a Delvane díja nélkül.','The first four inputs are per property. The estimate uses your selected share of work and eight-hour days. Annual cost includes your time and external admin, excluding Delvane fees.')}</p></details>
+        ${[fields[0],fields[1],fields[6]].map(slide).join('')}
+        <details><summary>${icon('settings')}${t('Finomhangolás','Fine-tune')}</summary>${fields.filter((_,i)=>i>=2&&i!==6).map(slide).join('')}
+        <p>${t('A foglalásszámot és a heti szervezést szálláshelyenként add meg. A becslés a megadott arányban átadható munkát mutatja, napi nyolc órával. Az éves költség az összes saját munka és a külső ügyintézés értéke, a Delvane díja nélkül.','Enter bookings and weekly coordination per property. The estimate uses your selected share of work and eight-hour days. Annual cost includes your time and external admin, excluding Delvane fees.')}</p></details>
         <p class="calc-error" role="alert"></p>
       </div>
       <div class="results"><div class="gauge"><div class="time-chart" aria-hidden="true"></div>
         <div aria-live="polite"><b data-result="days"></b>${t('munkanap évente','workdays a year')}</div></div>
         <div class="total-line"><span>${icon('time')} <b data-result="saved"></b> ${t('óra évente','hours a year')}</span></div>
+        <div class="money" aria-live="polite"><span>${t('A felszabaduló idő becsült értéke évente','Estimated annual value of your time back')}</span><strong><b data-result="worth"></b> Ft</strong></div>
         <details><summary>${t('Részletek','Breakdown')}</summary>
           ${[t('Üzenetek','Messages'),t('Adminisztráció','Admin'),t('Szervezés','Coordination')].map((v,i)=>`<p>${v} <span><b data-result="part${i}"></b> h</span></p>`).join('')}
           <p>${t('Jelenlegi éves költség','Current annual cost')}<span><b data-result="total"></b> Ft</span></p>

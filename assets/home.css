@@ -225,3 +225,19 @@ body[data-page=index]{--gutter:max(6vw,65px);--round:clamp(28px,4.1vw,76px)}
  #tour .passage :is(.chapter-title,.chapter-copy){left:54px;width:calc((100vw - var(--device-w))/2 - 68px)}
 }
 @media(min-width:781px){html[lang=en] .opening h1{font-size:clamp(47px,min(6vw,8.7svh),112px)}}
+
+.money{display:grid;gap:4px;margin:12px auto 4px;container-type:inline-size}
+.money span{font-size:clamp(13px,1.05vw,17px);color:var(--dim);text-wrap:balance}
+.money strong{line-height:1.15;letter-spacing:-.055em;font-size:min(11cqw,52px);font-weight:620;color:#22533e;white-space:nowrap}
+.money strong.long{font-size:min(8.7cqw,40px)}
+.money b{display:inline-block;font-weight:inherit}
+.results .total-line{margin:18px auto 8px}
+#roi .results{padding-block:clamp(23px,3vw,54px) 13px}
+@media(max-width:780px){
+ #roi .inputs label{margin-bottom:13px}
+ #roi .inputs input{margin-top:5px}
+ #roi .inputs h2{margin-bottom:20px}
+ #roi{gap:17px}
+ .results .total-line{margin:12px auto 0;padding:7px 14px}
+ .money{margin-bottom:0}
+}
