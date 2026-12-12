@@ -18,13 +18,15 @@
   const done=t('Elkészült','Complete'),open=t('Kiosztva','Assigned');
   const titles=[t('Foglalás','Booking'),t('Üzenet','Message'),t('Bejutás','Access'),t('Javítás','Repair'),t('Távozás','Checkout'),t('Takarítás','Cleaning'),t('Javítás kész','Repair complete')];
   const steps=[
-    [t('Pénteken érkeznének','Two nights from Friday'),t('Mira két éjszakára a tetőtéri lakást választotta. Figyeld meg, mi változik a naptárban.','Mira picked the loft. See which two nights disappear from availability.'),t('Mira lefoglalja a lakást','Mira books the loft'),1],
-    [t('Késik a vonat','A delayed train'),t('A vendégek csak este tízre érnek ide. Vajon bejutnak akkor is, ha már senki nincs a háznál?','The guests will only get here at ten. Will they be able to get in after hours?'),t('Mira üzenetet ír','Mira sends a message'),2],
-    [t('Eljött a péntek','Friday arrives'),t('Mira a vonaton kitölti a bejelentkezési adatlapot. Honnan fogja tudni, hol veheti át a kulcsot?','Mira completes registration on the train. She needs entry instructions for the right building.'),t('Megérkeznek a vendégadatok','Guest details arrive'),2],
-    [t('Szombat délelőtt','Saturday morning'),t('Mira jelez egy csöpögő csapot. Figyeld meg, ki kapja a feladatot és melyik lakáshoz.','Mira reports a leaking tap. See who gets the job and which unit it belongs to.'),t('Mira jelzi a hibát','Mira reports a leak'),3],
-    [t('Vasárnap indulnak haza','Heading home on Sunday'),t('A vendégek a tervezettnél korábban indulnak. Mi történik a takarító beosztásával?','The guests leave ahead of schedule. What happens to the cleaning rota?'),t('A vendégek kijelentkeznek','Guests check out'),3],
-    [t('Mikor jöhet a következő vendég?','When can the next guest arrive?'),t('A szerelő közben megjavította a csapot. Már csak a takarító visszajelzése hiányzik.','The tap has been repaired. All that remains is confirmation from the cleaner.'),t('A takarító végzett','Cleaner finishes'),0]
+    [t('Mira lefoglalja a lakást','Mira books the loft'),1],
+    [t('Késik a vonat','Train delayed'),2],
+    [t('Mira bejelentkezik','Mira checks in'),2],
+    [t('Csöpög a csap','The tap is dripping'),3],
+    [t('Mira kijelentkezik','Mira checks out'),3],
+    [t('Kész a takarítás','Cleaning finished'),0]
   ];
+  const symbols=q('#symbols').content;
+  const icon=id=>symbols.querySelector('[data-symbol="'+id+'"]').innerHTML;
   const makeState=([name,guest,past,now,next,access],index)=>({
     name,guest,access,day:11,step:0,log:[],notice:'',selected:0,
     checkout:['10:00','11:00','10:30'][index],asked:false,cancelled:false,
@@ -50,7 +52,7 @@
   const status=(s,stay)=>stay.cancelled?t('Lemondva','Cancelled'):stay.end<=s.day?t('Távozott','Departed'):stay.start===s.day&&s.rooms[stay.room]!==occupied?t('Ma várható','Due today'):stay.start>s.day?t('Visszaigazolva','Confirmed'):t('Megérkezett','Arrived');
   const count=s=>s.log.reduce((n,event)=>n+event.actions.length,0);
   const ticket=(s,type)=>s.tasks.find(item=>item.room===0&&item.type===type);
-  const promptButton=(text,id)=>`<button type="button" class="action shift" data-button="shift" data-event="${id}"><span class="act-label">${text}</span><span class="act-glyph" aria-hidden="true">${q('.drawer-foot .shift .act-glyph').innerHTML}</span></button>`;
+  const promptButton=(text,id)=>`<button type="button" class="action shift" data-button="shift" data-event="${id}"><span class="act-label">${text}</span><span class="act-glyph" aria-hidden="true">${icon('arrow')+icon('arrow')}</span></button>`;
   const record=(s,actions,time)=>{
     s.log.unshift({actions,time,owner:false});
     s.notice=actions.join(' ');
@@ -89,13 +91,50 @@
     tab=extra.tab;
     finder.value='';
     render();
-    showResult();
+    showResult(['details[open] .reply:last-child','[data-cancelled] small','[data-job="3"] span'][id]);
   }
-  function showResult(){
+  const stage=q('.business'),spot=q('.spot');
+  let spotlight,timer;
+  function clearSpot(){
+    clearTimeout(timer);
+    spotlight=null;
+    spot.hidden=true;
+  }
+  function positionSpot(){
+    if(!spotlight)return;
+    const rect=spotlight.getBoundingClientRect(),box=stage.getBoundingClientRect();
+    if(spotlight.hasAttribute('data-night')){
+      rect.width=spotlight.nextElementSibling.getBoundingClientRect().right-rect.left;
+    }
+    const radius=Math.min(box.width-14, Math.max(rect.width,rect.height)+32);
+    const x=rect.left+rect.width/2-box.left-stage.clientLeft;
+    const y=rect.top+rect.height/2-box.top-stage.clientTop;
+    Object.assign(spot.style,{width:radius+'px',height:radius+'px',left:x+'px',top:y+'px'});
+  }
+  new ResizeObserver(positionSpot).observe(stage);
+  function showResult(selector){
+    const target=content.querySelector(selector);
     const next=q('[data-event]')||q('.finish a');
     next.focus({preventScroll:true});
-    if(matchMedia('(max-width:760px)').matches)q('.director').scrollIntoView({block:'start'});
+    if(!target)return;
+    spotlight=target;
+    const box=target.getBoundingClientRect();
+    const bar=q('.director').getBoundingClientRect();
+    if(box.top<bar.bottom+22||box.bottom>innerHeight-80){
+      const offset=box.top+box.height/2-innerHeight*.56;
+      window.scrollBy({top:offset,behavior:reduced.matches?'instant':'smooth'});
+    }
+    spot.hidden=false;
+    positionSpot();
+    if(!reduced.matches){
+      spot.getAnimations().forEach(a=>a.cancel());
+      spot.animate([{opacity:0,scale:1.28},{opacity:1,scale:1,offset:.12},{opacity:1,offset:.8},{opacity:0}],{duration:2450,easing:'ease-in-out'});
+    }
+    timer=setTimeout(clearSpot,2440);
   }
+  stage.addEventListener('pointerdown',clearSpot);
+  stage.addEventListener('focusin',clearSpot);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')clearSpot()});
   function simulate(index){
     const s=state();
     if(index!==s.step||index>=steps.length)return;
@@ -145,29 +184,25 @@
     s.step++;
     s.selected=0;
     finder.value='';
-    tab=steps[index][3];
+    tab=steps[index][1];
     render();
     if(mode==='guided'&&s.step===steps.length)window.delvaneEvent('live_complete');
-    showResult();
+    showResult(['[data-night]','details[open] .reply:last-child','details[open] .reply:last-child','.task span','.task span','.rooms div:first-child strong'][index]);
   }
   function controls(s){
     const guided=mode==='guided',step=steps[s.step];
-    const summary=`<h3>${t('Így telt a hétvége','Weekend recap')}</h3>
-      <p>${count(s)} ${t('automatikus lépés','automated actions')}, ${s.log.filter(e=>e.owner).length} ${t('tulajdonosi beavatkozás','owner interventions')}.</p>
-      <ol>${s.log.slice().reverse().map(e=>`<li>${e.actions[0]}</li>`).join('')}</ol>`;
-    prompt.innerHTML=step?`<div class="progress"><i style="width:${s.step/steps.length*100}%"></i></div>
-      <small>${guided?t('Vezetett bemutató','Guided tour'):s.name} / ${s.step+1} ${t('a 6-ból','of 6')}</small>
-      <h3>${guided?step[0]:titles[s.step]}</h3>
-      <p>${guided?step[1]:t('Válts szálláshelyet, böngéssz a nézetek között, vagy indítsd el a következő eseményt.','Switch properties, explore the views or trigger the next event.')}</p>
-      ${promptButton(guided?step[2]:step[2].replace('Mira',s.guest),s.step)}`:summary;
+    const label=step?.[0].replace('Mira',guided?'Mira':s.guest);
+    prompt.innerHTML=step?`<span class="step-number">${s.step+1} / ${steps.length}</span>${promptButton(label,s.step)}`:
+      `<span class="complete">${icon('check')} ${count(s)} ${t('automatikus lépés','automated actions')}</span>`;
     if(!guided){
       const options=extras.map((item,id)=>item.available(s)
         ?`<button type="button" class="action reveal" data-button="reveal" data-extra="${id}"><span class="act-label">${item.label}</span></button>`:'').join('');
-      if(options)prompt.insertAdjacentHTML('beforeend',`<div class="extra-actions">${options}</div>`);
+      if(options)prompt.insertAdjacentHTML('beforeend',`<details class="extra-actions"><summary>${t('Másik esemény','More events')}</summary><div>${options}</div></details>`);
     }
     q('.finish').hidden=!!step;
     q('.feedback').textContent=s.notice;
     property.disabled=guided;
+    q('.property-name').textContent=s.name;
     property.value=String(site);
     modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   }
@@ -175,8 +210,8 @@
     const metrics=[
       [t('Érkezések','Arrivals'),s.stays.filter(r=>!r.cancelled&&r.start===s.day).length,1],
       [t('Távozások','Departures'),s.stays.filter(r=>!r.cancelled&&r.end===s.day).length,1],
-      [t('Nyitott feladatok','Open tasks'),s.tasks.filter(x=>x.status!==done).length,3],
-      [t('Beszélgetések','Conversations'),s.threads.length,2]
+      [t('Vendégváltások','Turnovers'),s.tasks.filter(x=>x.type===clean&&x.day===s.day).length,3],
+      [t('Regisztrációs problémák','Registration issues'),s.stays.filter(r=>r.room===0&&r.start<=s.day&&!r.registered).length,1]
     ];
     const pillars=[
       [t('Foglalás','Booking'),1,false,'M4 20V18M8 20V15M12 20V11M16 20V8M20 20V4'],
@@ -185,26 +220,50 @@
       [clean,3,s.rooms.includes(clean),'M5 4h14M5 10h14M5 16h14M5 21h14'],
       [titles[3],3,s.tasks.some(j=>j.type===repair&&j.status!==done),'M4 8h1M11 8h1M18 8h1M4 15h1M11 15h1M18 15h1']
     ];
-    return `<div class="metrics">${metrics.map(([label,n,dest])=>`<button class="action heron" data-button="heron" data-open="${dest}"><b>${n}</b>${label}</button>`).join('')}</div>
-      <div class="core"><strong>Autopilot Core</strong>
-        <h3>${count(s)?count(s)+' '+t('automatikus lépés','automatic actions'):t('A nap eseményei',"Today's activity")}</h3>
-        <div class="pillars">${pillars.map(([label,dest,waiting,path])=>`<button class="action heron" data-button="heron" data-open="${dest}" aria-label="${label} / ${waiting?t('Folyamatban','In progress'):t('Rendben','All clear')}">
+    const upcoming=s.stays.filter(stay=>!stay.cancelled&&stay.start>=s.day).sort((a,b)=>a.start-b.start);
+    const now=[10,12,19,21,9,9,11][s.step];
+    const starts=(stay,h)=>24*(stay.start-s.day)+h-now;
+    const schedule=[
+      upcoming.map(stay=>starts(stay,stay.eta?Number(stay.eta.slice(0,2)):15)),
+      s.stays.filter(stay=>!stay.cancelled).map(stay=>24*(stay.end-s.day)+Number(s.checkout.slice(0,2))-now),
+      s.tasks.filter(task=>task.status!==done).map(task=>24*(task.day-s.day)+Math.max(now,11)-now),
+      s.tasks.filter(task=>task.status!==done&&task.type===clean).map(task=>24*(task.day-s.day)+Math.max(now,14)-now)
+    ];
+    const next=upcoming[0];
+    const caption=s.step===steps.length?t('A lakás újra átadható.','The loft is ready again.'):t('A munka rendben halad.','Everything is on track.');
+    return `<div class="metrics">${metrics.map(([label,n,dest],i)=>`<button class="action heron" data-button="heron" data-open="${dest}">${icon(['door','exit','clean','id'][i])}${icon('arrow')}<b>${n}</b>${label}</button>`).join('')}</div>
+      <div class="dashboard">
+      <div class="core deep"><strong>Autopilot Core</strong>
+        <button type="button" class="action heron history-open" data-button="heron" data-open="4" aria-label="${t('Előzmények','History')}">${icon('history')}</button>
+        <small>${t('Folyamatban','In progress')}</small><h3>${caption}</h3>
+        <p>${count(s)?count(s)+' '+t('automatikus lépés','automated actions'):t('Az ütemezett feladatok folyamatban vannak.','Scheduled tasks in progress.')}</p>
+        <div class="pillars">${pillars.map(([label,dest,waiting,path],i)=>`<button class="action heron" data-button="heron" data-open="${dest}" aria-label="${label} / ${waiting?t('Folyamatban','In progress'):t('Rendben','All clear')}">
           <i class="${waiting?'pending':''}" aria-hidden="true"><svg viewBox="0 0 24 24">${waiting?'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>':'<path d="m5 12 4 4L19 6"/>'}</svg>
-          <svg viewBox="0 0 24 24"><path d="${path}"/></svg></i>${label}</button>`).join('')}</div>
+          <svg viewBox="0 0 24 24"><path d="${path}"/></svg></i>${icon(['calendar','chat','bolt','tasks','check'][i])}${label}</button>`).join('')}</div>
       </div>
-      <div class="rooms">${s.rooms.map((r,i)=>`<div>${roomNames[i]}<strong>${r}</strong></div>`).join('')}</div>`;
+      <div class="forecast">
+        <h3>${t('Következő 24 óra','Next 24 hours')}</h3>
+        <p>${t('Várható érkezés','Next arrival')} <b>${next?date(next.start)+' '+(next.eta||'15:00'):'—'}</b></p>
+        <div class="timeline">
+          <div class="labels"><i></i><span>${t('Most','Now')}</span><span>+6 h</span><span>+12 h</span><span>+18 h</span></div>
+          ${schedule.map((times,i)=>{
+            const label=[t('Érkezések','Arrivals'),t('Távozások','Departures'),t('Feladatok','Tasks'),t('Takarítás','Cleaning')][i];
+            return `<div title="${label}"><i>${icon(['door','exit','tasks','clean'][i])}<span class="visually-hidden">${label}</span></i>${[0,6,12,18].map(h=>`<span>${times.filter(v=>v>=h&&v<h+6).length||'–'}</span>`).join('')}</div>`;
+          }).join('')}
+        </div>
+      <div class="rooms">${s.rooms.map((r,i)=>`<div>${roomNames[i]}<strong>${r}</strong></div>`).join('')}</div></div></div>`;
   }
   function calendar(s){
     const days=Array.from({length:11},(_,i)=>i+8);
     return `<div class="calendar"><div></div>${days.map(d=>`<span class="${s.day===d?'current-day':''}">${d}</span>`).join('')}
-      ${roomNames.map((name,i)=>`<b>${name}</b>${days.map(d=>`<i class="${s.stays.some(r=>!r.cancelled&&r.room===i&&r.start<=d&&d<r.end)?'reserved':''}"></i>`).join('')}`).join('')}</div>
-      <p class="legend">${t('Zölddel a lefoglalt éjszakák','Green marks booked nights')}</p>${s.stays.map(row=>`<details><summary>${row.who}<small>${row.cancelled?t('Lemondva','Cancelled'):range(row)}</small></summary><p>${roomNames[row.room]} / ${row.source} / ${status(s,row)} ${row.eta||''} ${row.registered?t(' / Regisztrálva',' / Registered'):''}</p></details>`).join('')}`;
+      ${roomNames.map((name,i)=>`<b>${name}</b>${days.map(d=>`<i ${i===0&&d===12?'data-night':''} class="${s.stays.some(r=>!r.cancelled&&r.room===i&&r.start<=d&&d<r.end)?'reserved':''}"></i>`).join('')}`).join('')}</div>
+      <p class="legend">${t('Zölddel a lefoglalt éjszakák','Green marks booked nights')}</p>${s.stays.map(row=>`<details ${row.cancelled?'data-cancelled':''}><summary>${row.who}<small>${row.cancelled?t('Lemondva','Cancelled'):range(row)}</small></summary><p>${roomNames[row.room]} / ${row.source} / ${status(s,row)} ${row.eta||''} ${row.registered?t(' / Regisztrálva',' / Registered'):''}</p></details>`).join('')}`;
   }
   function inbox(s){
     return s.threads.map((thread,i)=>`<details ${i===s.selected?'open':''}><summary>${thread.who}</summary>${thread.lines.map((line,j)=>`<p class="bubble ${thread.who===s.guest?j===0||j===3?'guest':'reply':j%2===0?'guest':'reply'}">${line}</p>`).join('')}</details>`).join('');
   }
   function tasks(s){
-    return s.tasks.map(job=>`<div class="task"><small>${date(job.day)} / ${job.staff}</small><strong>${job.type} – ${roomNames[job.room]}</strong><span>${job.status}</span></div>`).join('');
+    return s.tasks.map(job=>`<div class="task" data-job="${job.room}"><small>${date(job.day)} / ${job.staff}</small><strong>${job.type} – ${roomNames[job.room]}</strong><span>${job.status}</span></div>`).join('');
   }
   function history(s){
     return s.log.map(e=>`<article><small>${e.time} / Autopilot</small>${e.actions.map(text=>`<p>${text}</p>`).join('')}</article>`).join('')+s.history.map(text=>`<article>${text}</article>`).join('');
@@ -213,7 +272,9 @@
   function renderView(){
     const s=state(),filter=finder.value.trim().toLocaleLowerCase();
     tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(!filter&&i===tab)));
-    q('.workspace-title h2').textContent=filter?t('Találatok','Results'):tabs[tab].textContent+' / '+date(s.day);
+    clearSpot();
+    q('.workspace-title h2').textContent=filter?t('Találatok','Results'):tabs[tab].getAttribute('aria-label');
+    q('.workspace-title time').textContent=date(s.day);
     if(filter){
       const matches=[];
       views.slice(1).forEach((view,index)=>{
@@ -229,7 +290,14 @@
       content.replaceChildren(...matches);
       if(!matches.length)content.textContent=t('Nincs találat ezen a szálláshelyen.','No matches at this property.');
     }else content.innerHTML=views[tab](s);
-    if(!reduced.matches&&!filter&&window.anime)window.anime.animate(content,{translateY:[7,0],opacity:[.65,1],duration:220,ease:'outQuad'});
+    const walker=document.createTreeWalker(content,NodeFilter.SHOW_TEXT);
+    const names=[];
+    while(walker.nextNode())if(walker.currentNode.data.includes('Delvane'))names.push(walker.currentNode);
+    for(const node of names){
+      const b=document.createElement('strong');b.className='word';b.textContent='Delvane';
+      const [a,c]=node.data.split('Delvane');node.replaceWith(a,b,c);
+    }
+    if(!reduced.matches&&!filter&&window.anime)window.anime.animate(content,{opacity:[.68,1],duration:190,ease:'outQuad'});
   }
   function render(){controls(state());renderView()}
   function home(){tab=0;finder.value='';render()}
@@ -252,7 +320,7 @@
     const extra=e.target.closest('[data-extra]');
     if(extra)return simulateExtra(Number(extra.dataset.extra));
     const button=e.target.closest('[data-event]');
-    if(button&&e.detail<2)simulate(Number(button.dataset.event));
+    if(button)simulate(Number(button.dataset.event));
   });
   q('.business').addEventListener('click',e=>{
     const btn=e.target.closest('[data-tab],[data-open]');

@@ -8,25 +8,7 @@
  const stroke=leader.querySelector('.ink-stroke'),tip=leader.querySelector('.ink-head');
  const stops=[...tour.querySelectorAll('.passage')];
  const sheets=[...film.children];
- const shortcuts=[...tour.querySelectorAll('[data-group]')],nav=[...tour.querySelectorAll('[data-nav]')];
- const indexToggle=tour.querySelector('#journal-toggle'),indexLinks=tour.querySelector('#journal-links');
- const meter=tour.querySelector('.journal-meter i');
- let panelAnimation;
- function setIndex(open){
-   if((indexToggle.getAttribute('aria-expanded')==='true')===open)return;
-   panelAnimation?.cancel();
-   indexToggle.setAttribute('aria-expanded',String(open));indexLinks.inert=!open;
-   if(open)indexLinks.hidden=false;
-   if(reduced.matches||!indexLinks.animate){indexLinks.hidden=!open;return}
-   const closed={opacity:0,transform:'translateY(7px) scale(.98)'},shown={opacity:1,transform:'none'};
-   panelAnimation=indexLinks.animate(open?[closed,shown]:[shown,closed],{duration:open?210:145,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'});
-   panelAnimation.onfinish=()=>{indexLinks.hidden=!open;panelAnimation=null};
- }
- indexToggle.addEventListener('click',()=>setIndex(indexToggle.getAttribute('aria-expanded')!=='true'));
- shortcuts.forEach(a=>a.addEventListener('click',()=>{setIndex(false);indexToggle.focus({preventScroll:true})}));
- document.addEventListener('pointerdown',e=>{if(!indexLinks.hidden&&!e.target.closest('.tour-index'))setIndex(false)});
- indexToggle.closest('nav').addEventListener('focusout',e=>{if(!e.currentTarget.contains(e.relatedTarget))setIndex(false)});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!indexLinks.hidden){setIndex(false);indexToggle.focus({preventScroll:true})}});
+ const nav=[...tour.querySelectorAll('[data-nav]')];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const portrait=matchMedia('(max-width:780px) and (orientation:portrait)');
  const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n));
@@ -51,9 +33,7 @@
    if(active>=0){stops[active].classList.remove('under-glass');sheets[active].classList.remove('focused-detail')}
    active=i;stops[i].classList.add('under-glass');sheets[i].classList.add('focused-detail');tour.dataset.scene=String(i);
    const group=i;
-   indexToggle.querySelector('.chapter-label').textContent=nav[group].textContent;
-   indexToggle.dataset.group=String(group);
-   shortcuts.forEach((a,k)=>{if(k===group)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');nav[k].classList.toggle('active',k===group)});
+   nav.forEach((item,k)=>item.classList.toggle('active',k===group));
  }
  function drawArrow(e,progress,stageY,opacity){
    const sx=e.tagX,sy=e.tagY-stageY;
@@ -81,7 +61,6 @@
    select(ratio>.5?hi:lo);
    const progress=reduced.matches?active:lo+ease(clamp((ratio-.32)/.36));
    film.style.transform=`translate3d(0,${-100*progress}%,0)`;
-   meter.style.transform=`scaleY(${(lo+ratio)/(entries.length-1)})`;
    const selected=entries[active],near=clamp((.49-Math.abs(eye-selected.center)/height)/.22);
    drawArrow(selected,progress,stageY,near);
    for(let i=0;i<entries.length;i++){
@@ -93,12 +72,8 @@
    }
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
- shortcuts.forEach((a,i)=>a.addEventListener('keydown',e=>{
-   const dest={ArrowDown:Math.min(i+1,shortcuts.length-1),ArrowUp:Math.max(i-1,0),ArrowRight:Math.min(i+1,shortcuts.length-1),ArrowLeft:Math.max(i-1,0),Home:0,End:shortcuts.length-1}[e.key];
-   if(dest===undefined)return;e.preventDefault();shortcuts[dest].focus({preventScroll:true});
- }));
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',measure);
  window.addEventListener('pageshow',measure);reduced.addEventListener('change',measure);
- if(window.ResizeObserver){const observer=new ResizeObserver(measure);observer.observe(stage);observer.observe(tour)}
+ if(window.ResizeObserver){const observer=new ResizeObserver(measure);observer.observe(stage);observer.observe(tour);observer.observe(document.body)}
  document.fonts?.ready.then(measure);measure();
 })();

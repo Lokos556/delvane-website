@@ -18,7 +18,7 @@
   document.querySelectorAll('.journey-rows article').forEach(row=>observer.observe(row));
   function handleHash(){
     if(location.hash==='#privacy')q('#privacy').open=true;
-    if(location.hash==='#contact')q('#demo-form').scrollIntoView({block:'center'});
+    if(location.hash==='#contact')q('#pricing').scrollIntoView();
   }
   window.addEventListener('hashchange',handleHash);
   document.addEventListener('click',e=>{
@@ -55,14 +55,18 @@
     touch=null;
   });
   const formatter=new Intl.NumberFormat(en?'en-GB':'hu-HU',{maximumFractionDigits:2});
-  const fields=[...document.querySelectorAll('.inputs input')];
+  const fields=['properties','bookings','messages','admin','coord','rate','outside','share'].map(id=>q('#calc-'+id));
   const chartNode=q('.time-chart');
   const results=q('.results');
   let chart,used=false,reported=false;
   function calculate(){
     const invalid=fields.find(field=>!field.validity.valid);
     q('.calc-error').textContent=invalid?(en?'Check the highlighted value.':'Ellenőrizd a kiemelt értéket.'):'';
-    q('.share output').textContent=q('#share').value+'%';
+    for(const field of fields){
+      const o=field.previousElementSibling.querySelector('output');
+      o.textContent=formatter.format(field.valueAsNumber)+' '+o.dataset.unit;
+      field.style.setProperty('--value',(field.valueAsNumber-field.min)/(field.max-field.min)*100+'%');
+    }
     results.classList.toggle('is-invalid',Boolean(invalid));
     if(invalid){
       for(const b of results.querySelectorAll('b'))b.textContent='—';
@@ -78,10 +82,11 @@
       external:outside*12*percent/100,total:year*rate+outside*12,
       part0:parts[0],part1:parts[1],part2:parts[2]};
     for(const b of results.querySelectorAll('[data-result]')){
-      const value=formatter.format(values[b.dataset.result]);
+      const value=formatter.format(Math.round(values[b.dataset.result]*10)/10);
       if(value===b.textContent)continue;
       b.textContent=value;
-      if(used&&!reduced.matches&&b.dataset.result==='saved'){
+      if(b.dataset.result==='days')q('.gauge').classList.toggle('large',value.length>5);
+      if(used&&!reduced.matches&&b.dataset.result==='days'){
         b.getAnimations().forEach(a=>a.cancel());
         b.animate([{translate:'0 .14em',opacity:.65},{translate:'0 0',opacity:1}],{duration:200});
       }
@@ -89,9 +94,9 @@
     if(!chart)return;
     chart.setOption({
       animation:!reduced.matches,animationDuration:420,animationDurationUpdate:200,
-      series:[{type:'pie',center:['50%','95%'],radius:['119%','171%'],startAngle:180,endAngle:0,
-        silent:true,stillShowZeroSum:false,label:{show:false},color:['#e5fa80','#86cbac','#93b3ed'],
-        data:parts.map(value=>({value})),itemStyle:{borderWidth:3,borderColor:'#102820'}}]
+      series:[{type:'pie',center:['50%','97%'],radius:['157%','190%'],startAngle:180,endAngle:0,
+        silent:true,stillShowZeroSum:false,label:{show:false},color:['#285841','#90be94','#d7ec69'],
+        data:year?parts.map(value=>({value})):[{value:1,itemStyle:{color:'#dbe6dd'}}],itemStyle:{borderRadius:9,borderWidth:3,borderColor:'#fff'}}]
     });
   }
   const lazy=new IntersectionObserver(entries=>{
@@ -112,6 +117,68 @@
     used=true;
     calculate();
   });
+  const wizard=q('.quote'),steps=[...wizard.querySelectorAll('[data-step]')],back=q('[data-prev]');
+  const unit=q('[data-step] input[name=units]'),team=q('[data-step] input[name=team]'),form=q('#demo-form');
+  let index=0;
+  function answers(){
+    const picked=i=>steps[i].querySelector('[aria-pressed=true]').textContent.trim();
+    const count=f=>f.value+(f.value===f.max?'+':'');
+    const propertyKind=picked(0);
+    const kind=en?propertyKind:({'Apartmant':'Apartman','Vendégházat':'Vendégház','Panziót':'Panzió','Szállodát':'Szálloda'})[propertyKind];
+    return [kind,count(unit)+(en?(unit.value==='1'?' unit':' units'):' egység'),picked(2),count(team)+(en?(team.value==='1'?' person':' people'):' fő')];
+  }
+  function show(indexWanted,focus=true){
+    index=indexWanted;
+    steps.forEach((s,i)=>s.hidden=i!==index);
+    const step=steps[index],field=step.querySelector('input[type=number]');
+    if(field)sync(field);
+    back.disabled=index===0;
+    q('[data-progress]').textContent=index===4?'✓':(index+1)+' / 4';
+    q('.progress-track div').style.width=Math.min(100,(index+1)*25)+'%';
+    if(index===4){
+      q('.summary-list').replaceChildren(...answers().map(text=>{const el=document.createElement('span');el.textContent=text;return el}));
+    }
+    if(!focus)return;
+    const rect=wizard.getBoundingClientRect();
+    if(rect.top<65||rect.bottom>innerHeight)wizard.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
+    step.querySelector('h2').focus({preventScroll:true});
+    if(!reduced.matches)step.animate([{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:245,easing:'ease-out'});
+  }
+  function sync(field){
+    const step=steps[index],n=field.valueAsNumber;
+    step.querySelector('[data-adjust="-1"]').disabled=n<=1;
+    step.querySelector('[data-adjust="1"]').disabled=n>=Number(field.max);
+    step.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.set)===n)));
+  }
+  wizard.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b||b.type==='submit')return;
+    if(b===back){show(index-1);return}
+    if(b.hasAttribute('data-restart')){
+      wizard.querySelectorAll('[data-answer]').forEach(x=>x.setAttribute('aria-pressed','false'));
+      team.value=unit.value='1';form.reset();q('#form-status').textContent='';q('.contact-details').open=false;
+      show(0);return;
+    }
+    if(b.hasAttribute('data-answer')){
+      steps[index].querySelectorAll('[data-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      show(index+1);return;
+    }
+    const field=steps[index].querySelector('input[type=number]');
+    if(!field)return;
+    if(b.dataset.adjust)field.stepUp(Number(b.dataset.adjust));
+    if(b.dataset.set)field.value=b.dataset.set;
+    sync(field);
+    if(b.hasAttribute('data-next')&&field.reportValidity())show(index+1);
+  });
+  for(const field of [unit,team]){
+    field.addEventListener('input',()=>sync(field));
+    field.addEventListener('keydown',e=>{if(e.key==='Enter'&&field.reportValidity())show(index+1)});
+  }
+  form.addEventListener('formdata',e=>{
+    e.formData.set('units',unit.value);e.formData.set('team',team.value);
+    e.formData.set('notes',answers().join(', '));
+  });
+  show(0,false);
   reduced.addEventListener('change',calculate);
   calculate();
 })();

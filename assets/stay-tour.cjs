@@ -30,7 +30,7 @@ module.exports = function stayTour({t,mark,ctl}){
     history:line('13:40',t('Takarítás kész','Cleaned'))+line('13:41',t('Útmutató elküldve','Directions sent'))+chip(t('14:02  Vendégek megérkeztek','14:02  Guests arrived'))
   };
   const chapters=[t('Ma','Today'),t('Naptár','Calendar'),t('Üzenetek','Inbox'),t('Érkezés','Arrival'),t('Előzmények','History')];
-  const menuIndices=scenes.map((_,i)=>i),txt=s=>s.replace(/\[([^\]]+)\]/g,'<mark>$1</mark>');
+  const txt=s=>s.replace(/\[([^\]]+)\]/g,'<mark>$1</mark>');
   const jottings=[t('2 érkezés','2 arrivals'),t('P + Szo','Fri + Sat'),'14:00?',t('Kulcs a helyén','Key ready'),'17:00'];
 
   const events=scenes.map((s,i)=>`<article class="passage layout-${['hero','right','left','right','wide'][i]} phase-${i}" id="stay-${s.id}" data-stop="${i}">
@@ -39,9 +39,8 @@ module.exports = function stayTour({t,mark,ctl}){
     <div class="margin-note" aria-hidden="true">${journalIllustration(s.id,t)}<span class="ink-caption">${s.note}</span></div><div class="desk-jot" aria-hidden="true">${jottings[i]}</div>${i===0?`<div class="reading-cue" aria-hidden="true"><i></i>${t('Így telik a nap','Scroll through the day')}</div>`:''}
   </article>`).join('');
   const screens=scenes.map(s=>`<div class="app-sheet"><div class="app-view-title"><small>${s.role}</small><strong>${s.title}</strong></div><div class="app-view-content">${panels[s.panel]}</div><div class="app-receipt"><span>${s.foot}</span><b>${s.value}</b></div></div>`).join('');
-  const shortcuts=menuIndices.map((n,g)=>ctl('heron',`<time>${scenes[n].time}</time> ${chapters[g]}`,`href="#stay-${scenes[n].id}" data-group="${g}"`)).join('');
   return `<section id="tour" class="stay-tour" aria-label="${t('Így dolgozik a Delvane','A day with Delvane')}"><div class="tour-stage">
     <div class="tour-device" aria-hidden="true"><i class="side-keys"></i><i class="power-key"></i><div class="metal-lid"><div class="display-glass"><i class="camera-island"></i><div class="app-shell"><div class="app-bar"><span>${mark} Delvane</span><small>${small}</small></div><div class="app-workspace"><div class="app-sidebar"><b>${t('Udvarház','Courtyard House')}</b>${chapters.map((c,i)=>`<span data-nav="${i}">${c}</span>`).join('')}</div><div class="app-viewport"><div class="app-film">${screens}</div></div></div></div><i class="home-indicator"></i></div></div><div class="keyboard-deck"><i class="speaker left"></i><div class="keybed">${Array.from({length:4},()=>'<i></i>').join('')}</div><i class="speaker right"></i><i class="trackpad"></i></div><div class="front-lip"></div></div>
     <svg class="ink-leader" focusable="false" aria-hidden="true"><path class="ink-stroke" pathLength="1"/><path class="ink-head"/></svg>
-    <nav class="tour-index" aria-label="${t('Ugrás a nap egy részéhez','Jump to a part of the day')}">${ctl('heron',`<span class="chapter-sign" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="chapter-label">${chapters[0]}</span>`,'type="button" aria-expanded="false" aria-label="'+t('Ugrás a nap eseményeihez','Jump to a chapter')+'" aria-controls="journal-links" id="journal-toggle"','button')}<div id="journal-links" hidden>${shortcuts}</div></nav><div class="journal-meter" aria-hidden="true"><i></i></div></div><div class="tour-chapters">${events}</div></section>`;
+</div><div class="tour-chapters">${events}</div></section>`;
 };

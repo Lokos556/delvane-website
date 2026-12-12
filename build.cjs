@@ -6,7 +6,7 @@ const render = require('./assets/edition.cjs');
 const pages = ['index','live'];
 const families = new Set(['liquid','shift','heron','reveal','antimetal']);
 const revision = createHash('sha256');
-for (const file of ['brand/doorleaf-symbol.svg','brand/doorleaf-horizontal.svg','brand/doorleaf-horizontal-reverse.svg','brand/favicon.svg','edition.cjs','stay-tour.cjs','journal-illustrations.cjs','stay-tour.css','stay-tour.js','home.cjs','home.js','home.css','live.cjs','live.js','live.css','product.css','edition.css','edition.js','edition-boot.js','fallingwater.jpg','fallingwater-landscape.jpg']) revision.update(fs.readFileSync(path.join(__dirname,'assets',file)));
+for (const file of ['brand/doorleaf-symbol.svg','brand/doorleaf-horizontal.svg','brand/doorleaf-horizontal-reverse.svg','brand/favicon.svg','edition.cjs','stay-tour.cjs','journal-illustrations.cjs','stay-tour.css','stay-tour.js','home.cjs','home.js','home.css','live.cjs','live.js','live.css','glass.css','ui.cjs','edition.css','edition.js','edition-boot.js','fallingwater.jpg','fallingwater-landscape.jpg']) revision.update(fs.readFileSync(path.join(__dirname,'assets',file)));
 const hash = revision.digest('hex').slice(0,12);
 for (const en of [false,true]) {
   const seen = new Set();
@@ -19,11 +19,13 @@ for (const en of [false,true]) {
     titles.add(mainHeading[0]);
     if (/http-equiv=["']refresh|assets\/redirect\.js/.test(html)) throw Error('Redirect found in '+name);
     const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] || '';
-    for(const route of ['#features','#tour','#roi','#pricing',en?'/live-en':'/live']){
+    if((nav.match(/<a /g)||[]).length!==3)throw Error('Three primary destinations required');
+    for(const route of ['#pricing',en?'/live-en':'/live']){
       if(!nav.includes(route+'"'))throw Error('Missing destination '+route+' in '+name);
     }
     const captures=[...html.matchAll(/src="(assets\/app-screens\/[^"]+)"/g)];
     for(const [,file] of captures)fs.accessSync(path.join(__dirname,file));
+    if(captures.some(m=>!m[1].includes('/light-')))throw Error('Expected light mode captures');
     if(new Set(captures.slice(-9).map(match=>match[1])).size!==8)throw Error('Footer needs eight captures');
     for (const tag of html.match(/<(?:button|a)\b[^>]*>/g) || []) {
       const classes = tag.match(/\bclass="([^"]*)"/)?.[1].split(/\s+/) || [];
@@ -31,7 +33,7 @@ for (const en of [false,true]) {
       const kind = tag.match(/\bdata-button="([^"]+)"/)?.[1];
       const regularLink = tag.startsWith('<a ') && !kind && !classes.includes('action') &&
         !/role="button"/.test(tag) && (['brand','credit','skiplink'].some(c=>classes.includes(c)) ||
-          nav.includes(tag) || html.slice(html.indexOf('<footer')).includes(tag) || href?.startsWith('mailto:') || href==='#privacy');
+          nav.includes(tag) || tag.includes('data-page-link=') || tag.includes('data-section=') || html.slice(html.indexOf('<footer')).includes(tag) || href?.startsWith('mailto:') || href==='#privacy');
       if (regularLink) continue;
       if (!families.has(kind) || !classes.includes('action') || !classes.includes(kind)) throw Error('Unrecognized action in '+name+' '+tag);
       seen.add(kind);

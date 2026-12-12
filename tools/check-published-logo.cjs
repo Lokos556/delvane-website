@@ -20,12 +20,7 @@ for (const route of ['index', 'live']) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     const link = /<a class="brand"[^>]*>(<svg\b[\s\S]*?<\/svg>)<\/a>/;
     const mast = html.match(/<header\b[\s\S]*?<\/header>/)?.[0];
-    if (route === 'index') {
-      checkLockup(mast, /<a class="brand"[^>]*>(<svg\b[\s\S]*?<\/svg>)<span class="night-lockup">/, 'light', file);
-      checkLockup(mast, /<span class="night-lockup">(<svg\b[\s\S]*?<\/svg>)<\/span>/, 'dark', file);
-    } else {
-      checkLockup(mast, link, 'dark', file);
-    }
+    checkLockup(mast, link, 'light', file);
     checkLockup(html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0], link, 'dark', file);
     checkLockup(html.match(/<dialog\b[^>]*id="site-menu"[\s\S]*?<\/dialog>/)?.[0],
       /<span class="drawer-wordmark"[^>]*>(<svg\b[\s\S]*?<\/svg>)<\/span>/, 'light', file);
