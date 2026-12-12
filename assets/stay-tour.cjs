@@ -1,58 +1,47 @@
 'use strict';
 const journalIllustration=require('./journal-illustrations.cjs');
-module.exports = function stayTour({t,mark,ctl,link,photo,caption}){
-  const room=t('04-es szoba','Room 04'),desk='Delvane',floor=t('Takarítás','Housekeeping'),owner=t('Tulajdonos','Owner');
+module.exports = function stayTour({t,mark,ctl}){
   const chip=s=>`<strong class="readout" data-detail>${s}</strong>`;
   const line=(a,b)=>`<div class="log-row"><span>${a}</span><b>${b}</b></div>`;
-  const check=s=>`<div class="check-row"><i>✓</i>${s}</div>`;
   const small=t('Mintaadatok','Sample data');
   const scenes=[
-    {id:'booking',time:'00:12',role:desk,head:t("Foglalás éjfélkor? [Aludj tovább.]","Booking at midnight? [Sleep on.]"),body:t("A vendég lefoglalja a szobát. A Delvane frissíti a naptáraidat, válaszol a kérdésekre, és elküldi az érkezés részleteit. Reggelre minden a helyén.","A guest books their room. Delvane updates your calendars, answers their questions and sends arrival details while you sleep."),note:t('Két éjszaka','Two nights'),title:t('Foglalási naptár','Booking calendar'),panel:'calendar',foot:t('Tartózkodás','Length of stay'),value:t('2 éjszaka','2 nights')},
-    {id:'room',time:'00:13',role:desk,head:t("Egy szoba, [egy foglalás.]","Their room [is reserved.]"),body:t("A vendég a 04-es szobát választotta két éjszakára. A Delvane erre a két éjre a többi foglalási oldalon is lezárja a szobát.","The guest chose room 04 for two nights. Delvane closes those dates for that room on the other connected channels."),note:t('Már foglalt','Reserved'),title:t('Lefoglalt szoba','Booked room'),panel:'plan',foot:t('A foglalásban','On the booking'),value:room},
-    {id:'checkout',time:'10:45',role:desk,head:t("A vendég elmegy. [Indul a takarítás.]","Checked out. [Time for a changeover.]"),body:t("Az előző vendég kijelentkezett. Anna listáján már ott a szobaszám és a következő érkezés ideje. Egyikőtöknek sem kell telefonálnia.","The previous guest has checked out. Anna’s list already shows the room and the next arrival time. Nobody needs to call her."),note:t('Még takarítani kell','Still to clean'),title:t('Szobaállapot','Room status'),panel:'checkout',foot:t('Utolsó esemény','Last event'),value:'10:45'},
-    {id:'message',time:'11:24',role:desk,head:t("„Jöhetünk [kettőre?]”","“Can we come [at two?]”"),body:t("A Delvane felismeri a foglalást, és rögtön visszaír: „Még takarítunk. Szólunk, amint kész a szobátok.” A vendég ugyanott kap választ, ahol írt.","Delvane finds the booking and replies in the same conversation: “We’re still cleaning. We’ll let you know as soon as your room is ready.”"),note:t('A vendég kérése','Their request'),title:t('Vendégüzenet','Guest inbox'),panel:'chat',foot:t('Ígért időpont','Confirmed time'),value:t('Még nyitott','Pending')},
-    {id:'assign',time:'11:26',role:floor,head:t("Anna látja, [mivel kezdjen.]","Anna knows [where to start.]"),body:t("A korábbi érkezés miatt a 04-es kerül előre a takarítási listán. Anna a telefonján látja, hogy háromnegyed kettőre kell elkészülnie.","Room 04 moves up the cleaning list for the early arrival. Anna can see the 1:45 deadline on her phone."),note:t('Anna feladata','Assigned to Anna'),title:t('Munkabeosztás','Work assignment'),panel:'assign',foot:t('Határidő','Due by'),value:'13:45'},
-    {id:'fault',time:'12:08',role:floor,head:t("Akad [a kilincs.]","A latch [needs fixing.]"),body:t("Anna takarítás közben észreveszi, hogy szorul az erkélyajtó. A szobánál jelzi a hibát, így a karbantartó rögtön tudja, mit és hol kell megjavítania.","Anna notices the balcony door sticking and logs it against the room. Maintenance has the location and the problem in one place."),note:t('Nyitott hiba','Still open'),title:t('Karbantartás','Maintenance'),panel:'fault',foot:t('Helyszín','Location'),value:t('Erkélyajtó','Balcony door')},
-    {id:'repair',time:'12:34',role:t('Karbantartás','Maintenance'),head:t("Az erkélyajtó [újra zár.]","The door [locks again.]"),body:t("A karbantartó megigazítja a kilincset, kipróbálja, és készre jelöli a javítást. A Delvane a szobához menti, mikor készült el.","Maintenance adjusts and tests the latch, then marks the repair complete. Delvane keeps the time with the room record."),note:t('Ellenőrizve','Tested here'),title:t('Javítási napló','Repair log'),panel:'repair',foot:t('Lezárta','Closed by'),value:t('Karbantartás','Maintenance')},
-    {id:'checklist',time:'13:10',role:floor,head:t("Friss ágynemű. [Tiszta fürdő.]","Fresh linen. [Clean bathroom.]"),body:t("Anna kipipálta, amivel végzett. Már csak egyszer körbenéz a szobában, mielőtt készre jelöli.","Anna ticks off the finished jobs. One final walk around the room remains before she marks it ready."),note:t('Még egy','One to go'),title:t('Takarítási lista','Cleaning checklist'),panel:'checklist',foot:t('Lezárt teendők','Completed tasks'),value:'2 / 3'},
-    {id:'ready',time:'13:40',role:owner,head:t("Mehet az üzenet: [kész a szoba.]","Room ready. [Time to write back.]"),body:t("Anna végzett. A Delvane most már pontos választ tud adni a korábbi érkezésre, akkor is, ha közben a szomszéd szobában még takarítanak.","Anna has finished. Delvane can confirm the early arrival even while the room next door is still being cleaned."),note:t('Ez már átadható','Ready to hand over'),title:t('Szobák átadása','Room readiness'),panel:'ready',foot:t('Átadható szobák','Ready rooms'),value:'2 / 3'},
-    {id:'reply',time:'13:45',role:desk,head:t("„Igen, [várunk kettőre!]”","“Yes, [see you at two!]”"),body:t("A Delvane visszaír a vendégnek ugyanabban a beszélgetésben. Neked még a foglalási oldalra sem kellett belépned.","Delvane confirms the time in the original conversation. You never had to open the booking site."),note:t('Válasz elküldve','Reply sent'),title:t('Válasz a vendégnek','Reply to guest'),panel:'reply',foot:t('Küldés ideje','Sent at'),value:'13:45'},
-    {id:'arrive',time:'14:00',role:desk,head:t("A vendég [hazatalál.]","Everything they need [at the door.]"),body:t("A pontos cím, a bejutás menete és a szobaszám már ott van a vendég telefonján. A kapu előtt sem kell felhívnia.","The guest already has the address, room number and entry instructions on their phone. No call from the doorstep."),note:t('Megérkezett','Checked in'),title:t('Mai érkezések','Today’s arrivals'),panel:'arrive',foot:t('Érkeztetés','Check-in'),value:'14:00'},
-    {id:'handover',time:'17:00',role:owner,head:t("Az este [már a tiéd.]","The evening [is yours.]"),body:t("Foglalás, javítás, megérkezés: a nap eseményeit bármikor visszanézheted. Ha ma inkább letennéd a telefont, tedd le nyugodtan.","The booking, repair and check-in are there whenever you want to look back. Tonight you can put your phone down."),note:t('Egy helyen','All filed here'),title:t('A nap eseményei','Daily log'),panel:'handover',foot:t('Szobaszám','Room'),value:'04'}
+    {id:'checklist',time:'08:00',role:'Autopilot',head:t('Mi várható [ma?]','What’s [on today?]'),
+      body:t('Két érkezés, egy távozás. Az Autopilot már időzítette a takarítást.','Two arrivals, one departure. Autopilot has already scheduled the clean.'),
+      note:t('Mai terv','Today'),title:t('Mai áttekintés','Today'),panel:'today',foot:t('Takarítás','Cleaning'),value:'11:00'},
+    {id:'booking',time:'09:16',role:'Delvane',head:t('Péntektől [két éj]','[Two nights] from Friday'),
+      body:t('A vendég két éjszakát foglalt. A többi oldalon már csak vasárnaptól szabad a szoba.','The guest booked two nights. Other channels now show the room as available from Sunday.'),
+      note:t('Péntek','Friday'),title:t('Foglalási naptár','Calendar'),panel:'calendar',foot:t('Naptárak','Calendars'),value:t('Frissítve','Updated')},
+    {id:'reply',time:'11:24',role:'Delvane',head:t('„Jöhetünk [kettőre?]”','“Can we come [at two?]”'),
+      body:t('A Delvane látja, hogy még takarítanak. A vendégnek is szól, amint elkészültek.','Delvane sees the clean in progress and will let the guest know when it’s done.'),
+      note:t('Elküldve','Sent'),title:t('Üzenetek','Inbox'),panel:'reply',foot:t('Válasz','Reply'),value:'11:24'},
+    {id:'ready',time:'13:40',role:t('Érkezés','Arrival'),head:t('Már [jöhetnek.]','[Ready] for guests'),
+      body:t('Anna végzett a takarítással. A vendégek megkapták a bejutási útmutatót.','Anna has finished cleaning. The guests have their entry instructions.'),
+      note:t('Elkészült','Ready'),title:t('Szobák állapota','Room status'),panel:'ready',foot:t('Korai érkezés','Early arrival'),value:'14:00'},
+    {id:'handover',time:'17:00',role:'Autopilot',head:t('Mi történt [azóta?]','What happened [next?]'),
+      body:t('Ha kíváncsi vagy a részletekre, az előzményekben percre pontosan visszanézheted őket.','Open the history whenever you want a minute-by-minute account.'),
+      note:t('Lezárva','Complete'),title:t('Előzmények','History'),panel:'history',foot:t('Jóváhagyásra vár','Awaiting approval'),value:'0'}
   ];
-  const ready=t('Átadható','Ready'),open=t('Nyitva','Open');
+  const ready=t('Átadható','Ready');
   const panels={
-    calendar:`<div class="calendar-days"><i></i>${['F','S','S','M','T'].map((v,i)=>`<b>${t(['P','Szo','V','H','K'][i],v)}</b>`).join('')}</div>${['02','03','04','05'].map((v,i)=>`<div class="calendar-row"><label>${v}</label><div><i style="--start:${[0,53,20,2][i]}%;--span:${[36,46,40,40][i]}%" ${i===2?'data-detail':''}>${i===2?t('2 éj','2 nights'):''}</i></div></div>`).join('')}`,
-    plan:`<div class="rooms-plan"><span>02</span><span>03</span><span data-detail>04</span><span>05</span></div>`,
-    checkout:line(t('Távozás','Checked out'),'10:45')+`<div class="status-block">${chip(t('Takarításra vár','Needs cleaning'))}</div>`,
-    chat:`<div class="message-slip"><small>${t('Vendég','Guest')} / 11:24</small>${chip(t('Odaérhetünk kettőre?','Could we arrive at two?'))}</div>`,
-    assign:`<div class="avatar-row"><i>AK</i><div><small>${t('Felelős','Assigned to')}</small>${chip('Anna K.')}</div></div>`+line(t('Szoba','Room'),'04'),
-    fault:`<div class="status-block warn">${chip(open)}<b>${t('Laza kilincs','Loose latch')}</b><small>${t('04-es szoba / erkélyajtó','Room 04 / balcony door')}</small></div>`,
-    repair:`<div class="repair-log">${line('12:08',t('Bejelentve','Reported'))}${line('12:21',t('Folyamatban','In progress'))}<div class="log-row"><span>12:34</span>${chip(t('Kipróbálva','Tested'))}</div></div>`,
-    checklist:check(t('Ágyneműcsere','Fresh linen'))+check(t('Fürdőszoba','Bathroom'))+`<div class="check-row waiting"><i>○</i>${chip(t('Szoba ellenőrzése','Final room check'))}</div>`,
+    today:line(t('Érkezések','Arrivals'),'2')+line(t('Távozások','Departures'),'1')+chip(t('Takarítás ütemezve','Cleaning scheduled')),
+    calendar:`<div class="calendar-days"><i></i>${['F','S','S','M','T'].map((v,i)=>`<b>${t(['P','Szo','V','H','K'][i],v)}</b>`).join('')}</div>${['02','03','04','05'].map((v,i)=>`<div class="calendar-row"><label>${v}</label><div><i style="--start:${[0,53,0,2][i]}%;--span:${[36,46,40,40][i]}%" ${i===2?'data-detail':''}>${i===2?t('2 éj','2 nights'):''}</i></div></div>`).join('')}`,
+    reply:`<div class="message-slip sent"><small>Delvane / 11:24</small>${chip(t('Még takarítunk. Szólunk, amint jöhettek!','We’re still cleaning. We’ll let you know when it’s ready!'))}</div>`,
     ready:`<div class="ready-rows"><div><b>04</b>${chip(ready)}</div><div><b>05</b><span>${t('Takarítás','Cleaning')}</span></div><div><b>06</b><span>${ready}</span></div></div>`,
-    reply:`<div class="message-slip sent"><small>${desk} / 13:45</small>${chip(t('A szoba készen áll. Várunk kettőre!','Your room is ready. See you at two!'))}</div>`,
-    arrive:`<div class="status-block arrival"><span class="room-key">04</span>${chip(t('Megérkezett','Checked in'))}</div>`,
-    handover:`<div class="repair-log">${line('12:34',t('Kilincs javítva','Latch repaired'))}${line('13:45',t('Válasz elküldve','Reply sent'))}<div class="log-row"><span>14:00</span>${chip(t('Vendég érkezett','Guest checked in'))}</div></div>`
+    history:line('13:40',t('Takarítás kész','Cleaned'))+line('13:41',t('Útmutató elküldve','Directions sent'))+chip(t('14:02  Vendégek megérkeztek','14:02  Guests arrived'))
   };
-  const chapters=[t('Foglalás','Booking'),t('Vendégkérés','Guest request'),t('Szobaelőkészítés','Room preparation'),t('Érkezés','Arrival')];
-  const menuIndices=[0,3,6,9],txt=s=>s.replace(/\[([^\]]+)\]/g,'<mark>$1</mark>');
-  const jottings=[
-    t('Szo + V','Sat + Sun'),t('Két éjszakára','For two nights'),t('Kulcs leadva','Key returned'),
-    '14:00?',t('13:45 előtt','Before 13:45'),t('Erkélyajtó','Balcony door'),
-    t('Zár kipróbálva','Latch tested'),'2 / 3',t('05: takarítás','05: cleaning'),
-    t('Várunk kettőre!','See you at two!'),t('04-es kulcs','Key 04'),t('Mai események','Today’s events')
-  ];
-  const events=scenes.map((s,i)=>`<article class="passage layout-${['hero','right','left','wide','left','right','wide','left','right','wide','left','right'][i]} phase-${Math.floor(i/3)}" id="stay-${s.id}" data-stop="${i}">
-    <div class="chapter-title"><div class="chapter-log"><time>${s.time}</time><span>${s.role}</span></div><${i?'h2':'h1'}>${txt(s.head)}</${i?'h2':'h1'}></div>
-    <div class="chapter-copy"><p>${s.body}</p><span class="screen-reading">${small}. ${s.title}. ${s.foot}: ${s.value}.</span>${i===2?link('reveal',t('Az app működése','Explore the app'),'platform'):i===7?link('reveal',t('Napi működés','Explore operations'),'approach'):i===11?link('reveal',t('Tulajdonosoknak','For owners'),'owners'):''}</div>
+  const chapters=[t('Ma','Today'),t('Naptár','Calendar'),t('Üzenetek','Inbox'),t('Érkezés','Arrival'),t('Előzmények','History')];
+  const menuIndices=scenes.map((_,i)=>i),txt=s=>s.replace(/\[([^\]]+)\]/g,'<mark>$1</mark>');
+  const jottings=[t('2 érkezés','2 arrivals'),t('P + Szo','Fri + Sat'),'14:00?',t('Kulcs a helyén','Key ready'),'17:00'];
+
+  const events=scenes.map((s,i)=>`<article class="passage layout-${['hero','right','left','right','wide'][i]} phase-${i}" id="stay-${s.id}" data-stop="${i}">
+    <div class="chapter-title"><div class="chapter-log"><time>${s.time}</time><span>${s.role}</span></div><h2>${txt(s.head)}</h2></div>
+    <div class="chapter-copy"><p>${s.body}</p><span class="screen-reading">${small}. ${s.title}. ${s.foot}: ${s.value}.</span></div>
     <div class="margin-note" aria-hidden="true">${journalIllustration(s.id,t)}<span class="ink-caption">${s.note}</span></div><div class="desk-jot" aria-hidden="true">${jottings[i]}</div>${i===0?`<div class="reading-cue" aria-hidden="true"><i></i>${t('Így telik a nap','Scroll through the day')}</div>`:''}
   </article>`).join('');
-  const screens=scenes.map(s=>`<div class="app-sheet"><div class="app-view-title"><small>${s.role} / 04</small><strong>${s.title}</strong></div><div class="app-view-content">${panels[s.panel]}</div><div class="app-receipt"><span>${s.foot}</span><b>${s.value}</b></div></div>`).join('');
+  const screens=scenes.map(s=>`<div class="app-sheet"><div class="app-view-title"><small>${s.role}</small><strong>${s.title}</strong></div><div class="app-view-content">${panels[s.panel]}</div><div class="app-receipt"><span>${s.foot}</span><b>${s.value}</b></div></div>`).join('');
   const shortcuts=menuIndices.map((n,g)=>ctl('heron',`<time>${scenes[n].time}</time> ${chapters[g]}`,`href="#stay-${scenes[n].id}" data-group="${g}"`)).join('');
-  return `<main id="main"><section class="stay-tour" aria-label="${t('Így dolgozik a Delvane','A day with Delvane')}"><div class="tour-stage">
+  return `<section id="tour" class="stay-tour" aria-label="${t('Így dolgozik a Delvane','A day with Delvane')}"><div class="tour-stage">
     <div class="tour-device" aria-hidden="true"><i class="side-keys"></i><i class="power-key"></i><div class="metal-lid"><div class="display-glass"><i class="camera-island"></i><div class="app-shell"><div class="app-bar"><span>${mark} Delvane</span><small>${small}</small></div><div class="app-workspace"><div class="app-sidebar"><b>${t('Udvarház','Courtyard House')}</b>${chapters.map((c,i)=>`<span data-nav="${i}">${c}</span>`).join('')}</div><div class="app-viewport"><div class="app-film">${screens}</div></div></div></div><i class="home-indicator"></i></div></div><div class="keyboard-deck"><i class="speaker left"></i><div class="keybed">${Array.from({length:4},()=>'<i></i>').join('')}</div><i class="speaker right"></i><i class="trackpad"></i></div><div class="front-lip"></div></div>
     <svg class="ink-leader" focusable="false" aria-hidden="true"><path class="ink-stroke" pathLength="1"/><path class="ink-head"/></svg>
-    <nav class="tour-index" aria-label="${t('Ugrás a nap egy részéhez','Jump to a part of the day')}">${ctl('heron',`<span class="chapter-sign" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="chapter-label">${chapters[0]}</span>`,'type="button" aria-expanded="false" aria-label="'+t('Ugrás a nap eseményeihez','Jump to a chapter')+'" aria-controls="journal-links" id="journal-toggle"','button')}<div id="journal-links" hidden>${shortcuts}</div></nav><div class="journal-meter" aria-hidden="true"><i></i></div></div><div class="tour-chapters">${events}</div></section>
-    </main>`;
+    <nav class="tour-index" aria-label="${t('Ugrás a nap egy részéhez','Jump to a part of the day')}">${ctl('heron',`<span class="chapter-sign" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="chapter-label">${chapters[0]}</span>`,'type="button" aria-expanded="false" aria-label="'+t('Ugrás a nap eseményeihez','Jump to a chapter')+'" aria-controls="journal-links" id="journal-toggle"','button')}<div id="journal-links" hidden>${shortcuts}</div></nav><div class="journal-meter" aria-hidden="true"><i></i></div></div><div class="tour-chapters">${events}</div></section>`;
 };

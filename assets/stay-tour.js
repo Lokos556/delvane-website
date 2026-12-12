@@ -1,7 +1,7 @@
 (function roomJournal(){
  const tour=document.querySelector('.stay-tour');if(!tour)return;
  const stage=tour.querySelector('.tour-stage');
- const glass=tour.querySelector('.display-glass');
+
  const film=tour.querySelector('.app-film');
  const viewport=tour.querySelector('.app-viewport');
  const leader=tour.querySelector('.ink-leader');
@@ -31,7 +31,7 @@
  const portrait=matchMedia('(max-width:780px) and (orientation:portrait)');
  const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n));
  const ease=x=>x*x*(3-2*x);
- let entries=[],frame=0,active=-1,height=0,stageStart=0,stageEnd=0,viewTop=0,viewBottom=0,sheetH=0,intro;
+ let entries=[],frame=0,active=-1,height=0,stageStart=0,stageEnd=0,viewTop=0,viewBottom=0,sheetH=0;
  function measure(){
    const sy=scrollY,sbox=stage.getBoundingClientRect(),pane=viewport.getBoundingClientRect();
    height=sbox.height;
@@ -50,7 +50,7 @@
    if(active===i)return;
    if(active>=0){stops[active].classList.remove('under-glass');sheets[active].classList.remove('focused-detail')}
    active=i;stops[i].classList.add('under-glass');sheets[i].classList.add('focused-detail');tour.dataset.scene=String(i);
-   const group=Math.floor(i/3);
+   const group=i;
    indexToggle.querySelector('.chapter-label').textContent=nav[group].textContent;
    indexToggle.dataset.group=String(group);
    shortcuts.forEach((a,k)=>{if(k===group)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');nav[k].classList.toggle('active',k===group)});
@@ -94,16 +94,11 @@
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
  shortcuts.forEach((a,i)=>a.addEventListener('keydown',e=>{
-   const dest={ArrowDown:Math.min(i+1,3),ArrowUp:Math.max(i-1,0),ArrowRight:Math.min(i+1,3),ArrowLeft:Math.max(i-1,0),Home:0,End:3}[e.key];
+   const dest={ArrowDown:Math.min(i+1,shortcuts.length-1),ArrowUp:Math.max(i-1,0),ArrowRight:Math.min(i+1,shortcuts.length-1),ArrowLeft:Math.max(i-1,0),Home:0,End:shortcuts.length-1}[e.key];
    if(dest===undefined)return;e.preventDefault();shortcuts[dest].focus({preventScroll:true});
  }));
- function cancelIntro(){if(intro){intro.cancel();intro=null}glass.style.removeProperty('clip-path')}
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',measure);
- window.addEventListener('pageshow',measure);reduced.addEventListener('change',()=>{cancelIntro();measure()});
+ window.addEventListener('pageshow',measure);reduced.addEventListener('change',measure);
  if(window.ResizeObserver){const observer=new ResizeObserver(measure);observer.observe(stage);observer.observe(tour)}
  document.fonts?.ready.then(measure);measure();
- if(!location.hash&&scrollY<4&&!reduced.matches&&window.anime?.animate){
-   intro=window.anime.animate(glass,{clipPath:['inset(43% 34% round 8px)','inset(0% round 0px)'],duration:730,ease:'outQuart',onComplete:()=>{glass.style.removeProperty('clip-path');intro=null}});
-   window.addEventListener('scroll',cancelIntro,{once:true,passive:true});
- }
 })();
