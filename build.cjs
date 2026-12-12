@@ -6,7 +6,7 @@ const render = require('./assets/edition.cjs');
 const pages = ['index','live'];
 const families = new Set(['liquid','shift','heron','reveal','antimetal']);
 const revision = createHash('sha256');
-for (const file of ['brand/doorleaf-symbol.svg','brand/doorleaf-horizontal.svg','brand/doorleaf-horizontal-reverse.svg','brand/favicon.svg','edition.cjs','stay-tour.cjs','journal-illustrations.cjs','stay-tour.css','stay-tour.js','home.cjs','home.js','home.css','live.cjs','live.js','live.css','glass.css','ui.cjs','edition.css','edition.js','edition-boot.js','fallingwater.jpg','fallingwater-landscape.jpg']) revision.update(fs.readFileSync(path.join(__dirname,'assets',file)));
+for (const file of ['brand/doorleaf-symbol.svg','brand/doorleaf-horizontal.svg','brand/doorleaf-horizontal-reverse.svg','brand/favicon.svg','edition.cjs','stay-tour.cjs','journal-illustrations.cjs','stay-tour.css','stay-tour.js','home.cjs','home.js','home.css','live.cjs','live.js','live.css','glass.css','ui.cjs','edition.css','edition.js','edition-boot.js','fallingwater.webp','fallingwater-thumb.webp','fallingwater-landscape.webp','vendor/inter/Inter-Variable.woff2']) revision.update(fs.readFileSync(path.join(__dirname,'assets',file)));
 const hash = revision.digest('hex').slice(0,12);
 for (const en of [false,true]) {
   const seen = new Set();
@@ -44,7 +44,8 @@ for (const en of [false,true]) {
 }
 
 const legacy={platform:'tour',approach:'features',owners:'roi',demo:'live'};
-const redirects=[];
+// The host-specific rule applies when www is routed to this Pages project.
+const redirects=['https://www.delvane.app/* https://delvane.app/:splat 301'];
 for(const [route,target] of Object.entries(legacy)){
   for(const suffix of ['','-en']){
     const from=route+suffix;
@@ -56,3 +57,15 @@ for(const [route,target] of Object.entries(legacy)){
 }
 fs.writeFileSync(path.join(__dirname,'_redirects'),redirects.join('\n')+'\n');
 console.log('Built bilingual home, live experience and eight legacy redirects.');
+
+// Use the canonical URLs emitted by the renderer. Legacy redirects, the error
+// page, dynamic endpoints and any future private routes are excluded by default.
+const routes=['index','index-en','live','live-en'].map(file=>{
+  const html=fs.readFileSync(path.join(__dirname,file+'.html'),'utf8');
+  const url=html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if(url!=='https://delvane.app/'+(file==='index'?'':file)||/name="robots"[^>]+noindex/i.test(html))throw Error('Non-canonical marketing page '+file);
+  return url;
+});
+const sitemap=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...routes.map(url=>'  <url><loc>'+url+'</loc></url>'),'</urlset>',''].join('\n');
+fs.writeFileSync(path.join(__dirname,'sitemap.xml'),sitemap);
+fs.writeFileSync(path.join(__dirname,'robots.txt'),'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://delvane.app/sitemap.xml\n');

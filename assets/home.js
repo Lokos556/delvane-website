@@ -14,6 +14,17 @@
   // Adapt the sliding selection and swipe behaviour to the site's native buttons.
   const choices=[...document.querySelectorAll('[data-choice]')];
   const switcher=q('.switcher');
+  // Only the comparison switch uses Anime.js on this page.
+  if(!reduced.matches){
+    const comparisonLoader=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return;
+      comparisonLoader.disconnect();
+      const script=document.createElement('script');
+      script.src='assets/vendor/animejs/anime.umd.min.js';
+      document.head.append(script);
+    },{rootMargin:'900px'});
+    comparisonLoader.observe(switcher);
+  }
   let current=0,touch;
   function select(index,focus){
     current=(index+choices.length)%choices.length;
@@ -23,8 +34,12 @@
       row.querySelectorAll('p').forEach((p,i)=>p.hidden=i!==current);
     });
     if(focus)choices[current].focus();
-    if(window.anime&&!reduced.matches){
+    if(!reduced.matches){
       const paragraphs=document.querySelectorAll('.paths article p:not([hidden])');
+      if(!window.anime){
+        for(const item of paragraphs)item.animate([{translate:'0 18px',opacity:.45},{translate:'0 0',opacity:1}],{duration:265,easing:'ease-out'});
+        return;
+      }
       window.anime.animate(paragraphs,{translateY:[18,0],opacity:[.45,1],duration:265,ease:'outQuart'});
     }
   }
@@ -94,7 +109,7 @@
     if(!entries.some(item=>item.isIntersecting))return;
     lazy.disconnect();
     const script=document.createElement('script');
-    script.src='assets/vendor/echarts/echarts.min.js';
+    script.src='assets/vendor/echarts/pie-6.1.0.min.js';
     script.onload=()=>{
       chart=window.echarts.init(chartNode,null,{renderer:'svg'});
       new ResizeObserver(()=>chart.resize()).observe(chartNode);

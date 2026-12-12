@@ -24,8 +24,8 @@ for (const route of ['index', 'live']) {
     checkLockup(html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0], link, 'dark', file);
     checkLockup(html.match(/<dialog\b[^>]*id="site-menu"[\s\S]*?<\/dialog>/)?.[0],
       /<span class="drawer-wordmark"[^>]*>(<svg\b[\s\S]*?<\/svg>)<\/span>/, 'light', file);
-    for (const icon of ['favicon.ico', 'assets/brand/favicon.svg', 'assets/brand/apple-touch-icon.png', 'site.webmanifest']) {
-      if (!html.includes('href="' + icon + '?v=')) throw Error(file + ' omits ' + icon);
+    for (const icon of ['favicon.ico', 'assets/brand/icon-192.png', 'assets/brand/favicon.svg', 'assets/brand/apple-touch-icon.png', 'site.webmanifest']) {
+      if (!html.includes('href="/' + icon + '"')) throw Error(file + ' omits ' + icon);
     }
   }
 }

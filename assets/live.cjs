@@ -30,10 +30,14 @@ module.exports=function live({t,mark,button,link,icon}){
           <nav aria-label="${t('Az alkalmazás nézetei','App views')}">${tabs.map((tab,i)=>tool(symbols[i],tab,`data-tab="${i}" aria-pressed="${!i}"`)).join('')}</nav>
           <div class="workspace">
             <div class="app-caption">${t('Bemutató · Fiktív adatok','Demo · Sample data')}<span class="property-name"></span></div>
-            <div class="workspace-title"><div><h2></h2><time></time></div>
+            <div class="workspace-title"><div><h2>${tabs[0]}</h2><time></time></div>
               <div class="today-views" hidden>${button('heron','Autopilot','data-panel="core" aria-pressed="true"')}${button('heron',t('24 óra','24 hours'),'data-panel="forecast" aria-pressed="false"')}</div>
               <label class="find">${icon('search')}<input id="finder" type="search" maxlength="80" placeholder="${t('Keresés…','Search…')}" aria-label="${t('Keresés a szálláshelyen','Search property')}"></label></div>
-            <div class="app-data"></div>
+            <div class="app-data">
+              <article><h3>Delvane Autopilot</h3>
+                <p>${t('A Delvane Business interaktív bemutatójában egy kitalált foglalást követhetsz végig. A vendég vonata késik. Nézd meg, hogyan változik az érkezési idő, milyen választ kap a vendég, és mikorra készül el a lakás.', 'Follow a fictional reservation in the Delvane Business demo. A train is delayed. See the revised arrival, the message the guest receives and the turnover schedule.')}</p>
+              </article>
+            </div>
           </div>
         </div>
         <div class="spot" hidden aria-hidden="true"></div>

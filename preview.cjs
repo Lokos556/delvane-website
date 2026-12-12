@@ -2,9 +2,9 @@
   const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),os=require('node:os');
   const port=Number(process.env.PORT||4819),lan=process.argv.includes('--lan');
   const hosts=['127.0.0.1',...(lan?Object.values(os.networkInterfaces()).flat().filter(n=>n.family==='IPv4'&&!n.internal&&/^(?:192\.168\.|10\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(n.address)).map(n=>n.address):[])];
-  const assets=['assets/glass.css','assets/vendor/inter/Inter-Variable.ttf','assets/home.css','assets/live.css','assets/live.js','assets/home.js',...fs.readdirSync(path.join(__dirname,'assets/app-screens')).map(name=>'assets/app-screens/'+name),'favicon.png','favicon-light.png','favicon.ico',...fs.readdirSync(path.join(__dirname,'assets','brand')).filter(name=>/\.(svg|png)$/.test(name)).map(name=>'assets/brand/'+name),'site.webmanifest','assets/fallingwater.jpg','assets/fallingwater-landscape.jpg','assets/stay-tour.css','assets/stay-tour.js','assets/product.css','assets/product.js','assets/demo-visit.js','assets/facade.js','assets/edition.css','assets/edition.js','assets/edition-boot.js','assets/vendor/animejs/anime.umd.min.js','assets/vendor/echarts/echarts.min.js','assets/vendor/space-grotesk/space-grotesk-latin-wght-normal.woff2','assets/vendor/space-grotesk/space-grotesk-latin-ext-wght-normal.woff2'];
+  const assets=['404.html','robots.txt','sitemap.xml','assets/fallingwater.webp','assets/fallingwater-thumb.webp','assets/fallingwater-landscape.webp','assets/vendor/inter/Inter-Variable.woff2','assets/brand/delvane-hu.jpg','assets/brand/delvane-en.jpg','assets/glass.css','assets/vendor/inter/Inter-Variable.ttf','assets/home.css','assets/live.css','assets/live.js','assets/home.js',...fs.readdirSync(path.join(__dirname,'assets/app-screens')).map(name=>'assets/app-screens/'+name),'favicon.png','favicon-light.png','favicon.ico',...fs.readdirSync(path.join(__dirname,'assets','brand')).filter(name=>/\.(svg|png)$/.test(name)).map(name=>'assets/brand/'+name),'site.webmanifest','assets/fallingwater.jpg','assets/fallingwater-landscape.jpg','assets/stay-tour.css','assets/stay-tour.js','assets/product.css','assets/product.js','assets/demo-visit.js','assets/facade.js','assets/edition.css','assets/edition.js','assets/edition-boot.js','assets/vendor/animejs/anime.umd.min.js','assets/vendor/echarts/pie-6.1.0.min.js','assets/vendor/echarts/echarts.min.js','assets/vendor/space-grotesk/space-grotesk-latin-wght-normal.woff2','assets/vendor/space-grotesk/space-grotesk-latin-ext-wght-normal.woff2'];
   const pages=['live','index','platform','approach','owners','demo'].flatMap(x=>['.html','-en.html'].map(ext=>x+ext));
-  const files=new Set([...assets,...pages]),types={'.ttf':'font/ttf','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};
+  const files=new Set([...assets,...pages]),types={'.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8','.ttf':'font/ttf','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};
   const headerLines=fs.readFileSync(path.join(__dirname,'_headers'),'utf8').split(/\r?\n/).filter(x=>/^\s+\S+:/u.test(x));
   const redirects=new Map(fs.readFileSync(path.join(__dirname,'_redirects'),'utf8').trim().split(/\r?\n/).map(line=>line.split(' ')));
   function serve(req,res){
@@ -13,11 +13,14 @@
       res.writeHead(301,{Location:redirects.get(route)});res.end();return;
     }
     const pathname=route.slice(1)||'index';
-    const file=pages.includes(pathname+'.html')?pathname+'.html':pathname;
+    const file=route==='/404'?'404.html':pages.includes(pathname+'.html')?pathname+'.html':pathname;
     if(req.method==='POST'&&file==='api/demo-request'){
       req.resume();res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end('{"ok":true,"preview":true}');return;
     }
-    if(!['GET','HEAD'].includes(req.method)||!files.has(file)){res.writeHead(404);res.end();return}
+    if(!['GET','HEAD'].includes(req.method)||!files.has(file)){
+      res.writeHead(404,{'Content-Type':types['.html']});
+      res.end(req.method==='HEAD'?'':fs.readFileSync(path.join(__dirname,'404.html')));return
+    }
     for(const line of headerLines){const colon=line.indexOf(':');res.setHeader(line.slice(0,colon).trim(),line.slice(colon+1).trim())}
     res.setHeader('Content-Type',types[path.extname(file)]);res.setHeader('Cache-Control','no-cache');
     if(req.method==='HEAD'){res.end();return}

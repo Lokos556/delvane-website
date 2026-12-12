@@ -5,7 +5,7 @@ module.exports=function home({t,en,mark,ctl,link,button,icon,capture}){
   const journey=[
     ['calendar','19:09',t('Két éj a tetőtérben','Two nights in the loft'),t('A Delvane a többi foglalási oldalon is lezárja ezt a két éjszakát.','Delvane blocks both nights on your other booking sites.')],
     ['chat','21:48',t('„Este tízre érünk oda.”','“We’ll be there at ten.”'),t('A vendég ugyanott kapja meg a kapukódot és az útbaigazítást, ahol írt.','Your guest gets the door code and directions in the same conversation.')],
-    ['key','22:03',t('A vendég megérkezett','Your guest is in'),t('A Delvane már érkezés előtt bekérte a vendégadatokat. A bejelentkezést a naplóban is látod.','Delvane collected registration details in advance. Check-in appears in the activity log.')],
+    ['key','22:03',t('Online vendégbejelentkezés','Your guest is in'),t('A vendég még érkezés előtt megadta az adatait. A bejelentkezést a naplóban is látod.','Delvane collected registration details in advance. Check-in appears in the activity log.')],
     ['clean','10:15',t('Vasárnapi vendégváltás','Sunday turnover'),t('A takarító már tudja, mikorra kell elkészülnie. A Delvane közben előkészíti a számlázást.','The cleaner has a deadline for the next arrival. Delvane prepares the invoice details.')]
   ];
   const comparison=[
@@ -27,7 +27,7 @@ module.exports=function home({t,en,mark,ctl,link,button,icon,capture}){
   const trust=[
     ['sync',t('Foglalási oldalak','Booking channels'),t('A Channexen keresztül a foglalások, a szabad időpontok és az árak is szinkronban maradnak.','Channex keeps bookings, availability and rates in sync.')],
     ['home',t('Házirend','House rules'),t('A vendég mindig a lefoglalt szálláshoz kap útmutatót, a parkolástól a kulcsátvételig.','Parking instructions and key collection always match the property your guest booked.')],
-    ['id',t('Adatszolgáltatás','Guest reporting'),t('Az NTAK- és VIZA-adattovábbítás tesztelés alatt áll. A számlázási és üzenetküldési lehetőségeket indulás előtt egyeztetjük.','NTAK and VIZA submissions are in testing. We confirm invoicing and messaging options before setup.')]
+    ['id',t('Adatszolgáltatás','Guest reporting'),t('Az NTAK és a VIZA felé történő adattovábbítást még teszteljük. A bemutató nem küld be vendégadatokat.','NTAK and VIZA reporting is still in testing. The demo sends no guest data to either system.')]
   ];
   const steps=[
     [t('Mit adsz ki?','What do you rent out?'),[['home',t('Apartmant','Apartment')],['key',t('Vendégházat','Guest house')],['bed',t('Panziót','B&B')],['building',t('Szállodát','Hotel')]]],
@@ -41,11 +41,12 @@ module.exports=function home({t,en,mark,ctl,link,button,icon,capture}){
     <div class="presets">${[1,3,5,10,max].map(v=>button('heron',v===max?v+'+':v,`data-set="${v}"`)).join('')}</div>${button('shift',i===3?t('Mutasd az árat','See price'):t('Tovább','Next'),'data-next')}`}
   </div>`;
   const faq=[
+    [t('Miben más a Delvane, mint egy hagyományos szálláshelykezelő szoftver?', 'How does Delvane differ from a traditional property management system?'),t('Egy naptárból látod, mikor jön a következő vendég. A Delvane Autopilotot arra fejlesztjük, hogy a teendőket is elvégezze. A bemutatóban például egyeztet a későn érkező vendéggel, elküldi a bejutási útmutatót, és a takarítást is a foglalásokhoz igazítja.', 'A calendar tells you when the next guest arrives. We are developing Delvane Autopilot to handle the work around each stay. In the demo it replies to a delayed guest, sends access instructions and schedules cleaning around bookings.')],
     [t('Mire van szükség az induláshoz?','What do I need to get started?'),t('Először átbeszéljük, melyik szobát hol hirdeted, hogyan jutnak be a vendégek, és ki végzi a takarítást. Ezek alapján állítjuk össze a ház útmutatóját és az önállóan elvégezhető feladatokat.','We map your listings, guest access and cleaning arrangements. Together we turn these into your property guide and the tasks Autopilot can run.')],
-    [t('Minden üzenetet jóvá kell hagynom?','Do I have to approve each reply?'),t('Az önálló módra beállított ügyekben az Autopilot a ház útmutatója alapján közvetlenül válaszol a vendégnek. A beszélgetést utólag is elolvashatod.','For topics set to run autonomously, Autopilot answers directly using your property guide. You can read the thread afterwards.')],
-    [t('Megtarthatom a mostani foglalási oldalaimat?','Can I keep my existing listings?'),t('Az egyeztetésen csatornánként ellenőrizzük a Channexen keresztül elérhető funkciókat. Külön megnézzük a naptárat, az árakat és az üzenetküldést.','We check what each channel supports via Channex, including calendars, rates and messaging separately.')],
+    [t('Milyen kérdésekre válaszol önállóan a Delvane?','Do I have to approve each reply?'),t('Ha a vendég például a parkolásról kérdez, a Delvane Autopilot a szálláshely útmutatója alapján válaszol. A bemutatóban megnézheted, mit ír, ha a vendég később érkezik.','For topics set to run autonomously, Autopilot answers directly using your property guide. You can read the thread afterwards.')],
+    [t('Hogyan frissül a naptár egy Booking.com-foglalás után?','Can I keep my existing listings?'),t('A Channexen keresztül a többi csatlakoztatott foglalási oldalon is frissül a naptár. Az árak és az üzenetek kezelésének lehetőségei oldalanként eltérhetnek.','We check what each channel supports via Channex, including calendars, rates and messaging separately.')],
     [t('Honnan tudom, mit intézett el a Delvane?','How can I see what Delvane handled?'),t('A Delvane Business előzményeiben időrendben látod az eseményeket. Egy érkezésnél például megnézheted, mikor készült el a lakás, és mikor ment ki az útmutató.','Delvane Business shows events in order. For an arrival, check when the unit was ready and when directions went out.')],
-    [t('Több címen is fogadok vendégeket. Mi változik?','What if I manage several addresses?'),t('Minden szálláshelyhez külön tudnivalók, naptárak és jogosultságok tartoznak. Az alkalmazásban szálláshelyet válthatsz, így egyetlen ház napját is áttekintheted.','Each property has its own instructions, calendars and permissions. Switch properties to review an individual day.')],
+    [t('Több apartmant is kezelhetek egy helyen?','What if I manage several addresses?'),t('Minden szálláshelyhez külön tudnivalók, naptárak és jogosultságok tartoznak. Az alkalmazásban szálláshelyet válthatsz, így egyetlen ház napját is áttekintheted.','Each property has its own instructions, calendars and permissions. Switch properties to review an individual day.')],
     [t('Ki férhet hozzá a vendégadatokhoz?','Who has access to guest data?'),t('A munkatársak hozzáférését szerepkör és szálláshely szerint lehet megadni. A nyilvános bemutató kizárólag kitalált vendégekkel dolgozik, a saját foglalásaidat nem tölti be.','Staff access is scoped by role and property. The public demo runs on fictional guests and never loads your bookings.')],
     [t('Ki takarít és ki végzi a javítást?','Who cleans and makes repairs?'),t('A munkát a takarító és a karbantartó végzi. A Delvane feladata az időzítés, a teendők továbbítása és annak nyomon követése, hogy elkészültek-e.','Your cleaner and maintenance staff do the physical work. Delvane schedules the tasks, routes them and tracks completion.')]
   ];
@@ -53,7 +54,7 @@ module.exports=function home({t,en,mark,ctl,link,button,icon,capture}){
     <section id="top" class="opening">
       <div class="opening-copy">
         <h1>${t('A szállás a tiéd.<br>A többit intézzük.','Your property.<br>We run the day-to-day.')}</h1>
-        <p>${t('A Delvane kezeli a foglalásokat, válaszol a vendégeknek és megszervezi a takarítást.','Delvane manages bookings, answers guests and schedules cleaning for you.')}</p>
+        <p>${t('A Delvane magyar szállásadóknak készül. Nézd meg, hogyan kezeli önállóan a foglalásokat és a vendégek üzeneteit.','Built for hosts in Hungary. See how Delvane handles bookings, guest messages and cleaning schedules in the demo.')}</p>
         <div class="entry-actions">${link('shift',t('Élő bemutató','Live demo'),'live')}${link('heron',t('Árazás','Pricing'),'pricing')}</div>
       </div>
       ${device('today',t('Delvane Business – a mai érkezések és az Autopilot állapota','Delvane Business – arrivals today and Autopilot status'))}
@@ -64,11 +65,11 @@ module.exports=function home({t,en,mark,ctl,link,button,icon,capture}){
     </section>
     <section class="policy" id="autopilot">
       <div class="emblem">${mark}</div><div><h2>${t('A Delvane már válaszolt.','Delvane already replied.')}</h2>
-      <p>${t('Az Autopilot elküldte az útvonalat, egyeztette a korábbi érkezést és frissítette a naptárakat. Mire leülsz, már mindhárom ügyet elintézte.','Autopilot sent directions, checked the early arrival and updated the calendars. All three are taken care of before you sit down.')}</p></div>
+      <p>${t('A Delvane Autopilot elküldte az útvonalat, egyeztette a korábbi érkezést és frissítette a naptárakat. Mire leülsz, mindhárom ügyet elintézte.','Delvane Autopilot sent directions, checked the early arrival and updated the calendars. All three are taken care of before you sit down.')}</p></div>
     </section>
     <section id="features" class="spread journey">
-      <figure><img src="assets/fallingwater.jpg" width="738" height="1024" loading="lazy" alt="Fallingwater"><a class="credit" href="https://www.loc.gov/pictures/resource/hhh.pa1690.color.570317c/">Fallingwater / HABS, Library of Congress</a></figure>
-      <div class="journey-rows">${journey.map(([symbol,time,title,copy])=>`<article><figure>${icon(symbol)}<time>${time}</time></figure><div><h3>${title}</h3><p>${copy}</p></div></article>`).join('')}</div>
+      <figure><img src="assets/fallingwater.webp" width="738" height="1024" loading="lazy" decoding="async" fetchpriority="low" alt="${t('A Fallingwater ház teraszai a vízesés fölött','The terraces of Fallingwater above the waterfall')}"><a class="credit" href="https://www.loc.gov/pictures/resource/hhh.pa1690.color.570317c/">Fallingwater / HABS, Library of Congress</a></figure>
+      <div class="journey-rows"><h2 class="visually-hidden">${t('Így zajlik egy vendégváltás a Delvane bemutatójában','A sample stay in the Delvane demo')}</h2>${journey.map(([symbol,time,title,copy])=>`<article><figure>${icon(symbol)}<time>${time}</time></figure><div><h3>${title}</h3><p>${copy}</p></div></article>`).join('')}</div>
     </section>
     <section id="compare" class="spread compare"><h2>${t('És ha közbejön valami?','And if plans change?')}</h2>
       <div class="switcher" role="group" aria-label="${t('Helyzet','Situation')}"><i></i>${comparison.map(([title],i)=>button('heron',icon(['time','calendar','lock'][i])+title,`data-choice="${i}" aria-pressed="${!i}"`)).join('')}</div>
@@ -102,7 +103,7 @@ module.exports=function home({t,en,mark,ctl,link,button,icon,capture}){
         <div class="progress-track"><div></div></div>
         ${steps.map(question).join('')}
         <div class="question" data-step="4" hidden><h2 tabindex="-1">${t('A te szálláshelyed','Your property')}</h2>
-        <div class="summary-list"></div><div class="price-tag">XXX</div>
+        <div class="summary-list"></div><div class="price-tag" data-nosnippet>XXX</div>
         <details class="contact-details"><summary>${icon('mail')}${t('Egyeztessünk e-mailben','Talk to us by email')}</summary>
         <form id="demo-form" action="/api/demo-request" method="post">
           <input type="hidden" name="units"><input type="hidden" name="team"><input type="hidden" name="notes">

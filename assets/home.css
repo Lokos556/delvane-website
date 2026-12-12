@@ -19,7 +19,7 @@ body[data-page=index]{--gutter:max(6vw,65px);--round:clamp(28px,4.1vw,76px)}
 @media(prefers-reduced-motion:no-preference){
  .opening-copy{animation:unfold .66s cubic-bezier(.16,.76,.29,1)}
  .opening .handset{animation:lift-in 1.15s .07s cubic-bezier(.18,.82,.22,1) both}
- @keyframes unfold{from{transform:translateY(25px);opacity:0}}
+ @keyframes unfold{from{transform:translateY(25px);opacity:.04}}
  @keyframes lift-in{from{transform:translateY(40svh) scale(.93)}}
 }
 .spread,.policy{width:min(calc(100% - var(--gutter)*2),1340px);margin:clamp(95px,13vw,230px) auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:7%;scroll-margin-top:clamp(105px,17svh,210px)}

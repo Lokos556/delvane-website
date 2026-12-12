@@ -18,13 +18,22 @@ module.exports = function renderPage(page,en,rev,localPhoto){
     index:t('Főoldal','Home'), features:t('Funkciók','Features'), roi:t('Időkalkulátor','Time calculator'),
     tour:t('Termékbemutató','Product tour'), live:t('Élő bemutató','Live demo'), pricing:t('Árazás','Pricing')
   };
-  const titles={
-    index:t('Önálló szálláshely-üzemeltetés','Autonomous property operations'),
-    live:t('Élő bemutató – Delvane Business','Live experience – Delvane Business')
-  };
+  const origin='https://delvane.app';
+  const url=origin+path(page);
+  const title=page==='live'
+    ?t('Delvane Business – Élő bemutató szállásadóknak','Delvane Business – Interactive demo for hosts')
+    :t('Delvane – Automatizált szálláshely-üzemeltetés','Delvane – Autonomous property management for hosts');
   const desc=page==='live'
-    ?t('Próbáld ki a Delvane Business alkalmazást fiktív foglalásokkal. Nézd meg, hogyan válaszol a vendégnek és szervezi meg a vendégváltást.','Explore Delvane Business with simulated bookings, guest conversations and turnovers.')
-    :t('A Delvane átveszi a szálláshelyed napi üzemeltetését. Számold ki, mennyi időt nyerhetsz vissza, és próbáld ki az Autopilotot regisztráció nélkül.','Delvane takes over day-to-day property operations. Estimate the time you could reclaim and try Autopilot without signing up.');
+    ?t('Próbáld ki a Delvane Business bemutatóját regisztráció nélkül. Kövess végig egy foglalást a vendég első üzenetétől a takarításig, mintaadatokkal.','Try Delvane Business without signing up. Follow a simulated booking, see how guest messages are handled and track the next turnover.')
+    :t('A Delvane magyar szállásadóknak készülő szálláshelykezelő szoftver. Nézd meg, hogyan automatizálja a foglalások kezelését és a vendégekkel való egyeztetést.','Delvane is property management software in development for hosts in Hungary. Explore automated booking updates, guest messages and cleaning in the demo.');
+  const card=origin+'/assets/brand/delvane-'+(en?'en':'hu')+'.jpg';
+  const cardAlt=t('Delvane Business – napi áttekintés egy szálláshely mintafoglalásaival','Delvane Business showing a host’s daily overview with sample bookings');
+  const org=origin+'/#organization',website=origin+'/#website';
+  const schema={'@context':'https://schema.org','@graph':[
+    {'@type':'Organization','@id':org,name:'Delvane',url:origin+'/',logo:origin+'/assets/brand/icon-512.png',email:'hello@delvane.app'},
+    {'@type':'WebSite','@id':website,url:origin+'/',name:'Delvane',alternateName:'delvane.app',inLanguage:['hu','en'],publisher:{'@id':org}},
+    {'@type':'WebPage','@id':url+'#page',url,name:title,description:desc,inLanguage:en?'en':'hu',isPartOf:{'@id':website},publisher:{'@id':org}}
+  ]};
   const chevron='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
   const ctl=(kind,label,attr,tag='a')=>`<${tag} class="action ${kind}" data-button="${kind}" ${attr}>${kind==='antimetal'?'<span class="anti-image" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>':''}<span class="fluid" aria-hidden="true"><i></i><i></i></span><span class="act-label">${label}</span><span class="act-glyph" aria-hidden="true">${kind==='heron'?'<i></i>':chevron+chevron}</span></${tag}>`;
   const link=(kind,label,p)=>ctl(kind,label,`href="${path(p)}"`);
@@ -69,16 +78,16 @@ module.exports = function renderPage(page,en,rev,localPhoto){
   const screens=['today','calendar','inbox','forecast','maintenance','details','coverage','history'].map(name=>capture(name,en));
   // The repeated first capture keeps the loop seamless when the track resets.
   const phones = [...screens, screens[0]].map((screen, i) =>
-    `<div class="estate-phone" style="--page:${i}"><div class="pocket-glass"><img class="pocket-capture" src="${screen}" loading="lazy" decoding="async" alt=""></div></div>`
+    `<div class="estate-phone" style="--page:${i}"><div class="pocket-glass"><img class="pocket-capture" width="390" height="844" src="${screen}" loading="lazy" decoding="async" alt=""></div></div>`
   ).join('');
   const linkText=id=>`<a href="${path(id)}">${nav[id]}</a>`;
   const footer=`<footer id="footer" class="estate-footer"><div class="estate-view">
-    <noscript><img class="estate-photo" style="object-fit:cover;object-position:top" loading="lazy" src="assets/fallingwater-landscape.jpg" alt=""></noscript>
+    <noscript><img class="estate-photo" style="object-fit:cover;object-position:top" loading="lazy" src="assets/fallingwater-landscape.webp" alt=""></noscript>
     <svg class="estate-photo" viewBox="0 0 1197 786" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
       <defs><clipPath id="roof-edge"><path d="M518 160L579 141 620 145 618 150 608 153 624 162 640 174 640 240H510Z"/></clipPath></defs>
-      <image data-src="assets/fallingwater-landscape.jpg" width="1197" height="786"/>
+      <image data-src="assets/fallingwater-landscape.webp" width="1197" height="786"/>
       <g class="estate-glow">${mark.replace('<svg ','<svg x="540" y="47" width="119" height="119" ')}</g>
-      <image data-src="assets/fallingwater-landscape.jpg" width="1197" height="786" clip-path="url(#roof-edge)"/>
+      <image data-src="assets/fallingwater-landscape.webp" width="1197" height="786" clip-path="url(#roof-edge)"/>
     </svg>
     <div class="estate-invite"><h2>${t('Mi történik, ha ma este kikapcsolod a telefonod?','What happens when you switch off your phone tonight?')}</h2><a class="action reveal estate-cta" data-button="reveal" href="${page==='live'?path('pricing'):path('live')}"><span class="estate-arrow before" aria-hidden="true">${chevron}</span><span class="estate-label">${page==='live'?nav.pricing:t('Kipróbálom','Try it now')}</span><span class="estate-arrow after" aria-hidden="true">${chevron}</span></a></div>
     <div class="estate-devices" aria-hidden="true"><div class="estate-track">${phones}</div></div>
@@ -86,15 +95,27 @@ module.exports = function renderPage(page,en,rev,localPhoto){
     <div><b>Delvane Business</b>${['features','roi','tour'].map(linkText).join('')}</div>
     <div><b>${t('Kapcsolat','Contact')}</b><a href="mailto:hello@delvane.app">hello@delvane.app</a><a href="${path('privacy')}">${t('Adatkezelés','Privacy')}</a><span>${t('A képernyőkön mintaadatok láthatók.','Screens show sample data.')}</span></div>
     <div><b>${t('A fénykép','Photograph')}</b><a class="credit" href="https://commons.wikimedia.org/wiki/File:Fallingwater3.jpg">Fallingwater<br>lachrimae72 / CC0</a></div></div></div></footer>`;
-  return `<!doctype html><html lang="${en?'en':'hu'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eff4ee"><title>${titles[page]} | Delvane</title><meta name="description" content="${desc}"><link rel="canonical" href="https://delvane.app${path(page)}">
-  <meta property="og:url" content="https://delvane.app${path(page)}">
-  <meta property="og:type" content="website"><meta property="og:title" content="${titles[page]} | Delvane">
-  <meta property="og:description" content="${desc}"><meta property="og:image" content="https://delvane.app/assets/fallingwater-landscape.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" hreflang="hu" href="${path(page,false)}"><link rel="alternate" hreflang="en" href="${path(page,true)}"><link rel="icon" href="favicon.ico?v=${rev}" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg?v=${rev}" sizes="any"><link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=${rev}"><link rel="manifest" href="site.webmanifest?v=${rev}"><link rel="stylesheet" href="assets/edition.css?v=${rev}"><link rel="stylesheet" href="assets/glass.css?v=${rev}">${page==='index'?'<link rel="stylesheet" href="assets/stay-tour.css?v='+rev+'">':''}
+  return `<!doctype html><html lang="${en?'en':'hu'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eff4ee"><title>${title}</title>
+  <meta name="description" content="${desc}">
+  <link rel="canonical" href="${url}">
+  <link rel="alternate" hreflang="hu" href="${origin}${path(page,false)}">
+  <link rel="alternate" hreflang="en" href="${origin}${path(page,true)}">
+  <link rel="alternate" hreflang="x-default" href="${origin}${path(page,false)}">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:url" content="${url}"><meta property="og:type" content="website">
+  <meta property="og:site_name" content="Delvane"><meta property="og:title" content="${title}">
+  <meta property="og:locale" content="${en?'en_GB':'hu_HU'}"><meta property="og:locale:alternate" content="${en?'hu_HU':'en_GB'}">
+  <meta property="og:description" content="${desc}"><meta property="og:image" content="${card}">
+  <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${cardAlt}">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}">
+  <meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${card}"><meta name="twitter:image:alt" content="${cardAlt}">
+  <script type="application/ld+json">${JSON.stringify(schema)}</script>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-192.png"><link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" sizes="any"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/vendor/inter/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/edition.css?v=${rev}"><link rel="stylesheet" href="assets/glass.css?v=${rev}">${page==='index'?'<link rel="stylesheet" href="assets/stay-tour.css?v='+rev+'">':''}
     <link rel="stylesheet" href="assets/${page==='index'?'home':'live'}.css?v=${rev}">
     <script src="assets/edition-boot.js?v=${rev}"></script>
-    <script defer src="assets/vendor/animejs/anime.umd.min.js"></script>
+${page==='live'?'<script defer src="assets/vendor/animejs/anime.umd.min.js"></script>':''}
     <script defer src="assets/edition.js?v=${rev}"></script>
 ${page==='index'?'<script defer src="assets/stay-tour.js?v='+rev+'"></script>':''}
     <script defer src="assets/${page==='index'?'home':'live'}.js?v=${rev}"></script>

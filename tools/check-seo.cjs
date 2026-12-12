@@ -1,0 +1,35 @@
+'use strict';
+// Run after node build.cjs. Validate the public marketing surface, without a network or account.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+const site='https://delvane.app',routes=['/','/index-en','/live','/live-en'];
+const sitemap=read('sitemap.xml');
+assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),routes.map(route=>site+route));
+assert(read('robots.txt').includes('Sitemap: '+site+'/sitemap.xml'));
+assert(!/^Disallow:\s*\/\s*$/m.test(read('robots.txt')));
+assert(read('404.html').includes('content="noindex"'));
+const titles=new Set(),descriptions=new Set();
+for(const route of routes){
+  const html=read((route==='/'?'index':route.slice(1))+'.html');
+  const lang=route.endsWith('-en')?'en':'hu',primary=route.startsWith('/live')?'/live':'/';
+  assert(html.includes('<html lang="'+lang+'">'));
+  assert.equal((html.match(/<h1\b/g)||[]).length,1);
+  assert(!/<meta[^>]+(?:noindex|nofollow|http-equiv="refresh")/i.test(html));
+  assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
+  assert(html.includes('rel="canonical" href="'+site+route+'"'));
+  for(const [code,url] of Object.entries({hu:primary,en:primary==='/'?'/index-en':'/live-en','x-default':primary})){
+    assert(html.includes('rel="alternate" hreflang="'+code+'" href="'+site+url+'"'));
+  }
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+  assert.equal(graph.find(o=>o['@type']==='WebPage').url,site+route);
+  for(const type of ['Organization','WebSite'])assert.equal(graph.find(o=>o['@type']===type).name,'Delvane');
+  titles.add(html.match(/<title>(.+?)<\/title>/)[1]);
+  descriptions.add(html.match(/name="description" content="(.+?)"/)[1]);
+  const image='/assets/brand/delvane-'+lang+'.jpg';
+  for(const token of ['property="og:url" content="'+site+route+'"','property="og:image" content="'+site+image+'"','name="twitter:image" content="'+site+image+'"','href="/assets/brand/favicon.svg"'])assert(html.includes(token),token);
+  for(const asset of [image.slice(1),'assets/vendor/echarts/pie-6.1.0.min.js','assets/vendor/inter/Inter-Variable.woff2','assets/fallingwater.webp','assets/fallingwater-thumb.webp','assets/fallingwater-landscape.webp'])assert(fs.statSync(path.join(__dirname,'..',asset)).size>0);
+  assert(html.replace(/<[^>]+>/g,'').includes('Delvane Autopilot'));
+  if(primary==='/')assert(html.includes('Channex')&&html.includes('NTAK')&&html.includes('VIZA'));
+}
+assert.equal(titles.size,4);assert.equal(descriptions.size,4);
+console.log('SEO checks passed for four static marketing pages, metadata, brand graph, sitemap and error page.');

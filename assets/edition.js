@@ -344,7 +344,8 @@
         else{
           // Text and controls finish opening even when the visitor stops.
           // Hysteresis keeps a small change of direction from flashing rows.
-          if(track.top<height*.8||remaining<1)track.open=true;
+          const threshold=track.node.classList.contains('money') ? .91 : .8;
+          if(track.top<height*threshold||remaining<1)track.open=true;
           else if(track.top>height*.92)track.open=false;
           target=track.open?1:0;
         }
@@ -353,7 +354,8 @@
         const delta=target-track.progress;
         if(snap||Math.abs(delta)<=step)track.progress=target;
         else{track.progress+=Math.sign(delta)*step;moving=true}
-        const t=settled?-1:clamp((track.progress-delay)/(end-delay));
+        // Keep offscreen copy in its normal rendered state until its entrance.
+        const t=settled||y>=height||bottom<=0?-1:clamp((track.progress-delay)/(end-delay));
         if(t===track.last)continue;
         track.last=t;
         if(t<0||(hero?t===0:t===1))animation.cancel();
