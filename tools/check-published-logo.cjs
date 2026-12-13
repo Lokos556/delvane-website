@@ -14,7 +14,7 @@ function checkLockup(section, pattern, treatment, file) {
   }
 }
 
-for (const route of ['index', 'live', 'about', 'booking', 'check-in']) {
+for (const route of ['index', 'live', 'about', 'booking', 'check-in', 'privacy']) {
   for (const lang of ['', '-en']) {
     const file = route + lang + '.html';
     const html = fs.readFileSync(path.join(root, file), 'utf8');
@@ -34,4 +34,4 @@ for (const [file, digest] of Object.entries(approved.assets)) {
   const bytes = /\.(svg|webmanifest)$/.test(file) ? canonical(data.toString('utf8')) : data;
   if (fingerprint(bytes) !== digest) throw Error('Published identity differs at ' + file);
 }
-console.log('Approved Doorleaf logo verified in the header, menu and footer on all ten published pages, with its web icons.');
+console.log('Approved Doorleaf logo verified in the header, menu and footer on all twelve published pages, with its web icons.');

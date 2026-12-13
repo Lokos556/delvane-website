@@ -277,7 +277,9 @@
   }
   form.addEventListener('formdata',e=>{
     e.formData.set('units',unit.value);e.formData.set('team',team.value);
-    e.formData.set('notes',answers().join(', '));
+    const selected=i=>steps[i].querySelector('[data-answer][aria-pressed=true]').dataset.answer;
+    e.formData.set('property',selected(0));
+    e.formData.set('channel',selected(2));
   });
   show(0,false);
   reduced.addEventListener('change',calculate);

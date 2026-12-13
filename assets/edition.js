@@ -229,6 +229,11 @@
       pending=true;send.disabled=true;status.dataset.state='pending';status.textContent=tr('Küldés folyamatban…','Sending…');
       try{
         const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,signal:AbortSignal.timeout(15000)});
+        if(response.status===400){
+          status.dataset.state='failed';
+          status.textContent=tr('Ellenőrizd a neved, az e-mail-címed és a válaszaidat.','Check your name, email address and answers.');
+          return;
+        }
         if(response.status===429||response.status===503){
           status.dataset.state='failed';
           status.textContent=response.status===429

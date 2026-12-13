@@ -2,7 +2,7 @@
 // Run after node build.cjs. Validate the public marketing surface, without a network or account.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
-const site='https://delvane.app',routes=['/','/index-en','/live','/live-en','/about','/about-en','/booking','/booking-en','/check-in','/check-in-en'];
+const site='https://delvane.app',routes=['/','/index-en','/live','/live-en','/about','/about-en','/booking','/booking-en','/check-in','/check-in-en','/privacy','/privacy-en'];
 const sitemap=read('sitemap.xml');
 assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),routes.map(route=>site+route));
 assert(read('robots.txt').includes('Sitemap: '+site+'/sitemap.xml'));
@@ -30,8 +30,8 @@ for(const route of routes){
   for(const asset of [image.slice(1),'assets/vendor/echarts/pie-6.1.0.min.js','assets/vendor/inter/Inter-Variable.woff2','assets/fallingwater.webp','assets/fallingwater-thumb.webp','assets/fallingwater-landscape.webp'])assert(fs.statSync(path.join(__dirname,'..',asset)).size>0);
   assert(html.includes('href="/about'+(lang==='en'?'-en':'')+'"'));
   assert.equal(graph.find(o=>o['@type']==='SoftwareApplication').name,'Delvane Business');
-  if(!['/booking','/check-in'].includes(primary))assert(html.replace(/<[^>]+>/g,'').includes('Delvane Autopilot'));
+  if(!['/booking','/check-in','/privacy'].includes(primary))assert(html.replace(/<[^>]+>/g,'').includes('Delvane Autopilot'));
   if(primary==='/')assert(html.includes('Channex')&&html.includes('NTAK')&&html.includes('VIZA'));
 }
 assert.equal(titles.size,routes.length);assert.equal(descriptions.size,routes.length);
-console.log('SEO checks passed for ten static marketing pages, metadata, brand graph, sitemap and error page.');
+console.log('SEO checks passed for twelve static marketing pages, metadata, brand graph, sitemap and error page.');

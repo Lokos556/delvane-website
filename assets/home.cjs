@@ -1,6 +1,6 @@
 'use strict';
 const tour=require('./stay-tour.cjs');
-module.exports=function home({t,en,mark,darkLockup,ctl,link,button,icon,capture}){
+module.exports=function home({t,en,mark,darkLockup,ctl,link,button,path,icon,capture}){
   // Frame the original localized capture around the demo toolbar. Only the
   // hero uses this crop, keeping the interactive demo and all other images intact.
   const screen=(name,alt)=>{
@@ -44,7 +44,7 @@ module.exports=function home({t,en,mark,darkLockup,ctl,link,button,icon,capture}
     [t('Veled együtt hányan dolgoztok?','How many people are on your team, including you?'),'team',20,t('fő','people')]
   ];
   const question=([title,options,max,unit],i)=>`<div class="question" data-step="${i}" ${i?'hidden':''}>
-    <h2 tabindex="-1">${title}</h2>${Array.isArray(options)?`<div class="answers">${options.map(([symbol,label])=>button('heron',icon(symbol)+label,'data-answer aria-pressed="false"')).join('')}</div>`:
+    <h2 tabindex="-1">${title}</h2>${Array.isArray(options)?`<div class="answers">${options.map(([symbol,label],n)=>button('heron',icon(symbol)+label,`data-answer="${(i===0?['apartment','guesthouse','pension','hotel']:['booking','airbnb','szallas','direct','several'])[n]}" aria-pressed="false"`)).join('')}</div>`:
     `<div class="counter">${button('heron',icon('minus'),`data-adjust="-1" aria-label="${t('Kevesebb','Decrease')}"`)}<label><input type="number" inputmode="numeric" name="${options}" value="1" min="1" max="${max}" aria-label="${title}" required><span>${unit}</span></label>${button('heron',icon('plus'),`data-adjust="1" aria-label="${t('Több','Increase')}"`)}</div>
     <div class="presets">${[1,3,5,10,max].map(v=>button('heron',v===max?v+'+':v,`data-set="${v}"`)).join('')}</div>${button('shift',i===3?t('Mutasd az árat','See price'):t('Tovább','Next'),'data-next')}`}
   </div>`;
@@ -117,13 +117,15 @@ module.exports=function home({t,en,mark,darkLockup,ctl,link,button,icon,capture}
         <div class="question" data-step="4" hidden><h2 tabindex="-1">${t('A te szálláshelyed','Your property')}</h2>
         <div class="summary-list"></div><div class="price-tag" data-nosnippet>XXX</div>
         <details class="contact-details"><summary>${icon('mail')}${t('Egyeztessünk e-mailben','Talk to us by email')}</summary>
-        <form id="demo-form" action="/api/demo-request" method="post">
-          <input type="hidden" name="units"><input type="hidden" name="team"><input type="hidden" name="notes">
+        <form id="demo-form" aria-describedby="quote-notice" action="/api/demo-request" method="post">
+          <input type="hidden" name="units"><input type="hidden" name="team">
           <label>${t('Neved','Name')}<input name="name" autocomplete="name" maxlength="100" required pattern=".*[^ ].*"></label>
           <label>${t('E-mail-címed','Email')}<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
           <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="language" value="${en?'en':'hu'}">
+          <p class="form-privacy" id="quote-notice">${t('A nevedet, az e-mail-címedet és a válaszaidat az ajánlatadáshoz használjuk. Ha nem kötünk szerződést, a levelezést az utolsó üzenet után 90 nappal töröljük.','We use your name, email and answers to prepare your quote. If you don’t become a customer, we delete the correspondence 90 days after the last message.')}
+          <a data-resource href="${path('privacy')}" target="_blank" rel="noopener">${t('Adatkezelési tájékoztató (új lapon)','Privacy notice (new tab)')}</a></p>
           ${ctl('liquid',t('Küldés','Send'),'type="submit"','button')}<p role="status" id="form-status"></p>
-          <a href="#privacy">${t('Adatkezelés','Privacy')}</a></form></details>
+          </form></details>
           ${button('heron',icon('sync')+t('Újrakezdem','Start over'),'data-restart')}
         </div>
       </div>
@@ -131,6 +133,6 @@ module.exports=function home({t,en,mark,darkLockup,ctl,link,button,icon,capture}
     <section id="faq" class="spread questions"><h2 data-decode>${t('Gyakori kérdések','Common questions')}</h2><div>
       ${faq.map(([title,copy])=>`<details><summary><span>${title}</span></summary><p>${copy}</p></details>`).join('')}
       <details id="privacy"><summary>${t('Hogyan használjuk az itt megadott adatokat?','How is information on this site used?')}</summary>
-      <p>${t('A kalkulátor a böngésződben számol. A bemutató a lap újratöltésekor alaphelyzetbe áll. A nyelvválasztást a böngésződ megjegyzi. Az ajánlatkéréskor megadott adatokat a Resend levelezőszolgáltatáson keresztül kapjuk meg, hogy válaszolhassunk. Vendégadatot ne adj meg. Ha kérdésed van, vagy az adataid törlését kéred, írj a hello@delvane.app címre.','The calculator runs in your browser. Reloading resets the demo. Your browser remembers your language choice. Quote requests reach us via Resend so we can respond. Please omit guest information. For questions or deletion requests, email hello@delvane.app.')}</p></details>
+      <p>${t('Az időkalkulátor a böngésződben számol. Az ajánlatkérésedet e-mailben kapjuk meg a Resenden keresztül. Kérjük, ne adj meg vendégadatokat.','The time calculator runs in your browser. We receive quote requests by email through Resend. Please leave out guest data.')} <a data-resource href="${path('privacy')}">${t('Adatkezelési tájékoztató','Privacy notice')}</a></p></details>
     </div></section></main>`;
 };

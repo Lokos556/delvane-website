@@ -21,3 +21,14 @@
 .read-section a:first-child{padding-top:0}
 @media(min-width:781px) and (prefers-reduced-motion:no-preference){.read-hero img{animation:reader-phone .65s cubic-bezier(.15,.73,.24,1) both}@keyframes reader-phone{from{transform:translateY(19%)}}}
 @media(max-width:780px){.reader{padding-top:105px;padding-bottom:32px}.read-hero,.read-section{grid-template-columns:1fr;gap:22px}.read-hero figure{height:310px;border-radius:30px}.read-hero img{width:min(72%,250px)}.read-hero p{margin:20px 0 22px}.read-hero h1{font-size:clamp(36px,10.6vw,58px)}.read-hero{gap:36px}}
+
+.privacy-page .policy-intro{padding-block:clamp(12px,4vw,48px) clamp(36px,6vw,78px)}
+.privacy-page h1{font-size:clamp(36px,6.2vw,86px);line-height:1.04;overflow-wrap:anywhere;letter-spacing:-.06em}
+.policy-intro p{max-width:60ch;margin:26px 0 18px;font-size:var(--copy);color:var(--pine)}
+.policy-intro time{color:#39574b;font-size:15px}
+.privacy-page .read-section p+p{margin-top:1em}
+.privacy-page .read-section h2{letter-spacing:-.045em;overflow-wrap:anywhere}
+.privacy-page .read-section a{max-width:100%;overflow-wrap:anywhere}
+.privacy-page .read-section p+a{margin-top:8px}
+@media(min-width:781px){.privacy-page .read-section h2{position:sticky;top:118px}}
+@media(max-width:450px){.privacy-page h1{font-size:clamp(29px,8.9vw,40px)}}

@@ -1,0 +1,49 @@
+name: Website security
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan Git history without printing secret values
+        shell: bash
+        run: |
+          set -euo pipefail
+          audit="$(mktemp -d)"
+          curl --fail --silent --show-error --location --max-time 60 --retry 2 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            --output "$audit/gitleaks.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $audit/gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$audit/gitleaks.tar.gz" -C "$audit" gitleaks
+          "$audit/gitleaks" git --redact=100 --no-banner --log-opts="--all" .
+      - name: Check vendored files and package versions
+        if: ${{ !cancelled() }}
+        run: node tools/security/check-bundles.cjs
+      - name: Check published dependency advisories
+        if: ${{ !cancelled() }}
+        working-directory: tools/security
+        run: npm audit --package-lock-only --ignore-scripts --audit-level=low --registry=https://registry.npmjs.org/
+      - name: Test form and privacy pages offline
+        if: ${{ !cancelled() }}
+        run: |
+          node tools/check-demo.mjs
+          node build.cjs
+          node tools/check-seo.cjs
+          node tools/check-privacy.cjs

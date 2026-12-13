@@ -9,6 +9,7 @@ const darkLockup = readMark('doorleaf-horizontal-reverse');
 module.exports = function renderPage(page,en,rev,localPhoto){
   const t=(hu,eng)=>en?eng:hu;
   const library=require('./reader.cjs')(t);
+  library.privacy=require('./privacy.cjs')(t);
   const entry=library[page];
   const path=(id,lang=en)=>{
     const home=lang?'/index-en':'/';
@@ -82,6 +83,7 @@ module.exports = function renderPage(page,en,rev,localPhoto){
   const highlight=html=>html.split(/(<[^>]*>)/).map((token,i)=>i%2?token:token.replace(/\bDelvane\b/g,'<strong class="word">Delvane</strong>')).join('');
   const resourceLinks={about:t('A Delvane-ről','About Delvane'),booking:t('Booking.com-foglalások','Booking.com reservations'),'check-in':t('Online vendégbejelentkezés','Online guest check-in')};
   function renderEntry(){
+    if(page==='privacy')return entry.render();
     const refs=entry.sources||[['delvane.app',origin+'/'],['hello@delvane.app','mailto:hello@delvane.app']];
     const directory=items=>items.map(([label,href])=>`<a data-resource href="${href}">${label}</a>`).join('');
     return `<main class="reader" id="main"><article>

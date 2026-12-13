@@ -1,0 +1,17 @@
+{
+  "animejs/anime.umd.min.js": {
+    "name": "animejs",
+    "version": "4.2.2",
+    "sha256": "7c9c60d061852e9d48289b6399ee5c6c429be703339549f6b708b3e52d7aa73e"
+  },
+  "echarts/echarts.min.js": {
+    "name": "echarts",
+    "version": "6.1.0",
+    "sha256": "b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0"
+  },
+  "echarts/pie-6.1.0.min.js": {
+    "name": "echarts",
+    "version": "6.1.0",
+    "sha256": "040655192ba1d86a924826e9e381c93422bbea49a315140b92a06f23438b1371"
+  }
+}

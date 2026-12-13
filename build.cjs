@@ -3,10 +3,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const render = require('./assets/edition.cjs');
-const pages = ['index','live','about','booking','check-in'];
+const pages = ['index','live','about','booking','check-in','privacy'];
 const families = new Set(['liquid','shift','heron','reveal','antimetal']);
 const revision = createHash('sha256');
-for (const file of ['reader.cjs','reader.css','brand/doorleaf-symbol.svg','brand/doorleaf-horizontal.svg','brand/doorleaf-horizontal-reverse.svg','brand/favicon.svg','edition.cjs','stay-tour.cjs','journal-illustrations.cjs','stay-tour.css','stay-tour.js','home.cjs','home.js','home.css','live.cjs','live.js','live.css','glass.css','ui.cjs','edition.css','edition.js','edition-boot.js','fallingwater.webp','fallingwater-thumb.webp','fallingwater-landscape.webp','vendor/inter/Inter-Variable.woff2']) revision.update(fs.readFileSync(path.join(__dirname,'assets',file)));
+for (const file of ['reader.cjs','privacy.cjs','reader.css','brand/doorleaf-symbol.svg','brand/doorleaf-horizontal.svg','brand/doorleaf-horizontal-reverse.svg','brand/favicon.svg','edition.cjs','stay-tour.cjs','journal-illustrations.cjs','stay-tour.css','stay-tour.js','home.cjs','home.js','home.css','live.cjs','live.js','live.css','glass.css','ui.cjs','edition.css','edition.js','edition-boot.js','fallingwater.webp','fallingwater-thumb.webp','fallingwater-landscape.webp','vendor/inter/Inter-Variable.woff2']) revision.update(fs.readFileSync(path.join(__dirname,'assets',file)));
 const hash = revision.digest('hex').slice(0,12);
 for (const en of [false,true]) {
   const seen = new Set();

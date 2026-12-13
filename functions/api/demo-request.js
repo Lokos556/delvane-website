@@ -7,6 +7,22 @@ const validCount = (value, max) =>
   typeof value === 'string' && /^[1-9]\d?$/.test(value) && Number(value) <= max;
 const displayCount = (value, max) => value === String(max) ? max + '+' : value;
 
+const propertyTypes = { apartment:'Apartman', guesthouse:'Vendégház', pension:'Panzió', hotel:'Szálloda' };
+const channels = { booking:'Booking.com', airbnb:'Airbnb', szallas:'Szallas.hu', direct:'Közvetlenül', several:'Több helyről' };
+const allowed = new Set(['name','email','language','team','units','property','channel','website']);
+const hasChoice = (choices,key) => typeof key === 'string' && Object.hasOwn(choices,key);
+const unsafeText = /[\p{Cc}\p{Cs}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/u;
+function validEmail(value) {
+  if (value.length > 254) return false;
+  const [local,domain,extra] = value.split('@');
+  if (extra !== undefined || !local || !domain || local.length > 64 ||
+      !/^[a-z0-9!#$%&'*+/=?^_{}|~\x60.-]+$/i.test(local) ||
+      local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
+  const labels = domain.split('.');
+  return labels.length >= 2 && labels.every(label =>
+    /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label));
+}
+
 const maxBytes = 8192;
 // Bound local work per isolate. Cloudflare's edge rule limits bursts per IP.
 let inFlight = 0;
@@ -65,13 +81,17 @@ async function deliver(request, env) {
     return json({ ok: false }, 400);
   }
 
-  if (!form || typeof form !== 'object') return json({ ok: false }, 400);
+  if (!form || typeof form !== 'object' || Array.isArray(form) ||
+      Object.keys(form).some(key => !allowed.has(key) || typeof form[key] !== 'string')) {
+    return json({ ok: false }, 400);
+  }
   if (form.website) return json({ ok: true });
-  const name = typeof form.name === 'string' ? form.name.trim() : '';
-  const email = typeof form.email === 'string' ? form.email.trim() : '';
-  const notes = typeof form.notes === 'string' ? form.notes.trim() : '';
-  if (!name || name.length > 100 || email.length > 254 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) ||
-      notes.length > 1500 || !validCount(form.units, 50) || !validCount(form.team, 20) ||
+  const name = (form.name || '').trim().normalize('NFC');
+  const email = (form.email || '').trim();
+  if (unsafeText.test(form.name) || unsafeText.test(form.email) ||
+      name.length > 100 || !/\p{L}/u.test(name) || /[<>]/.test(name) ||
+      !validEmail(email) || !validCount(form.units, 50) || !validCount(form.team, 20) ||
+      !hasChoice(propertyTypes, form.property) || !hasChoice(channels, form.channel) ||
       !['hu', 'en'].includes(form.language)) {
     return json({ ok: false }, 400);
   }
@@ -87,10 +107,13 @@ async function deliver(request, env) {
     text: [
       'Név: ' + name,
       'E-mail: ' + email,
+      'Szállástípus: ' + propertyTypes[form.property],
+      'Fő foglalási csatorna: ' + channels[form.channel],
       'Kiadott egységek: ' + displayCount(form.units, 50),
       'Csapatlétszám: ' + displayCount(form.team, 20),
       'Nyelv: ' + form.language.toUpperCase(),
-      notes ? '\nKérdés a bemutatóhoz:\n' + notes : '',
+      '',
+      'Ha nem jön létre szerződés, az utolsó levélváltástól számított 90 nap elteltével töröld a teljes levelezést.',
     ].join('\n'),
   });
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body));
