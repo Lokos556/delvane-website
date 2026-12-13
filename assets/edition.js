@@ -232,7 +232,7 @@
   const fan=(angle,slide)=>({transform:['perspective(1100px) translateX('+slide+'%) rotateY('+angle+'deg) scale(.75)','perspective(1100px) translateX(0) rotateY(0deg) scale(1)']});
   scene('#top',add=>{
     add('.opening-copy',{translate:['0 0','0 -16vh'],scale:[1,.8],opacity:[1,0]});
-    add('.handset',{scale:[1,1.2],translate:['0 0','0 -9vh']});
+    add('.green-field',{translate:['0 0','0 -10svh']});
   });
   scene('#burden',(add,each,track)=>{
     add('h2',{clipPath:['inset(0 100% 0 0)','inset(0 0% 0 0)'],translate:['-9% 0','0 0']},0,.76);
@@ -278,7 +278,7 @@
     add('.tour-device',{scale:[.52,1],rotate:['-9deg','0deg'],opacity:[.1,1]},0,.93);
   },'scrub');
   scene('#connections',(add,each,track)=>{
-    add('h2',{translate:['0 65px','0 0'],letterSpacing:['.035em','-.052em']});
+    add('h2',{translate:['0 65px','0 0']});
     each('details',(n,i)=>track(n,{transform:['perspective(750px) rotateX(-83deg) translateZ(-90px)','perspective(750px) rotateX(0deg) translateZ(0px)']},i*.14,.72+i*.14));
   });
   scene('#experience',add=>add('h2',rise,0,.78));

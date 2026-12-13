@@ -94,7 +94,7 @@ module.exports = function renderPage(page,en,rev,localPhoto){
     </article>
     <section class="read-section"><h2>${t('Kapcsolódó oldalak','Related reading')}</h2><div>${directory(Object.entries(resourceLinks).filter(([id])=>id!==page).map(([id,label])=>[label,path(id)]))}</div></section></main>`;
   }
-  const content=entry?renderEntry():require(page==='live'?'./live.cjs':'./home.cjs')({t,en,mark,ctl,link,button,path,icon,capture});
+  const content=entry?renderEntry():require(page==='live'?'./live.cjs':'./home.cjs')({t,en,mark,darkLockup,ctl,link,button,path,icon,capture});
   const screens=['today','calendar','inbox','forecast','maintenance','details','coverage','history'].map(name=>capture(name,en));
   // The repeated first capture keeps the loop seamless when the track resets.
   const phones = [...screens, screens[0]].map((screen, i) =>

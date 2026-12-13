@@ -2,6 +2,101 @@
   const en=document.documentElement.lang==='en';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const q=selector=>document.querySelector(selector);
+  // Paint symbols on a separate layer. The real text keeps its kerning,
+  // line breaks and accessible name, including during the reveal.
+  function decodeTitles(){
+    if(reduced.matches||!CSS.highlights||!window.Highlight)return;
+    const mask=new Highlight();
+    const active=new Set();
+    CSS.highlights.set('coded',mask);
+    const alphabet='<>/+=%*{}#?!01';
+    function decode(title){
+      const text=title.firstChild;
+      if(reduced.matches||text.nodeType!==3||!text.length)return;
+      const box=title.getBoundingClientRect();
+      const sx=title.offsetWidth/box.width,sy=title.offsetHeight/box.height;
+      const layer=document.createElement('span');
+      layer.className='cipher';
+      layer.setAttribute('aria-hidden','true');
+      const chars=[];
+      const remaining=document.createRange();
+      remaining.selectNodeContents(text);
+      // The headings use precomposed HU / EN characters.
+      for(let i=0;i<text.length;i++){
+        if(!/\p{L}|\d/u.test(text.data[i]))continue;
+        const range=document.createRange();
+        range.setStart(text,i);range.setEnd(text,i+1);
+        const rect=range.getBoundingClientRect();
+        const glyph=document.createElement('i');
+        glyph.style.left=(rect.left+rect.width/2-box.left)*sx+'px';
+        glyph.style.top=(rect.top+rect.height/2-box.top)*sy+'px';
+        chars.push({glyph,i});
+        layer.append(glyph);
+      }
+      if(!chars.length)return;
+      mask.add(remaining);
+      title.append(layer);
+      const start=performance.now();
+      let frame,shown=0,tick=-1;
+      function finish(){
+        cancelAnimationFrame(frame);
+        mask.delete(remaining);layer.remove();active.delete(finish);
+      }
+      active.add(finish);
+      function update(now){
+        const t=now-start;
+        if(t>=860||reduced.matches){finish();return}
+        if(Math.floor(t/48)!==tick){
+          tick=Math.floor(t/48);
+          const resolved=Math.max(0,Math.floor((t-95)/765*chars.length));
+          while(shown<resolved)chars[shown++].glyph.remove();
+          remaining.setStart(text,chars[shown].i);
+          for(let j=shown;j<chars.length;j++){
+            const item=chars[j];
+            item.glyph.textContent=alphabet[Math.floor(Math.random()*alphabet.length)];
+            item.glyph.style.opacity=j<shown+4?'.94':'.5';
+          }
+        }
+        frame=requestAnimationFrame(update);
+      }
+      update(start);
+    }
+    const root=document.documentElement;
+    const headline=q('.opening [data-decode]');
+    headline.addEventListener('animationstart',event=>{
+      if(event.animationName==='set-title')decode(headline);
+    });
+    let observer;
+    function observe(){
+      observer?.disconnect();
+      if(reduced.matches)return;
+      observer=new IntersectionObserver(entries=>{
+        for(const entry of entries){
+          if(!entry.isIntersecting)continue;
+          observer.unobserve(entry.target);
+          entry.target.dataset.read='true';
+          decode(entry.target);
+        }
+      },{rootMargin:'0px 0px -'+Math.round(innerHeight*.28)+'px 0px'});
+      document.querySelectorAll('h2[data-decode]:not([data-read])').forEach(node=>observer.observe(node));
+    }
+    let width=innerWidth;
+    function reset(){
+      for(const finish of active)finish();
+      observe();
+    }
+    window.addEventListener('resize',()=>{if(width!==innerWidth){width=innerWidth;reset()}});
+    window.addEventListener('pagehide',()=>{for(const finish of active)finish()});
+    reduced.addEventListener('change',reset);
+    if(root.classList.contains('introduce'))new MutationObserver((_,watch)=>{
+      if(!root.classList.contains('introduce')){
+        if(headline.querySelector('.cipher'))for(const finish of active)finish();
+        watch.disconnect();
+      }
+    }).observe(root,{attributes:true,attributeFilter:['class']});
+    observe();
+  }
+  decodeTitles();
   function handleHash(){
     if(location.hash==='#privacy')q('#privacy').open=true;
     if(location.hash==='#contact')q('#pricing').scrollIntoView();
