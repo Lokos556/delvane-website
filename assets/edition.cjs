@@ -8,9 +8,12 @@ const darkLockup = readMark('doorleaf-horizontal-reverse');
 
 module.exports = function renderPage(page,en,rev,localPhoto){
   const t=(hu,eng)=>en?eng:hu;
+  const library=require('./reader.cjs')(t);
+  const entry=library[page];
   const path=(id,lang=en)=>{
     const home=lang?'/index-en':'/';
     if(id==='index')return home;
+    if(Object.hasOwn(library,id))return '/'+id+(lang?'-en':'');
     if(id==='live')return lang?'/live-en':'/live';
     return home+'#'+id;
   };
@@ -20,19 +23,22 @@ module.exports = function renderPage(page,en,rev,localPhoto){
   };
   const origin='https://delvane.app';
   const url=origin+path(page);
-  const title=page==='live'
+  const title=entry?entry.title:page==='live'
     ?t('Delvane Business – Élő bemutató szállásadóknak','Delvane Business – Interactive demo for hosts')
     :t('Delvane – Automatizált szálláshely-üzemeltetés','Delvane – Autonomous property management for hosts');
-  const desc=page==='live'
+  const desc=entry?entry.desc:page==='live'
     ?t('Próbáld ki a Delvane Business bemutatóját regisztráció nélkül. Kövess végig egy foglalást a vendég első üzenetétől a takarításig, mintaadatokkal.','Try Delvane Business without signing up. Follow a simulated booking, see how guest messages are handled and track the next turnover.')
     :t('A Delvane magyar szállásadóknak készülő szálláshelykezelő szoftver. Nézd meg, hogyan automatizálja a foglalások kezelését és a vendégekkel való egyeztetést.','Delvane is property management software in development for hosts in Hungary. Explore automated booking updates, guest messages and cleaning in the demo.');
   const card=origin+'/assets/brand/delvane-'+(en?'en':'hu')+'.jpg';
   const cardAlt=t('Delvane Business – napi áttekintés egy szálláshely mintafoglalásaival','Delvane Business showing a host’s daily overview with sample bookings');
   const org=origin+'/#organization',website=origin+'/#website';
   const schema={'@context':'https://schema.org','@graph':[
-    {'@type':'Organization','@id':org,name:'Delvane',url:origin+'/',logo:origin+'/assets/brand/icon-512.png',email:'hello@delvane.app'},
+    {'@type':'Organization','@id':org,name:'Delvane',url:origin+'/',description:t('Magyarországon fejlesztett szálláshelykezelő és automatizálási platform.','An accommodation management and automation platform developed in Hungary.'),logo:origin+'/assets/brand/icon-512.png',email:'hello@delvane.app'},
     {'@type':'WebSite','@id':website,url:origin+'/',name:'Delvane',alternateName:'delvane.app',inLanguage:['hu','en'],publisher:{'@id':org}},
-    {'@type':'WebPage','@id':url+'#page',url,name:title,description:desc,inLanguage:en?'en':'hu',isPartOf:{'@id':website},publisher:{'@id':org}}
+    {'@type':'SoftwareApplication','@id':origin+'/about#business',name:'Delvane Business',applicationCategory:'BusinessApplication',url:origin+path('about'),publisher:{'@id':org},
+      description:t('Szállásadóknak készülő alkalmazás a foglalások, a vendégüzenetek és a napi feladatok kezelésére.','An app in development for hosts to track bookings, guest conversations and daily operations.'),
+      featureList:t('Delvane Autopilot – a foglalásokhoz kapcsolódó feladatok összehangolására tervezett rendszer','Delvane Autopilot – designed to coordinate operational tasks as reservations change')},
+    {'@type':'WebPage',about:{'@id':origin+'/about#business'},'@id':url+'#page',url,name:title,description:desc,inLanguage:en?'en':'hu',isPartOf:{'@id':website},publisher:{'@id':org}}
   ]};
   const chevron='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
   const ctl=(kind,label,attr,tag='a')=>`<${tag} class="action ${kind}" data-button="${kind}" ${attr}>${kind==='antimetal'?'<span class="anti-image" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>':''}<span class="fluid" aria-hidden="true"><i></i><i></i></span><span class="act-label">${label}</span><span class="act-glyph" aria-hidden="true">${kind==='heron'?'<i></i>':chevron+chevron}</span></${tag}>`;
@@ -74,7 +80,21 @@ module.exports = function renderPage(page,en,rev,localPhoto){
   const header=renderNavigation()+rail;
   const defs=`<svg class="defs" aria-hidden="true" width="0" height="0"><defs><filter id="merge"><feGaussianBlur in="SourceGraphic" stdDeviation="3"/><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"/></filter><filter id="glass-edge"><feTurbulence type="fractalNoise" baseFrequency=".045 .12" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs></svg>`;
   const highlight=html=>html.split(/(<[^>]*>)/).map((token,i)=>i%2?token:token.replace(/\bDelvane\b/g,'<strong class="word">Delvane</strong>')).join('');
-  const content=require(page==='live'?'./live.cjs':'./home.cjs')({t,en,mark,ctl,link,button,path,icon,capture});
+  const resourceLinks={about:t('A Delvane-ről','About Delvane'),booking:t('Booking.com-foglalások','Booking.com reservations'),'check-in':t('Online vendégbejelentkezés','Online guest check-in')};
+  function renderEntry(){
+    const refs=entry.sources||[['delvane.app',origin+'/'],['hello@delvane.app','mailto:hello@delvane.app']];
+    const directory=items=>items.map(([label,href])=>`<a data-resource href="${href}">${label}</a>`).join('');
+    return `<main class="reader" id="main"><article>
+      <div class="read-hero"><div><h1>${entry.heading}</h1><p>${entry.intro}</p>${link('shift',nav.live,'live')}</div>
+        <figure>${mark.replace('role="img" aria-label="Delvane Doorleaf"', 'aria-hidden="true"')}<img src="${capture(entry.screen,en)}" width="390" height="844" alt="${entry.alt}"></figure>
+      </div>
+      <section class="read-section"><h2>${entry.scene}</h2><dl>${entry.beats.map(([title,text])=>'<dt>'+title+'</dt><dd>'+text+'</dd>').join('')}</dl></section>
+      ${entry.blocks.map(([heading,p])=>'<section class="read-section"><h2>'+heading+'</h2><p>'+p+'</p></section>').join('')}
+      <section class="read-section"><h2>${entry.sources?t('Források','Sources'):t('Kapcsolat','Contact')}</h2><div>${directory(refs)}</div></section>
+    </article>
+    <section class="read-section"><h2>${t('Kapcsolódó oldalak','Related reading')}</h2><div>${directory(Object.entries(resourceLinks).filter(([id])=>id!==page).map(([id,label])=>[label,path(id)]))}</div></section></main>`;
+  }
+  const content=entry?renderEntry():require(page==='live'?'./live.cjs':'./home.cjs')({t,en,mark,ctl,link,button,path,icon,capture});
   const screens=['today','calendar','inbox','forecast','maintenance','details','coverage','history'].map(name=>capture(name,en));
   // The repeated first capture keeps the loop seamless when the track resets.
   const phones = [...screens, screens[0]].map((screen, i) =>
@@ -91,7 +111,7 @@ module.exports = function renderPage(page,en,rev,localPhoto){
     </svg>
     <div class="estate-invite"><h2>${t('Mi történik, ha ma este kikapcsolod a telefonod?','What happens when you switch off your phone tonight?')}</h2><a class="action reveal estate-cta" data-button="reveal" href="${page==='live'?path('pricing'):path('live')}"><span class="estate-arrow before" aria-hidden="true">${chevron}</span><span class="estate-label">${page==='live'?nav.pricing:t('Kipróbálom','Try it now')}</span><span class="estate-arrow after" aria-hidden="true">${chevron}</span></a></div>
     <div class="estate-devices" aria-hidden="true"><div class="estate-track">${phones}</div></div>
-    <div class="estate-links"><div>${brand(true)}<nav aria-label="${t('Lábléc','Footer')}">${destinations.map(linkText).join('')}</nav></div>
+    <div class="estate-links"><div>${brand(true)}<nav aria-label="${t('Lábléc','Footer')}">${destinations.map(linkText).join('')}<a href="${path('about')}">${resourceLinks.about}</a></nav></div>
     <div><b>Delvane Business</b>${['features','roi','tour'].map(linkText).join('')}</div>
     <div><b>${t('Kapcsolat','Contact')}</b><a href="mailto:hello@delvane.app">hello@delvane.app</a><a href="${path('privacy')}">${t('Adatkezelés','Privacy')}</a><span>${t('A képernyőkön mintaadatok láthatók.','Screens show sample data.')}</span></div>
     <div><b>${t('A fénykép','Photograph')}</b><a class="credit" href="https://commons.wikimedia.org/wiki/File:Fallingwater3.jpg">Fallingwater<br>lachrimae72 / CC0</a></div></div></div></footer>`;
@@ -113,11 +133,11 @@ module.exports = function renderPage(page,en,rev,localPhoto){
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-192.png"><link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" sizes="any"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/vendor/inter/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/edition.css?v=${rev}"><link rel="stylesheet" href="assets/glass.css?v=${rev}">${page==='index'?'<link rel="stylesheet" href="assets/stay-tour.css?v='+rev+'">':''}
-    <link rel="stylesheet" href="assets/${page==='index'?'home':'live'}.css?v=${rev}">
+    <link rel="stylesheet" href="assets/${entry?'reader':page==='index'?'home':'live'}.css?v=${rev}">
     <script src="assets/edition-boot.js?v=${rev}"></script>
 ${page==='live'?'<script defer src="assets/vendor/animejs/anime.umd.min.js"></script>':''}
     <script defer src="assets/edition.js?v=${rev}"></script>
 ${page==='index'?'<script defer src="assets/stay-tour.js?v='+rev+'"></script>':''}
-    <script defer src="assets/${page==='index'?'home':'live'}.js?v=${rev}"></script>
+${entry?'':'<script defer src="assets/'+(page==='index'?'home':'live')+'.js?v='+rev+'"></script>'}
     </head><body data-page="${page}">${defs}<a href="#main" class="skiplink">${t('Ugrás a tartalomra','Skip to content')}</a>${header}${highlight(content+footer)}</body></html>`;
 }

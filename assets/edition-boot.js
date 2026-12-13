@@ -2,7 +2,7 @@
   const root=document.documentElement;root.classList.add('js');
   const path=location.pathname,file=path.split('/').pop()||'index.html';
   const requested=new URLSearchParams(location.search).get('lang');
-  const current=file.match(/^(index|live)(-en)?(?:\.html)?$/);
+  const current=file.match(/^(index|live|about|booking|check-in)(-en)?(?:\.html)?$/);
   let preferred=requested;
   try{
     if(!preferred&&path==='/'&&!location.hash)preferred=localStorage.getItem('delvane-edition-language');

@@ -1,0 +1,23 @@
+.reader{--measure:min(1120px,100% - 2*var(--pad));padding:clamp(116px,14vh,174px) 0 80px;background:linear-gradient(165deg,#e1efdf 0,transparent 34rem);overflow:clip}
+.reader>*,.reader article>*{width:var(--measure);margin-inline:auto}
+.reader article{width:100%}
+.read-hero,.read-section{display:grid;grid-template-columns:1fr 1.48fr;gap:7%;align-items:start}
+.read-hero{grid-template-columns:1.55fr 1fr;align-items:center;padding-bottom:clamp(48px,7vw,98px)}
+.read-hero h1{font-size:clamp(46px,5.25vw,84px);text-wrap:balance;line-height:1.02}
+.read-hero p{margin:28px 0 32px;font-size:clamp(19px,1.52vw,24px);color:var(--pine);max-width:49ch}
+.read-hero figure{position:relative;display:grid;place-items:center;isolation:isolate;border-radius:42px;overflow:hidden;background:var(--pine);height:clamp(410px,36vw,530px)}
+.read-hero figure svg{position:absolute;width:118%;opacity:.18;transform:rotate(-18deg);z-index:-1}
+.read-hero figure svg g{fill:var(--acid)}
+.read-hero img{position:absolute;top:11%;width:min(72%,310px);height:auto;box-shadow:0 12px 42px #04181254;border-radius:12% / 5.55%;border:5px solid #142019}
+.read-section{padding:clamp(28px,4.2vw,64px) 0;border-top:1px solid var(--line)}
+.read-section h2{font-size:clamp(28px,2.4vw,40px);line-height:1.12}
+.read-section p,.read-section dd{font-size:clamp(17px,1.34vw,21px);line-height:1.65;color:#304d42;letter-spacing:-.018em}
+.read-section dt{font-weight:620;font-size:18px;position:relative}
+.read-section dt:before{content:"";position:absolute;top:.42em;left:-32px;background:var(--acid);border:3px solid var(--pine);border-radius:50%;width:9px;height:9px}
+.read-section dl{padding-left:32px}
+.read-section dd:not(:last-child){padding-bottom:22px}
+.read-section a{display:block;width:fit-content;padding:10px 0;font-size:clamp(17px,1.35vw,22px);text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#739581}
+.read-section a:hover{color:#256a44;text-decoration-color:currentColor}
+.read-section a:first-child{padding-top:0}
+@media(min-width:781px) and (prefers-reduced-motion:no-preference){.read-hero img{animation:reader-phone .65s cubic-bezier(.15,.73,.24,1) both}@keyframes reader-phone{from{transform:translateY(19%)}}}
+@media(max-width:780px){.reader{padding-top:105px;padding-bottom:32px}.read-hero,.read-section{grid-template-columns:1fr;gap:22px}.read-hero figure{height:310px;border-radius:30px}.read-hero img{width:min(72%,250px)}.read-hero p{margin:20px 0 22px}.read-hero h1{font-size:clamp(36px,10.6vw,58px)}.read-hero{gap:36px}}
