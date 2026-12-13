@@ -1,7 +1,15 @@
 'use strict';
 const tour=require('./stay-tour.cjs');
-module.exports=function home({t,en,mark,ctl,link,button,icon,capture}){
-  const device=(name,alt='')=>`<div class="handset"><div class="handset-display"><div class="statusline" aria-hidden="true">9:41<svg viewBox="0 0 52 12"><path d="M1 10V8m3 2V6m3 4V4m3 6V2M15 4q6-5 12 0m-10 2q4-3 8 0m-6 2q2-2 4 0M21 10h.1M49 5v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="31" y="2" width="16" height="8" rx="2" fill="currentColor"/></svg></div><img src="${capture(name,en)}" width="390" height="844" ${alt?'fetchpriority="high"':'loading="lazy"'} alt="${alt}"></div></div>`;
+module.exports=function home({t,en,mark,darkLockup,ctl,link,button,icon,capture}){
+  // Frame the original localized capture around the demo toolbar. Only the
+  // hero uses this crop, keeping the interactive demo and all other images intact.
+  const screen=(name,alt)=>{
+    const image=`<img src="${capture(name,en)}" width="390" height="844"`;
+    if(!alt)return image+' loading="lazy" alt="">';
+    return `<div class="day-toolbar">${image} alt="" aria-hidden="true"></div>
+      <div class="app-day">${image} fetchpriority="high" alt="${alt}"></div>`;
+  };
+  const device=(name,alt='')=>`<div class="handset"><div class="handset-display"><div class="statusline" aria-hidden="true">9:41<svg viewBox="0 0 52 12"><path d="M1 10V8m3 2V6m3 4V4m3 6V2M15 4q6-5 12 0m-10 2q4-3 8 0m-6 2q2-2 4 0M21 10h.1M49 5v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="31" y="2" width="16" height="8" rx="2" fill="currentColor"/></svg></div>${screen(name,alt)}</div></div>`;
   const journey=[
     ['calendar','19:09',t('Két éj a tetőtérben','Two nights in the loft'),t('A Delvane a többi foglalási oldalon is lezárja ezt a két éjszakát.','Delvane blocks both nights on your other booking sites.')],
     ['chat','21:48',t('„Este tízre érünk oda.”','“We’ll be there at ten.”'),t('A vendég ugyanott kapja meg a kapukódot és az útbaigazítást, ahol írt.','Your guest gets the door code and directions in the same conversation.')],
@@ -50,10 +58,14 @@ module.exports=function home({t,en,mark,ctl,link,button,icon,capture}){
     [t('Ki férhet hozzá a vendégadatokhoz?','Who has access to guest data?'),t('A munkatársak hozzáférését szerepkör és szálláshely szerint lehet megadni. A nyilvános bemutató kizárólag kitalált vendégekkel dolgozik, a saját foglalásaidat nem tölti be.','Staff access is scoped by role and property. The public demo runs on fictional guests and never loads your bookings.')],
     [t('Ki takarít és ki végzi a javítást?','Who cleans and makes repairs?'),t('A munkát a takarító és a karbantartó végzi. A Delvane feladata az időzítés, a teendők továbbítása és annak nyomon követése, hogy elkészültek-e.','Your cleaner and maintenance staff do the physical work. Delvane schedules the tasks, routes them and tracks completion.')]
   ];
-  return `<main id="main">
+  return `<div class="premiere" aria-hidden="true">
+      <div class="iris"><div class="signature"><div>${mark}</div><div>${darkLockup}</div></div></div>
+    </div>
+    <main id="main">
     <section id="top" class="opening">
+      <div class="green-field" aria-hidden="true"></div>
       <div class="opening-copy">
-        <h1>${t('A szállás a tiéd.<br>A többit intézzük.','Your property.<br>We run the day-to-day.')}</h1>
+        <h1><span>${t('A szállás a tiéd.','Your property.')}</span> <span data-decode>${t('A többit intézzük.','We run the day-to-day.')}</span></h1>
         <p>${t('A Delvane magyar szállásadóknak készül. Nézd meg, hogyan kezeli önállóan a foglalásokat és a vendégek üzeneteit.','Built for hosts in Hungary. See how Delvane handles bookings, guest messages and cleaning schedules in the demo.')}</p>
         <div class="entry-actions">${link('shift',t('Élő bemutató','Live demo'),'live')}${link('heron',t('Árazás','Pricing'),'pricing')}</div>
       </div>
@@ -71,7 +83,7 @@ module.exports=function home({t,en,mark,ctl,link,button,icon,capture}){
       <figure><img src="assets/fallingwater.webp" width="738" height="1024" loading="lazy" decoding="async" fetchpriority="low" alt="${t('A Fallingwater ház teraszai a vízesés fölött','The terraces of Fallingwater above the waterfall')}"><a class="credit" href="https://www.loc.gov/pictures/resource/hhh.pa1690.color.570317c/">Fallingwater / HABS, Library of Congress</a></figure>
       <div class="journey-rows"><h2 class="visually-hidden">${t('Így zajlik egy vendégváltás a Delvane bemutatójában','A sample stay in the Delvane demo')}</h2>${journey.map(([symbol,time,title,copy])=>`<article><figure>${icon(symbol)}<time>${time}</time></figure><div><h3>${title}</h3><p>${copy}</p></div></article>`).join('')}</div>
     </section>
-    <section id="compare" class="spread compare"><h2>${t('És ha közbejön valami?','And if plans change?')}</h2>
+    <section id="compare" class="spread compare"><h2 data-decode>${t('És ha közbejön valami?','And if plans change?')}</h2>
       <div class="switcher" role="group" aria-label="${t('Helyzet','Situation')}"><i></i>${comparison.map(([title],i)=>button('heron',icon(['time','calendar','lock'][i])+title,`data-choice="${i}" aria-pressed="${!i}"`)).join('')}</div>
       <div class="paths">${[t('Eddig','Before'),'Delvane'].map((title,i)=>`<article><h3>${i?mark:icon('people')}<span>${title}</span></h3>${comparison.map((row,j)=>`<p ${j?'hidden':''}>${row[i+1]}</p>`).join('')}</article>`).join('')}</div>
     </section>
@@ -93,7 +105,7 @@ module.exports=function home({t,en,mark,ctl,link,button,icon,capture}){
       </div>
     </section>
     ${tour({t,mark,ctl})}
-    <section id="connections" class="spread connections"><h2>${t('A saját szabályaid szerint.','Run by your rules.')}</h2>
+    <section id="connections" class="spread connections"><h2 data-decode>${t('A saját szabályaid szerint.','Run by your rules.')}</h2>
       <div>${trust.map(([symbol,title,copy])=>`<details><summary>${icon(symbol)}${title}</summary><p>${copy}</p></details>`).join('')}</div></section>
     <section id="experience" class="spread experience"><div><h2>${t('Késik a vonatod. Mit ír a Delvane?','Your train is late. What does Delvane say?')}</h2>
       ${link('antimetal',t('Kipróbálom','Try the demo'),'live')}</div>
@@ -116,7 +128,7 @@ module.exports=function home({t,en,mark,ctl,link,button,icon,capture}){
         </div>
       </div>
     </section>
-    <section id="faq" class="spread questions"><h2>${t('Gyakori kérdések','Common questions')}</h2><div>
+    <section id="faq" class="spread questions"><h2 data-decode>${t('Gyakori kérdések','Common questions')}</h2><div>
       ${faq.map(([title,copy])=>`<details><summary><span>${title}</span></summary><p>${copy}</p></details>`).join('')}
       <details id="privacy"><summary>${t('Hogyan használjuk az itt megadott adatokat?','How is information on this site used?')}</summary>
       <p>${t('A kalkulátor a böngésződben számol. A bemutató a lap újratöltésekor alaphelyzetbe áll. A nyelvválasztást a böngésződ megjegyzi. Az ajánlatkéréskor megadott adatokat a Resend levelezőszolgáltatáson keresztül kapjuk meg, hogy válaszolhassunk. Vendégadatot ne adj meg. Ha kérdésed van, vagy az adataid törlését kéred, írj a hello@delvane.app címre.','The calculator runs in your browser. Reloading resets the demo. Your browser remembers your language choice. Quote requests reach us via Resend so we can respond. Please omit guest information. For questions or deletion requests, email hello@delvane.app.')}</p></details>
