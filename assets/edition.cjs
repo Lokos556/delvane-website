@@ -110,7 +110,12 @@ module.exports = function renderPage(page,en,rev,localPhoto){
       <image data-src="assets/fallingwater-landscape.webp" width="1197" height="786" clip-path="url(#roof-edge)"/>
     </svg>
     <div class="estate-invite"><h2>${t('Mi történik, ha ma este kikapcsolod a telefonod?','What happens when you switch off your phone tonight?')}</h2><a class="action reveal estate-cta" data-button="reveal" href="${page==='live'?path('pricing'):path('live')}"><span class="estate-arrow before" aria-hidden="true">${chevron}</span><span class="estate-label">${page==='live'?nav.pricing:t('Kipróbálom','Try it now')}</span><span class="estate-arrow after" aria-hidden="true">${chevron}</span></a></div>
-    <div class="estate-devices" aria-hidden="true"><div class="estate-track">${phones}</div></div>
+    <div class="estate-devices">
+      <div class="estate-window" aria-hidden="true"><div class="estate-track">${phones}</div></div>
+      <button hidden type="button" class="action reveal estate-motion" data-button="reveal" aria-label="${t('A képernyőváltás szüneteltetése','Pause phone slideshow')}">
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/><path d="M6 3.5 16 10 6 16.5Z"/></svg>
+      </button>
+    </div>
     <div class="estate-links"><div>${brand(true)}<nav aria-label="${t('Lábléc','Footer')}">${destinations.map(linkText).join('')}<a href="${path('about')}">${resourceLinks.about}</a></nav></div>
     <div><b>Delvane Business</b>${['features','roi','tour'].map(linkText).join('')}</div>
     <div><b>${t('Kapcsolat','Contact')}</b><a href="mailto:hello@delvane.app">hello@delvane.app</a><a href="${path('privacy')}">${t('Adatkezelés','Privacy')}</a><span>${t('A képernyőkön mintaadatok láthatók.','Screens show sample data.')}</span></div>

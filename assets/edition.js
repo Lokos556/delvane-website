@@ -6,7 +6,25 @@
   // for every captured screen, including the duplicate at the loop seam.
   const strip=q('.estate-track');
   const still=matchMedia('(prefers-reduced-motion: reduce)');
-  let near=false,visible=false,loading=false;
+  const motion=q('.estate-motion');
+  let near=false,visible=false,loading=false,paused=false;
+  motion.addEventListener('click',()=>{
+    paused=!paused;
+    motion.classList.toggle('paused',paused);
+    motion.setAttribute('aria-label',paused
+      ?tr('A képernyőváltás folytatása','Resume phone slideshow')
+      :tr('A képernyőváltás szüneteltetése','Pause phone slideshow'));
+    play();
+    // Stop on a sharp, complete handset even in the middle of a transition.
+    if(paused){
+      const animations=strip.getAnimations();
+      const rise=animations.find(a=>a.animationName==='estate-track-rise');
+      if(!rise)return;
+      const interval=rise.effect.getTiming().duration/8;
+      const frame=Math.round(rise.currentTime/interval);
+      for(const a of animations)a.currentTime=frame*interval;
+    }
+  });
   async function prepare(){
     if(!near||loading)return;
     loading=true;
@@ -33,7 +51,8 @@
     }
   }
   function play(){
-    strip.classList.toggle('playing',visible&&!document.hidden&&!still.matches&&strip.classList.contains('ready'));
+    motion.hidden=still.matches||!strip.classList.contains('ready');
+    strip.classList.toggle('playing',visible&&!document.hidden&&!motion.hidden&&!paused);
   }
   if('IntersectionObserver' in window){
     new IntersectionObserver(([entry])=>{
