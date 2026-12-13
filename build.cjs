@@ -3,10 +3,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const render = require('./assets/edition.cjs');
-const pages = ['index','live'];
+const pages = ['index','live','about','booking','check-in'];
 const families = new Set(['liquid','shift','heron','reveal','antimetal']);
 const revision = createHash('sha256');
-for (const file of ['brand/doorleaf-symbol.svg','brand/doorleaf-horizontal.svg','brand/doorleaf-horizontal-reverse.svg','brand/favicon.svg','edition.cjs','stay-tour.cjs','journal-illustrations.cjs','stay-tour.css','stay-tour.js','home.cjs','home.js','home.css','live.cjs','live.js','live.css','glass.css','ui.cjs','edition.css','edition.js','edition-boot.js','fallingwater.webp','fallingwater-thumb.webp','fallingwater-landscape.webp','vendor/inter/Inter-Variable.woff2']) revision.update(fs.readFileSync(path.join(__dirname,'assets',file)));
+for (const file of ['reader.cjs','reader.css','brand/doorleaf-symbol.svg','brand/doorleaf-horizontal.svg','brand/doorleaf-horizontal-reverse.svg','brand/favicon.svg','edition.cjs','stay-tour.cjs','journal-illustrations.cjs','stay-tour.css','stay-tour.js','home.cjs','home.js','home.css','live.cjs','live.js','live.css','glass.css','ui.cjs','edition.css','edition.js','edition-boot.js','fallingwater.webp','fallingwater-thumb.webp','fallingwater-landscape.webp','vendor/inter/Inter-Variable.woff2']) revision.update(fs.readFileSync(path.join(__dirname,'assets',file)));
 const hash = revision.digest('hex').slice(0,12);
 for (const en of [false,true]) {
   const seen = new Set();
@@ -33,7 +33,7 @@ for (const en of [false,true]) {
       const kind = tag.match(/\bdata-button="([^"]+)"/)?.[1];
       const regularLink = tag.startsWith('<a ') && !kind && !classes.includes('action') &&
         !/role="button"/.test(tag) && (['brand','credit','skiplink'].some(c=>classes.includes(c)) ||
-          nav.includes(tag) || tag.includes('data-page-link=') || tag.includes('data-section=') || html.slice(html.indexOf('<footer')).includes(tag) || href?.startsWith('mailto:') || href==='#privacy');
+          nav.includes(tag) || tag.includes('data-page-link=') || tag.includes('data-section=') || html.slice(html.indexOf('<footer')).includes(tag) || tag.includes(' data-resource ') || href?.startsWith('mailto:') || href==='#privacy');
       if (regularLink) continue;
       if (!families.has(kind) || !classes.includes('action') || !classes.includes(kind)) throw Error('Unrecognized action in '+name+' '+tag);
       seen.add(kind);
@@ -56,11 +56,11 @@ for(const [route,target] of Object.entries(legacy)){
   }
 }
 fs.writeFileSync(path.join(__dirname,'_redirects'),redirects.join('\n')+'\n');
-console.log('Built bilingual home, live experience and eight legacy redirects.');
+console.log('Built bilingual home, guides, live experience and eight legacy redirects.');
 
 // Use the canonical URLs emitted by the renderer. Legacy redirects, the error
 // page, dynamic endpoints and any future private routes are excluded by default.
-const routes=['index','index-en','live','live-en'].map(file=>{
+const routes=pages.flatMap(page=>[page,page+'-en']).map(file=>{
   const html=fs.readFileSync(path.join(__dirname,file+'.html'),'utf8');
   const url=html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   if(url!=='https://delvane.app/'+(file==='index'?'':file)||/name="robots"[^>]+noindex/i.test(html))throw Error('Non-canonical marketing page '+file);
