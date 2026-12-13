@@ -49,7 +49,7 @@ html body .mast #menu-toggle{display:none}
 .rail.expanded a{width:auto;min-height:clamp(34px,6.6svh,48px)}
 .rail.expanded span{opacity:1;transform:none;pointer-events:auto;background:none;box-shadow:none;backdrop-filter:none}
 .rail.expanded [aria-current] span{background:var(--acid)}
-section[tabindex="-1"]:focus,footer[tabindex="-1"]:focus{outline:0}
+
 @media(max-width:780px){
  html body[data-page] .mast{inset:10px 10px auto;grid-template-columns:1fr auto;padding:5px 5px 5px 12px;min-height:54px}
  html body[data-page] .mast .brand svg{width:114px}
@@ -83,7 +83,35 @@ section[tabindex="-1"]:focus,footer[tabindex="-1"]:focus{outline:0}
 
 /* No native tap flash. Preserve a clear focus indicator for keyboard navigation. */
 html,body *,body ::before,body ::after{-webkit-tap-highlight-color:transparent}
-body :is(a,button,input,summary,select):focus-visible{outline:2px solid #33724f;outline-offset:3px}
+body :is(a,button,input,summary,select):focus-visible{outline:2px solid #296448;outline-offset:3px}
 body :is(.estate-footer,.core,.desk nav) :is(a,button):focus-visible{outline-color:var(--acid)}
 body .action:active{scale:.973}
 @media(prefers-reduced-motion:no-preference){body .action{transition-property:transform,color,background,scale;transition-duration:.16s,.2s,.2s,.12s}}
+
+/* Five marketing roles. Screen replicas, figures and device chrome scale
+   with their containers so the information density stays the same. */
+:root{
+ --display:clamp(54px,min(6.45vw,9.3svh),120px);
+ --heading:clamp(37px,4.6vw,84px);
+ --subhead:clamp(22px,2.1vw,38px);
+ --copy:clamp(16px,1.35vw,22px);
+ --caption:clamp(14px,1.05vw,17px);
+ --ok:#215839;--error:#873d26;--alert-bg:#f9e6d9;
+}
+@media(max-width:780px){
+ :root{--display:clamp(33px,10.6vw,64px);--heading:clamp(31px,8.85vw,51px);--copy:clamp(16px,4vw,19px);--caption:13px}
+}
+body{overflow-wrap:anywhere}
+body :is(.act-label,.estate-label,.mast-nav a,.way-title){white-space:nowrap;overflow-wrap:normal}
+body :is(button,input,select,textarea,summary,a,[tabindex]):focus-visible{outline:2px solid #296448;outline-offset:3px}
+body :is(.estate-footer,.core,.desk nav,.drawer-inner,.shift,.antimetal):focus-visible,
+body :is(.estate-footer,.core,.desk nav,.drawer-inner) :focus-visible{outline-color:var(--acid);box-shadow:0 0 0 4px #14372a}
+body :is(input,textarea):user-invalid{border-color:var(--error)}
+#form-status[data-state=sent]{color:var(--ok)}
+#form-status[data-state=failed],.calc-error{color:var(--error);font-weight:550}
+body :is(code,kbd,.ready-rows b){font-variant-numeric:slashed-zero tabular-nums}
+.estate-links :is(span,a,.credit){font-weight:500;color:#eaf1e9}
+.estate-footer .estate-links,.estate-footer .estate-invite{font-weight:500}
+.estate-track{animation-play-state:paused}
+.estate-track.playing{animation-play-state:running}
+.estate-track:not(.ready) .estate-phone:not(:first-child){visibility:hidden}

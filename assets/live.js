@@ -228,7 +228,7 @@
       [t('Érkezések','Arrivals'),s.stays.filter(r=>!r.cancelled&&r.start===s.day).length,1],
       [t('Távozások','Departures'),s.stays.filter(r=>!r.cancelled&&r.end===s.day).length,1],
       [t('Vendégváltások','Turnovers'),s.tasks.filter(x=>x.type===clean&&x.day===s.day).length,3],
-      [t('Regisztrációs problémák','Registration issues'),s.stays.filter(r=>r.room===0&&r.start<=s.day&&!r.registered).length,1]
+      [t('Hiányzó adatok','Missing details'),s.stays.filter(r=>r.room===0&&r.start<=s.day&&!r.registered).length,1]
     ];
     const pillars=[
       [t('Foglalás','Booking'),1,false,'M4 20V18M8 20V15M12 20V11M16 20V8M20 20V4'],
@@ -248,7 +248,7 @@
     ];
     const next=upcoming[0];
     const caption=s.step===steps.length?t('A lakás újra átadható.','The loft is ready again.'):t('A munka rendben halad.','Everything is on track.');
-    return `<div class="metrics">${metrics.map(([label,n,dest],i)=>`<button class="action heron" data-button="heron" data-open="${dest}">${icon(['door','exit','clean','id'][i])}${icon('arrow')}<b>${n}</b>${label}</button>`).join('')}</div>
+    return `<div class="metrics">${metrics.map(([label,n,dest],i)=>`<button class="action heron" data-button="heron" data-open="${dest}" ${i===3&&n>0?'data-alert':''}>${icon(['door','exit','clean','id'][i])}${icon('arrow')}<b>${n}</b>${label}</button>`).join('')}</div>
       <div class="dashboard">
       <div class="core deep"><strong>Autopilot Core</strong>
         <button type="button" class="action heron history-open" data-button="heron" data-open="4" aria-label="${t('Előzmények','History')}">${icon('history')}</button>

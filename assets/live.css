@@ -45,17 +45,17 @@ html body[data-page=live]:has(.mast.compact:not(.away)) .director{top:85px}
 .find{gap:7px;padding:0 13px;border-radius:30px}
 #finder{max-width:160px;width:13vw;background:none;border:0;min-height:42px}
 .find:focus-within,.find:hover{background:white}
-#finder:focus{outline:none}
+.find:focus-within{outline:2px solid #296448;outline-offset:2px}
 .find:focus-within{box-shadow:0 0 0 2px var(--leaf)}
 .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.business .metrics .action{width:100%;height:auto;align-items:flex-start;flex-direction:column;justify-content:flex-end;gap:0;background:white;box-shadow:0 0 0 1px #0001;border-radius:17px;padding:14px 16px;font-weight:510;font-size:13px;white-space:normal;text-align:left}
+.business .metrics .action{width:100%;height:auto;align-items:flex-start;flex-direction:column;justify-content:flex-end;gap:0;background:white;box-shadow:0 0 0 1px #153e281a;border-radius:17px;padding:14px 16px;font-weight:510;font-size:13px;white-space:nowrap;text-align:left}
 .business .metrics .action:first-child{background:#d0e2ce}
 .business .metrics .action:hover{box-shadow:0 0 0 2px #729e7c}
 .metrics .action svg+svg{position:absolute;right:14px;top:14px;transform:rotate(45deg);width:15px;color:var(--dim)}
 .metrics b{font-size:30px;letter-spacing:-.045em;font-weight:530;margin-top:3px}
 .dashboard{display:grid;grid-template-columns:1.24fr 1fr;gap:14px;margin-top:16px}
 .core,.forecast{padding:20px;border-radius:22px;position:relative}
-.core{color:white;background:linear-gradient(120deg,#335f4c,#10342a)}
+.core{color:white;background:linear-gradient(120deg,#335f4c,#2e5a48 20%,#14392e 80%,#10342a)}
 .core>strong,.forecast h3{font-size:20px;font-weight:580;letter-spacing:-.03em}
 .core .history-open{position:absolute;top:13px;right:13px}
 .core .history-open:hover{background:#ffffff30}
@@ -65,7 +65,7 @@ html body[data-page=live]:has(.mast.compact:not(.away)) .director{top:85px}
 .pillars{justify-content:center;gap:9px;margin:14px auto 0}
 .business .pillars .action{flex-direction:column;gap:4px;width:17%;font-size:11px;min-height:208px;max-width:72px;color:white;font-weight:480}
 .business .pillars .action:hover{background:none}
-.pillars i{display:flex;flex-direction:column;position:absolute;top:42%;transform:translateY(-50%);align-items:center;background:linear-gradient(#effc9b,#e5fa80);width:min(90%,57px);height:124px;border-radius:36px;color:#253b27;padding-top:13px;transition:scale .18s}
+.pillars i{display:flex;flex-direction:column;position:absolute;top:42%;transform:translateY(-50%);align-items:center;background:linear-gradient(#effc9b,#edfc98 20%,#e6fa83 80%,#e5fa80);width:min(90%,57px);height:124px;border-radius:36px;color:#253b27;padding-top:13px;transition:scale .18s}
 .pillars i.pending{background:#d0e5cd}
 .pillars button:nth-child(2n) i{height:150px}
 .pillars button:nth-child(3) i{height:172px}
@@ -140,7 +140,7 @@ html body[data-page=live]:has(.mast.compact:not(.away)) .director{top:85px}
  .site-pick:focus-within{outline:2px solid var(--leaf)}
  .site-pick:has(select:enabled){background:#d1e5ce;padding:9px;border-radius:50%}
  .desk{display:flex;flex-direction:column-reverse;gap:8px}
- .desk nav{flex-direction:row;position:sticky;bottom:max(5px,env(safe-area-inset-bottom));z-index:3;align-self:stretch;background:linear-gradient(100deg,#214d3d,#122e23);justify-content:space-around;min-height:58px;color:white;box-shadow:0 0 0 1px #cde7cd33;backdrop-filter:var(--soft)}
+ .desk nav{flex-direction:row;position:sticky;bottom:max(5px,env(safe-area-inset-bottom));z-index:3;align-self:stretch;background:linear-gradient(100deg,#214d3d,#1f493a 20%,#143226 80%,#122e23);justify-content:space-around;min-height:58px;color:white;box-shadow:0 0 0 1px #cde7cd33;backdrop-filter:var(--soft)}
  .desk nav .action{width:18%;height:43px}
  .desk nav [data-tab="0"]{order:3}
  .desk nav [data-tab="1"]{order:4}
@@ -181,7 +181,7 @@ html body[data-page=live]:has(.mast.compact:not(.away)) .director{top:85px}
 @media(max-width:780px){
  /* The controls, work area and dock share one dynamic viewport. */
  html body[data-page=live] .mast{inset:5px 8px auto;min-height:48px;padding-block:2px}
- body[data-page=live] .live{margin:0 auto;width:100%;height:100vh;height:100dvh;padding:58px 7px max(7px,env(safe-area-inset-bottom))}
+ body[data-page=live] .live{margin:0 auto;width:100%;height:100vh;height:100svh;padding:58px 7px max(7px,env(safe-area-inset-bottom))}
  .playground{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:7px}
  .live .director{position:relative;inset:auto!important;margin:0;padding:4px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto;gap:4px}
  .live .modes{padding:1px}
@@ -225,23 +225,23 @@ html body[data-page=live]:has(.mast.compact:not(.away)) .director{top:85px}
  .today-views button[aria-pressed=true]{background:white;box-shadow:var(--rim)}
  .app-data{overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;padding:1px}
  .business[data-view="0"] .app-data{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px}
- .business .metrics .action{padding:clamp(7px,1.3dvh,14px) 11px;font-size:clamp(11px,3.1vw,14px);border-radius:15px}
- .metrics b{font-size:clamp(20px,3.1dvh,30px);margin-top:2px}
+ .business .metrics .action{padding:clamp(7px,1.3svh,14px) 11px;font-size:clamp(11px,3.1vw,14px);border-radius:15px}
+ .metrics b{font-size:clamp(20px,3.1svh,30px);margin-top:2px}
  .metrics .action svg+svg{top:9px;right:9px}
  .dashboard{margin:0;display:block;min-height:0}
  .business[data-panel=forecast] .core,.business[data-panel=core] .forecast{display:none}
- .core,.forecast{display:flex;flex-direction:column;min-height:100%;padding:clamp(11px,1.9dvh,22px) 14px}
+ .core,.forecast{display:flex;flex-direction:column;min-height:100%;padding:clamp(11px,1.9svh,22px) 14px}
  .core h3{font-size:clamp(19px,5.6vw,28px)}
  .core>strong,.forecast h3{font-size:17px}
  .core .history-open{top:5px;right:6px}
- .core small{margin-top:1.3dvh;font-size:11px}
+ .core small{margin-top:1.3svh;font-size:11px}
  .core p,.forecast p{font-size:12px}
- .pillars{flex:1;align-items:stretch;width:100%;margin:1dvh auto 0}
+ .pillars{flex:1;align-items:stretch;width:100%;margin:1svh auto 0}
  .business .pillars .action{min-height:115px;height:auto;gap:3px}
  .pillars i{top:40%;height:50%;width:min(90%,54px);max-height:160px;padding-top:10px}
  .pillars button:nth-child(2n) i{height:63%;max-height:190px}
  .pillars button:nth-child(3) i{height:75%;max-height:215px}
- .pillars i svg+svg{width:min(60%,3.4dvh)}
+ .pillars i svg+svg{width:min(60%,3.4svh)}
  .pillars .line-icon{height:14px}
  .forecast{justify-content:space-between}
  .forecast p{margin:4px 0 7px;display:flex;align-items:center;justify-content:space-between}
@@ -314,3 +314,11 @@ html body[data-page=live]:has(.mast.compact:not(.away)) .director{top:85px}
  .live .business .app-data{display:block}
  .business .metrics{margin-bottom:10px}
 }
+
+.business :is(time,small,.app-caption,.property-name,.core p,.timeline,.legend),.step-number{font-weight:510}
+.business .metrics .action[data-alert]{color:var(--error);background:var(--alert-bg)}
+.business .metrics .action[data-alert] b{color:inherit}
+.business .metrics .action{min-width:0}
+.business .metrics .action[data-open] {white-space:nowrap}
+.business :is(.task,.app-data article,.app-data details){overflow-wrap:anywhere}
+@media(max-width:370px){.business .metrics .action{padding-inline:7px}.business .metrics .action[data-open]{font-size:11px}}

@@ -2,19 +2,48 @@
   const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
   const en=document.documentElement.lang==='en';
   const tr=(hu,eng)=>en?eng:hu;
-  const loadLandscape=()=>all('.estate-photo image[data-src]').forEach(image=>{
-    image.setAttribute('href',image.dataset.src);
-    image.removeAttribute('data-src');
-  });
+  // Don't animate a partially loaded strip. Near the footer only, ask
+  // for every captured screen, including the duplicate at the loop seam.
+  const strip=q('.estate-track');
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  let near=false,visible=false,loading=false;
+  async function prepare(){
+    if(!near||loading)return;
+    loading=true;
+    const landscape=all('.estate-photo image[data-src]');
+    if(landscape.length){
+      const cover=new Image();
+      cover.src=landscape[0].dataset.src;
+      cover.decode().then(()=>landscape.forEach(node=>{
+        node.setAttribute('href',cover.src);
+        node.removeAttribute('data-src');
+      })).catch(()=>{});
+    }
+    const images=all('.pocket-capture');
+    if(still.matches){images[0].loading='eager';loading=false;return}
+    try{
+      await Promise.all(images.map(img=>{img.loading='eager';return img.decode()}));
+      strip.classList.add('ready');
+      play();
+    }catch{
+      // Keep a complete static device even if one of the screens failed.
+      const first=images.find(img=>img.naturalWidth);
+      if(first&&!images[0].naturalWidth)images[0].src=first.src;
+      loading=false;
+    }
+  }
+  function play(){
+    strip.classList.toggle('playing',visible&&!document.hidden&&!still.matches&&strip.classList.contains('ready'));
+  }
   if('IntersectionObserver' in window){
-    const footerObserver=new IntersectionObserver(entries=>{
-      if(entries.some(entry=>entry.isIntersecting)){
-        loadLandscape();
-        footerObserver.disconnect();
-      }
-    },{rootMargin:'1400px 0px'});
-    footerObserver.observe(q('#footer'));
-  }else loadLandscape();
+    new IntersectionObserver(([entry])=>{
+      near=entry.isIntersecting;
+      prepare();
+    },{rootMargin:'1100px 0px'}).observe(q('#footer'));
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;play()}).observe(q('#footer'));
+  }else{near=visible=true;prepare()}
+  still.addEventListener('change',()=>{prepare();play()});
+  document.addEventListener('visibilitychange',play);
   (function installNavigation(){
   const trigger=document.getElementById('menu-toggle');
   const dialog=document.getElementById('site-menu');
@@ -179,13 +208,13 @@
       window.delvaneEvent('contact_click');
       const payload=JSON.stringify(fields);
       if(previous!==payload){previous=payload;requestId=crypto.randomUUID?.()||''}
-      pending=true;send.disabled=true;status.textContent=tr('Küldés folyamatban…','Sending…');
+      pending=true;send.disabled=true;status.dataset.state='pending';status.textContent=tr('Küldés folyamatban…','Sending…');
       try{
         const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',...(requestId?{'Idempotency-Key':requestId}:{})},body:payload,signal:AbortSignal.timeout(15000)});
         const result=await response.json();if(!response.ok||!result.ok)throw Error();
-        status.textContent=result.preview?tr('A kérés működik. A helyi előnézet nem küld e-mailt.','The request works. This local preview does not send email.'):tr('Megkaptuk a kérésed. E-mailben jelentkezünk.','Your request was received. We’ll follow up by email.');form.reset();previous='';
+        status.dataset.state='sent';status.textContent=result.preview?tr('A kérés működik. A helyi előnézet nem küld e-mailt.','The request works. This local preview does not send email.'):tr('Megkaptuk a kérésed. E-mailben jelentkezünk.','Your request was received. We’ll follow up by email.');form.reset();previous='';
         if(!result.preview)window.delvaneEvent('contact_sent');
-      }catch{status.textContent=tr('A küldés nem sikerült. Próbáld újra, vagy írj a hello@delvane.app címre.','Couldn’t send your request. Try again or email hello@delvane.app.')}
+      }catch{status.dataset.state='failed';status.textContent=tr('A küldés nem sikerült. Próbáld újra, vagy írj a hello@delvane.app címre.','Couldn’t send your request. Try again or email hello@delvane.app.')}
       finally{pending=false;send.disabled=false}
     });
   }
@@ -231,14 +260,14 @@
   const rise={translate:['0 100px','0 0'],opacity:[.12,1]};
   const fan=(angle,slide)=>({transform:['perspective(1100px) translateX('+slide+'%) rotateY('+angle+'deg) scale(.75)','perspective(1100px) translateX(0) rotateY(0deg) scale(1)']});
   scene('#top',add=>{
-    add('.opening-copy',{translate:['0 0','0 -16vh'],scale:[1,.8],opacity:[1,0]});
+    add('.opening-copy',{translate:['0 0','0 -16svh'],scale:[1,.8],opacity:[1,0]});
     add('.green-field',{translate:['0 0','0 -10svh']});
   });
   scene('#burden',(add,each,track)=>{
     add('h2',{clipPath:['inset(0 100% 0 0)','inset(0 0% 0 0)'],translate:['-9% 0','0 0']},0,.76);
+    add('.paperwork',{opacity:[.3,1]},0,.9);
     each('.paperwork div',(n,i)=>track(n,{
-      transform:['translateY('+(156-98*i)+'%) rotate('+(i-1)*11+'deg) scale('+(1-i*.1)+')','translateY(0) rotate(0deg) scale(1)'],
-      opacity:[.3,1]},.065*i,.76+.12*i));
+      transform:['translateY('+(156-98*i)+'%) rotate('+(i-1)*11+'deg) scale('+(1-i*.1)+')','translateY(0) rotate(0deg) scale(1)']},.065*i,.76+.12*i));
   });
   scene('#autopilot .emblem',add=>{
     add('svg',[
