@@ -201,18 +201,24 @@
   });
   const form=q('#demo-form');
   if(form){
-    const status=q('#form-status'),send=form.querySelector('[type=submit]');let pending=false,previous='',requestId='';
+    const status=q('#form-status'),send=form.querySelector('[type=submit]');let pending=false;
     form.addEventListener('submit',async e=>{
       e.preventDefault();if(pending||!form.reportValidity())return;
       const fields=Object.fromEntries(new FormData(form));
       window.delvaneEvent('contact_click');
       const payload=JSON.stringify(fields);
-      if(previous!==payload){previous=payload;requestId=crypto.randomUUID?.()||''}
       pending=true;send.disabled=true;status.dataset.state='pending';status.textContent=tr('Küldés folyamatban…','Sending…');
       try{
-        const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',...(requestId?{'Idempotency-Key':requestId}:{})},body:payload,signal:AbortSignal.timeout(15000)});
+        const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,signal:AbortSignal.timeout(15000)});
+        if(response.status===429||response.status===503){
+          status.dataset.state='failed';
+          status.textContent=response.status===429
+            ?tr('Túl sok kérés érkezett. Próbáld újra 10 másodperc múlva.','Too many requests. Try again in 10 seconds.')
+            :tr('Az űrlap most nem elérhető. Írj a hello@delvane.app címre.','The form is temporarily unavailable. Email hello@delvane.app.');
+          return;
+        }
         const result=await response.json();if(!response.ok||!result.ok)throw Error();
-        status.dataset.state='sent';status.textContent=result.preview?tr('A kérés működik. A helyi előnézet nem küld e-mailt.','The request works. This local preview does not send email.'):tr('Megkaptuk a kérésed. E-mailben jelentkezünk.','Your request was received. We’ll follow up by email.');form.reset();previous='';
+        status.dataset.state='sent';status.textContent=result.preview?tr('A kérés működik. A helyi előnézet nem küld e-mailt.','The request works. This local preview does not send email.'):tr('Megkaptuk a kérésed. E-mailben jelentkezünk.','Your request was received. We’ll follow up by email.');form.reset();
         if(!result.preview)window.delvaneEvent('contact_sent');
       }catch{status.dataset.state='failed';status.textContent=tr('A küldés nem sikerült. Próbáld újra, vagy írj a hello@delvane.app címre.','Couldn’t send your request. Try again or email hello@delvane.app.')}
       finally{pending=false;send.disabled=false}

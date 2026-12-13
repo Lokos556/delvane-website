@@ -17,6 +17,10 @@ Set these values in the Pages project's **Settings → Variables and Secrets** b
 | `RESEND_API_KEY` | A Resend sending API key stored as an encrypted secret |
 | `DEMO_FROM` | A sender address on a verified Resend domain, such as `Delvane <demo@notify.delvane.app>` after verifying the domain |
 
+Only the canonical https://delvane.app/api/demo-request endpoint can deliver mail. Preview deployments cannot send. The Cloudflare zone rate limit blocks bursts above five requests per IP in ten seconds for ten seconds on that exact path. The function also admits up to eight concurrent requests per isolate, independent of other isolates. Identical outgoing emails share a Resend idempotency key for 24 hours.
+
+To pause delivery, set DEMO_PAUSED to 1 in the Pages production variables and redeploy. Remove it and redeploy to resume. For an immediate stop without a build, use a temporary Cloudflare custom Block rule matching the delvane.app hostname and exact /api/demo-request path. Disable that rule to resume. This leaves the rest of the website online.
+
 The form reports success after the email API accepts the request. If delivery fails, the form keeps the visitor's draft available for retry.
 
 References: [Pages Functions and secrets](https://developers.cloudflare.com/pages/functions/bindings/#secrets) · [Resend Email API](https://resend.com/docs/api-reference/emails/send-email).
