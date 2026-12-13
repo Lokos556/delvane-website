@@ -144,5 +144,5 @@ ${page==='live'?'<script defer src="assets/vendor/animejs/anime.umd.min.js"></sc
     <script defer src="assets/edition.js?v=${rev}"></script>
 ${page==='index'?'<script defer src="assets/stay-tour.js?v='+rev+'"></script>':''}
 ${entry?'':'<script defer src="assets/'+(page==='index'?'home':'live')+'.js?v='+rev+'"></script>'}
-    </head><body data-page="${page}">${defs}<a href="#main" class="skiplink">${t('Ugrás a tartalomra','Skip to content')}</a>${header}${highlight(content+footer)}</body></html>`;
+    </head><body data-page="${page}">${defs}<a href="#main" class="skiplink">${t('Ugrás a tartalomra','Skip to content')}</a>${header}${highlight(content.replace('<main ', '<main tabindex="-1" ')+footer)}</body></html>`;
 }
