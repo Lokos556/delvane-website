@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="hu"><head>
+<html lang="hu">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 – Az oldal nem található | Delvane</title>
@@ -9,35 +10,36 @@
 <style>
 @font-face{font-family:Inter;src:url(/assets/vendor/inter/Inter-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;background:#f0f5ef;color:#102820;font:480 clamp(16px,1.22vw,22px)/1.44 Inter,Arial,sans-serif;letter-spacing:-.032em}
-main{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;min-height:100vh;min-height:100svh;overflow:hidden;padding:0 20px max(4vw,env(safe-area-inset-bottom),24px)}
-h1{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;margin:0;font:560 min(32vw,33svh)/1 Inter,Arial,sans-serif;letter-spacing:-.075em}
-svg{position:absolute;width:min(116vw,128svh);height:auto;color:#102820;mask-image:radial-gradient(closest-side,#000 24%,#000f 39%,#000c 62%,#0007 76%,#0002 89%,transparent 100%)}
-h1{mask-image:linear-gradient(to bottom,#000 63%,#000f 68%,#000b 73%,#0004 78%,transparent 81%)}
-@media(min-aspect-ratio:3/2){h1{bottom:8svh}}
-svg path{transform-box:view-box;transform-origin:center}
-nav{display:grid;justify-items:center;gap:clamp(20px,2.3vw,46px);position:relative;margin-top:min(72svh,50svh + 22vw)}
-img{width:clamp(100px,8.5vw,176px);height:auto;display:block}
-a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:.07em}
+body{margin:0;background:#f0f5ef;color:#102820;font:450 clamp(14px,1.15vw,22px)/1.24 Inter,Arial,sans-serif;letter-spacing:-.032em}
+main{position:relative;display:grid;place-items:end center;height:100vh;height:100svh;min-height:320px;overflow:hidden;text-align:center}
+h1{position:absolute;overflow:hidden;inset:0;display:grid;place-items:center;margin:0;font:560 min(32vw,33svh)/1 Inter,Arial,sans-serif;letter-spacing:-.075em}
+canvas{position:absolute;width:min(124vw,124svh);height:auto;pointer-events:none}
+h1.ready::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 49% 49% at center,#f0f5ef00,#f0f5ef);pointer-events:none}
+nav{position:relative;display:grid;justify-items:center;gap:2.55vw;text-shadow:0 0 4px #f0f5ef,0 0 9px #f0f5ef;width:min(92%,28vw);margin-bottom:max(4vw,env(safe-area-inset-bottom))}
+img{filter:drop-shadow(0 0 5px #f0f5ef);width:clamp(100px,8.5vw,176px);height:auto;display:block}
+a{color:inherit;text-underline-offset:.14em;text-decoration-thickness:.07em}
 a:hover{text-decoration-thickness:.12em}
-a:focus-visible{outline:3px solid #245543;outline-offset:6px;border-radius:4px}
-p{margin:0;text-wrap:balance;max-width:37ch}
+a:focus-visible{outline:3px solid #245543;outline-offset:5px;border-radius:4px}
+p{margin:0;text-wrap:balance;color:#29463c}
 p span{display:block}
-@media(max-width:700px){main{padding-bottom:max(10vw,32px,env(safe-area-inset-bottom))}nav{gap:7vw}h1{bottom:4svh}}
-@media(max-height:620px){main{padding-bottom:16px}nav{gap:12px;margin-top:64svh}h1{bottom:18svh}img{width:94px}}
-@media(max-height:420px){h1{bottom:26svh;mask-image:linear-gradient(to bottom,#000 76%,#000e 82%,#0004 89%,transparent 95%)}nav{margin-top:61svh}p{font-size:14px;max-width:none}p span{display:inline}}
+p a{display:inline-block}
+@media(max-width:1000px){nav{width:min(72vw,350px);gap:clamp(20px,4vw,32px)}}
+@media(max-width:600px){body{font-size:clamp(13px,3.4vw,16px);line-height:1.32}nav{width:72vw;gap:7.8vw;margin-bottom:max(8.5vw,env(safe-area-inset-bottom))}img{width:clamp(96px,25vw,122px)}}
+@media(min-aspect-ratio:2/1),(max-height:610px){nav{gap:12px;width:min(90%,420px);margin-bottom:16px}img{width:92px}body{font-size:14px}h1{bottom:12svh}canvas{width:min(124vw,102svh)}}
+@media(max-height:440px){h1{bottom:22svh}canvas{width:min(120vw,88svh)}nav{gap:8px;margin-bottom:12px}p span{display:inline}}
 @media(prefers-reduced-motion:no-preference){
  p span{animation:line .85s .2s cubic-bezier(.16,.76,.26,1) backwards}
  p span+span{animation-delay:.3s}
+ p span:last-child{animation-delay:.4s}
  @keyframes line{from{opacity:0;transform:translateY(100%)}}
 }
 </style>
-<script src="/assets/not-found.js" defer></script>
+<script src="/assets/not-found.js?v=orbit2" defer></script>
 </head>
 <body><main>
 <h1 aria-label="404">404</h1>
 <nav aria-label="Delvane">
 <a href="/"><img src="/assets/brand/doorleaf-horizontal.svg" width="1000" height="210" alt="Delvane"></a>
-<p><span>Ez az oldal nem található. </span><span>Térj vissza a <a href="/">főoldalra</a>.</span></p>
+<p><span>A 404-es szoba nem létezik.</span> <span>A vendég viszont már írt, hogy ott áll az ajtó előtt.</span> <span><a href="/">Vissza a főoldalra</a></span></p>
 </nav>
 </main></body></html>
