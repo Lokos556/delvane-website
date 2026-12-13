@@ -150,7 +150,15 @@
   }
   stage.addEventListener('pointerdown',clearSpot);
   stage.addEventListener('focusin',clearSpot);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')clearSpot()});
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||e.defaultPrevented||q('dialog[open]'))return;
+    const extra=q('.extra-actions[open]');
+    if(extra){
+      extra.open=false;
+      if(extra.contains(e.target))extra.querySelector('summary').focus();
+    }
+    clearSpot();
+  });
   function simulate(index){
     const s=state();
     if(index!==s.step||index>=steps.length)return;

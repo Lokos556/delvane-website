@@ -29,10 +29,11 @@ html body .mast #menu-toggle{display:none}
 .nav-drawer .way-link{letter-spacing:-.045em;font-weight:520}
 .nav-drawer .way-link[aria-current]{color:#2e6942}
 .nav-drawer .way-link[aria-current] .way-title{text-decoration:underline;text-decoration-color:#c5e95e;text-underline-offset:.11em}
-.rail{position:fixed;z-index:45;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;opacity:.46;transition:opacity .26s;--tick:#143d2c;--pad-x:clamp(10px,1.3vw,26px)}
+.rail{position:fixed;z-index:45;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;opacity:.74;transition:opacity .26s;--tick:#143d2c;--pad-x:clamp(10px,1.3vw,26px)}
 .rail.over-photo{--tick:#eeffac}
+.rail.over-photo:not(.expanded) i{box-shadow:0 0 0 1px #0e2d20}
 .rail a{width:calc(34px + var(--pad-x));height:clamp(24px,4svh,37px);display:flex;align-items:center;padding-left:var(--pad-x);position:relative;outline-offset:-3px;border-radius:10px}
-.rail i{display:block;height:2px;width:15px;flex:none;border-radius:20px;background:var(--tick);box-shadow:0 1px 1px #fff7;transition:width .25s cubic-bezier(.2,.8,.2,1),height .2s}
+.rail i{display:block;height:2px;width:15px;flex:none;border-radius:20px;background:var(--tick);box-shadow:0 0 0 1px #f7fff1eb;transition:width .25s cubic-bezier(.2,.8,.2,1),height .2s}
 .rail a[aria-current] i{width:30px;height:4px}
 .rail span{margin-left:8px;opacity:0;transform:translateX(-7px);padding:7px 14px;white-space:nowrap;font-size:14px;font-weight:570;pointer-events:none;color:var(--ink);background:#f5fbf1ed;backdrop-filter:var(--soft);border-radius:25px;box-shadow:var(--rim);transition:transform .2s,opacity .18s}
 .rail:focus-within,.rail.expanded{opacity:1}
@@ -56,8 +57,8 @@ html body .mast #menu-toggle{display:none}
  .mast-nav{display:none}
  html body .mast #menu-toggle{display:flex;color:var(--ink);padding-inline:15px}
  .mast-end .action{padding-inline:13px;font-size:13px}
- .rail{--pad-x:6px;opacity:.36}
- .rail:not(.expanded) a{width:25px;height:clamp(20px,3.8svh,31px)}
+ .rail{--pad-x:6px;opacity:.74}
+ .rail:not(.expanded) a{width:25px;height:clamp(24px,3.8svh,31px)}
  .rail:not(.expanded) i{width:9px}
  .rail:not(.expanded) a[aria-current] i{width:17px;height:3px}
  .rail:not(.expanded):not(:focus-within) span{display:none}
