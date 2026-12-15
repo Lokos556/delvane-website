@@ -27,9 +27,6 @@ body[data-page=index]{--gutter:max(6vw,65px);--round:clamp(28px,4.1vw,76px)}
 html[lang=en] .opening .app-day img{margin-top:-41cqw}
 .opening .app-day:after{content:"";display:block;width:34%;height:1.2cqw;background:#f7fff6;border-radius:20px;margin:1.2cqw auto 2.2cqw}
 .opening h1>span{display:block}
-.green-field{position:absolute;inset:0 0 19%;border-radius:0 0 var(--round) var(--round);z-index:-1;
- background:linear-gradient(139deg,#38795800 36%,#38795808 46%,#3879581a 56%,#38795844 69%,#20554099 86%,#123c30e5 100%,#10382c 109%),
- linear-gradient(34deg,#ccec72 -5%,#d1ef84 5%,#dff6ae 18%,#e0f3c6 30%,#e0f0d8 41%,#ebf5e6 55%,#f1f7ed 62%,#eef6e9 68%,#d9edcb 85%,#b5df9a 105%)}
 .premiere{display:none}
 @media(prefers-reduced-motion:no-preference){
  .introduce{--arrive:cubic-bezier(.16,.84,.19,1)}
@@ -66,7 +63,6 @@ html[lang=en] .opening .app-day img{margin-top:-41cqw}
   97%,100%{width:101%;height:101%;background:transparent;border-radius:0}
  }
  @keyframes clear-stage{0%,21%{background:#111915}22%,85%{background:transparent;visibility:visible}86%,99%{pointer-events:none;visibility:visible}100%{visibility:hidden}}
- .introduce .green-field{animation:field-in 1.65s 2.1s var(--arrive) both;transform-origin:40% 55%}
  .introduce .opening h1>span:first-child{animation:cut-title .92s 2.46s var(--arrive) both}
  .introduce .opening h1>span+span{animation:set-title .48s 2.63s ease-out both}
  .introduce .opening-copy p{animation:focus-copy .8s 2.8s var(--arrive) both}
@@ -75,7 +71,6 @@ html[lang=en] .opening .app-day img{margin-top:-41cqw}
  .introduce .mast .brand{animation:draw-brand .73s 2.97s var(--arrive) backwards}
  .introduce .mast-nav,.introduce .mast-end{animation:lower-menu .82s 2.89s var(--arrive) backwards}
  .introduce .rail{animation:draw-rail .75s 3.04s var(--arrive) backwards}
- .introduce .opening .handset{animation:set-phone 1.26s 2.82s cubic-bezier(.14,.8,.2,1) backwards}
  .introduce .opening .handset-display:after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,#fff0 29%,#ffffff0d 34%,#ffffff56 41%,#fff8 46%,#ffffff56 51%,#ffffff0d 58%,#fff0 63%);animation:shine 1.09s 3s ease-in-out both}
  @keyframes field-in{from{transform:scale(1.22) rotate(-6deg)}}
  @keyframes cut-title{from{clip-path:inset(100% -5% 0);transform:translateY(.57em) skewY(4deg)}to{clip-path:inset(-12% -5% -12%)}}
@@ -340,3 +335,52 @@ html[lang=en] .opening .app-day img{margin-top:-41cqw}
 #demo-form .form-privacy{margin:14px auto;max-width:52ch;color:#294d3f;font-size:14px;line-height:1.48}
 #demo-form .form-privacy a{margin:5px auto 0;min-height:28px;text-underline-offset:3px}
 #privacy a{text-decoration:underline;text-underline-offset:3px}
+
+/* Sky hero */
+
+/* Summer opening. The grip shares the screen's coordinate system at every size. */
+#main .opening{--release:0;--held:calc(1 - var(--release));padding:clamp(112px,14svh,200px) 0 0;isolation:isolate;color:white}
+.summer{position:absolute;inset:0 0 auto;z-index:-1;height:100svh;min-height:640px;overflow:hidden;background:#1166a8;border-radius:0 0 var(--round) var(--round);opacity:var(--sky,1)}
+.summer img,.summer:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 73%}
+.summer:after{content:"";background:linear-gradient(180deg,#0d355a29,#0041824a 30%,#06428732 47%,#0853930d 67%,transparent 86%)}
+.opening-copy{position:relative;width:100%;z-index:2}
+#main .opening h1{font-size:min(6.96vw,160px);font-weight:540;letter-spacing:-.061em;line-height:1.04;white-space:nowrap;transform:scaleX(.89);display:flex;justify-content:center;gap:.22em;text-shadow:0 .04em .37em #003d703d}
+#main .opening-copy p{color:white;max-width:44ch;font-size:clamp(17px,1.48vw,25px);font-weight:490;margin:clamp(16px,2.4svh,34px) auto 0;line-height:1.33;text-shadow:0 1px 9px #0f467490}
+.opening-copy .word{color:var(--acid);text-shadow:0 1px 8px #1e5177}
+#main .entry-actions{margin:clamp(18px,2.8svh,42px) auto clamp(62px,8.5svh,150px)}
+.entry-actions .heron{color:var(--ink);background:#ffffffdb}
+.entry-actions .shift{--btn:#102820}
+html body[data-page=index] .mast:not(.compact) .brand{filter:brightness(0) invert(1)}
+body[data-page=index] .mast:not(.compact) .mast-nav a:not([aria-current]){color:white}
+body[data-page=index] .mast:not(.compact) .mast-nav a:not([aria-current]):hover{background:#ffffff25}
+body[data-page=index] .rail.in-sky{--tick:white;opacity:1}
+.in-hand{width:min(36vw,35svh,500px);position:relative;flex:none;margin-bottom:3svh}
+.perspective{position:relative;transform-origin:50% 0;transform:perspective(max(770px,99svh)) translateX(calc(25% * var(--held))) rotateZ(calc(14deg * var(--held))) rotateX(calc(-26deg * var(--held))) rotateY(calc(-8deg * var(--held))) scale(calc(1 + .26 * var(--held)))}
+#main .opening .handset{color:#102820;width:100%;padding:clamp(5px,.87svh,10px);box-shadow:0 0 0 1px #34383d,inset 0 0 0 2px #e3e3da,inset 0 0 0 4px #383e40,3px 4px 5px #0a162e66,0 30px 54px -22px #123b5447}
+.grip{filter:saturate(1.15) contrast(1.06);position:absolute;width:100%;height:100%;inset:0;overflow:visible;pointer-events:none;opacity:var(--grip,1)}
+.opening .handset-display:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:var(--held);background:linear-gradient(117deg,transparent 11%,#fff5 31%,#ffffff12 32%,#fff0 50%,#145d9309 75%),linear-gradient(159deg,#dcefff55,transparent 42%);background-size:170% 100%,100% 100%;background-position:var(--light,45%) 0,center;transition:background-position .45s ease-out}
+@media(min-width:781px){.opening h1 span{flex:none}}
+@media(max-width:780px){
+ #main .opening{padding-top:clamp(96px,13.2svh,158px)}
+ #main .opening h1{display:block;font-size:min(12.45vw,76px);line-height:1.025;transform:scaleX(.94)}
+ #main .opening-copy p{font-size:clamp(15px,4.15vw,19px);max-width:min(86vw,37ch);margin-top:17px}
+ #main .entry-actions{margin:20px auto clamp(56px,7.3svh,90px)}
+ .in-hand{width:min(64vw,32svh,340px)}
+ .summer img{object-position:30% center}
+ .perspective{transform:perspective(830px) translateX(calc(13% * var(--held))) rotateZ(calc(10deg * var(--held))) rotateX(calc(-20deg * var(--held))) rotateY(calc(-6deg * var(--held))) scale(calc(1 + .17 * var(--held)))}
+}
+@media(min-width:781px) and (max-aspect-ratio:1/1){.in-hand{width:min(53vw,38svh)}}
+@media(min-width:781px) and (max-height:520px){
+ #main .opening{padding-top:83px}
+ #main .opening h1{font-size:min(6.6vw,65px)}
+ #main .opening-copy p{font-size:15px;max-width:80vw;margin-top:12px}
+ #main .entry-actions{margin:12px auto 51px}
+ .in-hand{width:200px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .summer img{animation:drifting 32s ease-in-out infinite alternate}
+ @keyframes drifting{from{transform:scale(1.075) translateX(-3%)}to{transform:scale(1.075) translateX(3%)}}
+ .introduce .summer{animation:field-in 1.65s 2.1s var(--arrive) both}
+ .introduce .in-hand{animation:set-phone 1.26s 2.82s cubic-bezier(.14,.8,.2,1) backwards}
+}
+@media(prefers-reduced-motion:reduce){.summer{mask-image:linear-gradient(black 74%,transparent)}}

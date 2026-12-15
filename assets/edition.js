@@ -291,7 +291,6 @@
   const fan=(angle,slide)=>({transform:['perspective(1100px) translateX('+slide+'%) rotateY('+angle+'deg) scale(.75)','perspective(1100px) translateX(0) rotateY(0deg) scale(1)']});
   scene('#top',add=>{
     add('.opening-copy',{translate:['0 0','0 -16svh'],scale:[1,.8],opacity:[1,0]});
-    add('.green-field',{translate:['0 0','0 -10svh']});
   });
   scene('#burden',(add,each,track)=>{
     add('h2',{clipPath:['inset(0 100% 0 0)','inset(0 0% 0 0)'],translate:['-9% 0','0 0']},0,.76);

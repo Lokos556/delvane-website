@@ -58,18 +58,34 @@ module.exports=function home({t,en,mark,darkLockup,ctl,link,button,path,icon,cap
     [t('Ki férhet hozzá a vendégadatokhoz?','Who has access to guest data?'),t('A munkatársak hozzáférését szerepkör és szálláshely szerint lehet megadni. A nyilvános bemutató kizárólag kitalált vendégekkel dolgozik, a saját foglalásaidat nem tölti be.','Staff access is scoped by role and property. The public demo runs on fictional guests and never loads your bookings.')],
     [t('Ki takarít és ki végzi a javítást?','Who cleans and makes repairs?'),t('A munkát a takarító és a karbantartó végzi. A Delvane feladata az időzítés, a teendők továbbítása és annak nyomon követése, hogy elkészültek-e.','Your cleaner and maintenance staff do the physical work. Delvane schedules the tasks, routes them and tracks completion.')]
   ];
+  // Unsplash License (https://unsplash.com/license), cropped in the browser.
+  // Hand: personalgraphic.com https://unsplash.com/photos/u1b6E6IkSGQ
+  // Sky: Kumiko SHIMIZU https://unsplash.com/photos/lNxMcE8mvIM
   return `<div class="premiere" aria-hidden="true">
       <div class="iris"><div class="signature"><div>${mark}</div><div>${darkLockup}</div></div></div>
     </div>
     <main id="main">
     <section id="top" class="opening">
-      <div class="green-field" aria-hidden="true"></div>
+      <div class="summer" aria-hidden="true"><img src="assets/summer-sky.webp" fetchpriority="high" alt=""></div>
       <div class="opening-copy">
-        <h1><span>${t('A szállás a tiéd.','Your property.')}</span> <span data-decode>${t('A többit intézzük.','We run the day-to-day.')}</span></h1>
-        <p>${t('A Delvane magyar szállásadóknak készül. Nézd meg, hogyan kezeli önállóan a foglalásokat és a vendégek üzeneteit.','Built for hosts in Hungary. See how Delvane handles bookings, guest messages and cleaning schedules in the demo.')}</p>
+        <h1><span>${t('Legyen szállásod,','Own a property,')}</span> <span data-decode>${t('ne másodállásod.','not a second job.')}</span></h1>
+        <p>${t('A foglalásoktól a számlázásig a Delvane önállóan intézi szálláshelyed napi ügyeit.','From bookings to invoicing, Delvane handles the daily work of hosting.')}</p>
         <div class="entry-actions">${link('shift',t('Élő bemutató','Live demo'),'live')}${link('heron',t('Árazás','Pricing'),'pricing')}</div>
       </div>
-      ${device('today',t('Delvane Business – a mai érkezések és az Autopilot állapota','Delvane Business – arrivals today and Autopilot status'))}
+      <div class="in-hand"><div class="perspective">
+        <svg class="grip palm" viewBox="196 45 259 520" preserveAspectRatio="none" aria-hidden="true">
+          <defs><clipPath id="palm-edge"><path d="M56 640 Q86 601 124 544 Q133 534 131 492 Q130 473 119 438 Q117 427 124 404 L134 335 C136 320 147 312 157 291 L163 282 Q170 253 176 239 C186 239 193 244 197 251 C203 265 202 322 192 345 L189 391 L207 380 L267 480 L358 561 Q323 605 294 620 L264 640 Z M429 226 L452 234 Q471 241 463 257 Q462 262 448 271 L449 286 Q473 293 479 312 C488 345 480 350 452 348 L448 356 Q474 357 482 381 L474 414 Q472 426 456 423 Q481 439 479 455 L468 481 Q463 489 440 486 L420 479 Z"/></clipPath>
+            <linearGradient id="wrist" x2="0" y2="1"><stop offset=".81" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+            <mask id="wrist-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="640"><rect width="640" height="640" fill="url(#wrist)"/></mask>
+          </defs>
+          <image href="assets/sky-hand.webp" width="640" height="640" mask="url(#wrist-fade)" clip-path="url(#palm-edge)"/>
+        </svg>
+        ${device('today',t('Delvane Business – a mai érkezések és az Autopilot állapota','Delvane Business – arrivals today and Autopilot status'))}
+        <svg class="grip tips" viewBox="196 45 259 520" preserveAspectRatio="none" aria-hidden="true">
+          <defs><clipPath id="tips-edge"><path d="M451 295 Q439 322 450 344 C455 350 477 353 480 344 Q487 327 477 312 L471 301 Z M451 366 Q432 399 449 418 Q463 427 471 421 L480 392 L470 376 Z M453 426 Q428 452 440 480 Q443 489 464 485 L476 456 Z"/></clipPath></defs>
+          <image href="assets/sky-hand.webp" width="640" height="640" clip-path="url(#tips-edge)"/>
+        </svg>
+      </div></div>
     </section>
     <section id="burden" class="spread interruptions">
       <div><h2>${t('Péntek este.<br>Végre vacsoráznál.','Friday night.<br>Dinner’s ready.')}</h2></div>
