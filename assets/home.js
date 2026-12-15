@@ -295,13 +295,16 @@
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const clamp=x=>Math.min(1,Math.max(0,x));
   const ease=x=>x*x*(3-2*x);
-  const clouds=sky.querySelector('img');
+  let last=-1;
   let frame=0;
   function paint(){
     frame=0;
     const rect={top:opening.getBoundingClientRect().top,height:sky.offsetHeight};
     const p=clamp(-rect.top/rect.height);
-    clouds.style.animationPlayState=p===1?'paused':'running';
+    if(p===1 && last===1)return;
+    last=p;
+    sky.classList.toggle('still',p===1);
+    sky.style.setProperty('--travel',reduced.matches?'0px':(p*rect.height).toFixed(2)+'px');
     const release=ease(clamp((p-.025)/.42));
     const clear=ease(clamp((p-.15)/.48));
     rail?.classList.toggle('in-sky',rect.top+rect.height>innerHeight*.55 && clear<.57);
@@ -311,7 +314,7 @@
   }
   function queue(){if(!frame)frame=requestAnimationFrame(paint)}
   for(const name of ['scroll','resize','pageshow'])addEventListener(name,queue,{passive:true});
-  reduced.addEventListener('change',queue);
+  reduced.addEventListener('change',()=>{last=-1;queue()});
   opening.addEventListener('pointermove',event=>{
     if(event.pointerType==='mouse'&&!reduced.matches)opening.style.setProperty('--light',100*event.clientX/innerWidth+'%');
   });

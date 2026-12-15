@@ -60,13 +60,20 @@ module.exports=function home({t,en,mark,darkLockup,ctl,link,button,path,icon,cap
   ];
   // Unsplash License (https://unsplash.com/license), cropped in the browser.
   // Hand: personalgraphic.com https://unsplash.com/photos/u1b6E6IkSGQ
+  // Three static WebP layers, alpha = clamp(2.6 * red - 1.24 * blue - .06), in sRGB.
+  // Distant clouds: https://unsplash.com/photos/CazwetR-sBc
+  // High clouds: https://unsplash.com/photos/ihLYFx1l0RI
   // Sky: Kumiko SHIMIZU https://unsplash.com/photos/lNxMcE8mvIM
   return `<div class="premiere" aria-hidden="true">
       <div class="iris"><div class="signature"><div>${mark}</div><div>${darkLockup}</div></div></div>
     </div>
     <main id="main">
     <section id="top" class="opening">
-      <div class="summer" aria-hidden="true"><img src="assets/summer-sky.webp" fetchpriority="high" alt=""></div>
+      <div class="summer" aria-hidden="true">
+        <div class="clouds horizon"><img src="assets/sky-horizon.webp" width="1920" height="1280" alt=""></div>
+        <div class="clouds wisps"><img src="assets/sky-wisps.webp" width="1920" height="1280" alt=""></div>
+        <div class="clouds billows"><img src="assets/sky-billows.webp" width="2100" height="1400" fetchpriority="high" alt=""></div>
+      </div>
       <div class="opening-copy">
         <h1><span>${t('Legyen szállásod,','Own a property,')}</span> <span data-decode>${t('ne másodállásod.','not a second job.')}</span></h1>
         <p>${t('A foglalásoktól a számlázásig a Delvane önállóan intézi szálláshelyed napi ügyeit.','From bookings to invoicing, Delvane handles the daily work of hosting.')}</p>
