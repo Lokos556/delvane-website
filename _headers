@@ -31,3 +31,39 @@
   Cache-Control: public, max-age=86400, must-revalidate
 /assets/vendor/echarts/pie-6.1.0.min.js
   Cache-Control: public, max-age=31536000, immutable
+
+# These paths aren't fingerprinted. Keep revalidation possible on future updates.
+/assets/vendor/inter/*
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/vendor/barlow-condensed/*
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/vendor/space-grotesk/*
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/app-screens/*
+  Cache-Control: public, max-age=86400, must-revalidate
+/assets/fallingwater-landscape-1440.avif
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/fallingwater-landscape.avif
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/fallingwater.avif
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/sky-billows-1080.avif
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/sky-billows.avif
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/sky-billows.webp
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/sky-hand.webp
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/sky-horizon-1080.avif
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/sky-horizon.avif
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/sky-horizon.webp
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/sky-wisps-1080.avif
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/sky-wisps.avif
+  Cache-Control: public, max-age=604800, must-revalidate
+/assets/sky-wisps.webp
+  Cache-Control: public, max-age=604800, must-revalidate

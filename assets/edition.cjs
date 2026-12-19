@@ -107,9 +107,9 @@ module.exports = function renderPage(page,en,rev,localPhoto){
     <noscript><img class="estate-photo" style="object-fit:cover;object-position:top" loading="lazy" src="assets/fallingwater-landscape.webp" alt=""></noscript>
     <svg class="estate-photo" viewBox="0 0 1197 786" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
       <defs><clipPath id="roof-edge"><path d="M518 160L579 141 620 145 618 150 608 153 624 162 640 174 640 240H510Z"/></clipPath></defs>
-      <image data-src="assets/fallingwater-landscape.webp" width="1197" height="786"/>
+      <image data-src="assets/fallingwater-landscape.webp" data-avif="assets/fallingwater-landscape-1440.avif 1440w, assets/fallingwater-landscape.avif 2048w" width="1197" height="786"/>
       <g class="estate-glow">${mark.replace('<svg ','<svg x="540" y="47" width="119" height="119" ')}</g>
-      <image data-src="assets/fallingwater-landscape.webp" width="1197" height="786" clip-path="url(#roof-edge)"/>
+      <image data-src="assets/fallingwater-landscape.webp" data-avif="assets/fallingwater-landscape-1440.avif 1440w, assets/fallingwater-landscape.avif 2048w" width="1197" height="786" clip-path="url(#roof-edge)"/>
     </svg>
     <div class="estate-invite"><h2>${t('Mi történik, ha ma este kikapcsolod a telefonod?','What happens when you switch off your phone tonight?')}</h2><a class="action reveal estate-cta" data-button="reveal" href="${page==='live'?path('pricing'):path('live')}"><span class="estate-arrow before" aria-hidden="true">${chevron}</span><span class="estate-label">${page==='live'?nav.pricing:t('Kipróbálom','Try it now')}</span><span class="estate-arrow after" aria-hidden="true">${chevron}</span></a></div>
     <div class="estate-devices">
@@ -138,7 +138,8 @@ module.exports = function renderPage(page,en,rev,localPhoto){
   <meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${card}"><meta name="twitter:image:alt" content="${cardAlt}">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-192.png"><link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" sizes="any"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/vendor/inter/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/vendor/inter/inter-latin-hu.woff2" as="font" type="font/woff2" crossorigin>
+${page==='index'?'  <link rel="preload" href="/assets/vendor/barlow-condensed/latin.woff2" as="font" type="font/woff2" crossorigin>\n  <link rel="preload" href="/'+capture('today',en)+'" as="image" fetchpriority="high">':''}
   <link rel="stylesheet" href="assets/edition.css?v=${rev}"><link rel="stylesheet" href="assets/glass.css?v=${rev}">${page==='index'?'<link rel="stylesheet" href="assets/stay-tour.css?v='+rev+'">':''}
     <link rel="stylesheet" href="assets/${entry?'reader':page==='index'?'home':'live'}.css?v=${rev}">
     <script src="assets/edition-boot.js?v=${rev}"></script>

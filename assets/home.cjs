@@ -45,7 +45,8 @@ module.exports=function home({t,en,mark,darkLockup,ctl,link,button,path,icon,cap
   ];
   const question=([title,options,max,unit],i)=>`<div class="question" data-step="${i}" ${i?'hidden':''}>
     <h2 tabindex="-1">${title}</h2>${Array.isArray(options)?`<div class="answers">${options.map(([symbol,label],n)=>button('heron',icon(symbol)+label,`data-answer="${(i===0?['apartment','guesthouse','pension','hotel']:['booking','airbnb','szallas','direct','several'])[n]}" aria-pressed="false"`)).join('')}</div>`:
-    `<div class="counter">${button('heron',icon('minus'),`data-adjust="-1" aria-label="${t('Kevesebb','Decrease')}"`)}<label><input type="number" inputmode="numeric" name="${options}" value="1" min="1" max="${max}" aria-label="${title}" required><span>${unit}</span></label>${button('heron',icon('plus'),`data-adjust="1" aria-label="${t('Több','Increase')}"`)}</div>
+    `<div class="counter">${button('heron',icon('minus'),`data-adjust="-1" aria-label="${t('Kevesebb','Decrease')}"`)}<label><input type="number" inputmode="numeric" name="${options}" value="1" min="1" max="${max}" aria-label="${title}" aria-describedby="${options}-error" required><span>${unit}</span></label>${button('heron',icon('plus'),`data-adjust="1" aria-label="${t('Több','Increase')}"`)}</div>
+    <span class="field-error" id="${options}-error" aria-live="polite"></span>
     <div class="presets">${[1,3,5,10,max].map(v=>button('heron',v===max?v+'+':v,`data-set="${v}"`)).join('')}</div>${button('shift',i===3?t('Mutasd az árat','See price'):t('Tovább','Next'),'data-next')}`}
   </div>`;
   const faq=[
@@ -70,9 +71,18 @@ module.exports=function home({t,en,mark,darkLockup,ctl,link,button,path,icon,cap
     <main id="main">
     <section id="top" class="opening">
       <div class="summer" aria-hidden="true">
-        <div class="clouds horizon"><img src="assets/sky-horizon.webp" width="1920" height="1280" alt=""></div>
-        <div class="clouds wisps"><img src="assets/sky-wisps.webp" width="1920" height="1280" alt=""></div>
-        <div class="clouds billows"><img src="assets/sky-billows.webp" width="2100" height="1400" fetchpriority="high" alt=""></div>
+        <picture class="clouds horizon">
+          <source type="image/avif" srcset="assets/sky-horizon-1080.avif 1080w, assets/sky-horizon.avif 1920w" sizes="(max-width:780px) max(116vw,88.5svh), max(93vw,124.5svh)">
+          <img src="assets/sky-horizon.webp" width="1920" height="1280" alt="">
+        </picture>
+        <picture class="clouds wisps">
+          <source type="image/avif" srcset="assets/sky-wisps-1080.avif 1080w, assets/sky-wisps.avif 1920w" sizes="(max-width:780px) max(97vw,58.5svh), max(63vw,79.5svh)">
+          <img src="assets/sky-wisps.webp" width="1920" height="1280" alt="">
+        </picture>
+        <picture class="clouds billows">
+          <source type="image/avif" srcset="assets/sky-billows-1080.avif 1080w, assets/sky-billows.avif 2100w" sizes="(max-width:780px) max(114vw,111svh), max(112vw,142.5svh)">
+          <img src="assets/sky-billows.webp" width="2100" height="1400" fetchpriority="high" alt="">
+        </picture>
       </div>
       <div class="opening-copy">
         <h1><span>${t('Legyen szállásod,','Own a property,')}</span> <span data-decode>${t('ne másodállásod.','not a second job.')}</span></h1>
@@ -103,7 +113,7 @@ module.exports=function home({t,en,mark,darkLockup,ctl,link,button,path,icon,cap
       <p>${t('A Delvane Autopilot elküldte az útvonalat, egyeztette a korábbi érkezést és frissítette a naptárakat. Mire leülsz, mindhárom ügyet elintézte.','Delvane Autopilot sent directions, checked the early arrival and updated the calendars. All three are taken care of before you sit down.')}</p></div>
     </section>
     <section id="features" class="spread journey">
-      <figure><img src="assets/fallingwater.webp" width="738" height="1024" loading="lazy" decoding="async" fetchpriority="low" alt="${t('A Fallingwater ház teraszai a vízesés fölött','The terraces of Fallingwater above the waterfall')}"><a class="credit" href="https://www.loc.gov/pictures/resource/hhh.pa1690.color.570317c/">Fallingwater / HABS, Library of Congress</a></figure>
+      <figure><picture><source type="image/avif" srcset="assets/fallingwater.avif"><img src="assets/fallingwater.webp" width="738" height="1024" loading="lazy" decoding="async" fetchpriority="low" alt="${t('A Fallingwater ház teraszai a vízesés fölött','The terraces of Fallingwater above the waterfall')}"></picture><a class="credit" href="https://www.loc.gov/pictures/resource/hhh.pa1690.color.570317c/">Fallingwater / HABS, Library of Congress</a></figure>
       <div class="journey-rows"><h2 class="visually-hidden">${t('Így zajlik egy vendégváltás a Delvane bemutatójában','A sample stay in the Delvane demo')}</h2>${journey.map(([symbol,time,title,copy])=>`<article><figure>${icon(symbol)}<time>${time}</time></figure><div><h3>${title}</h3><p>${copy}</p></div></article>`).join('')}</div>
     </section>
     <section id="compare" class="spread compare"><h2 data-decode>${t('És ha közbejön valami?','And if plans change?')}</h2>
@@ -134,16 +144,18 @@ module.exports=function home({t,en,mark,darkLockup,ctl,link,button,path,icon,cap
       ${link('antimetal',t('Kipróbálom','Try the demo'),'live')}</div>
       <div class="pair" aria-hidden="true">${device('inbox')}${device('history')}</div></section>
     <section id="pricing" class="spread pricing">
-      <div class="quote" id="contact"><div class="quote-bar">${button('heron',icon('back'),`data-prev aria-label="${t('Vissza','Back')}"`)}<strong>${t('Árazás','Pricing')}</strong><span data-progress></span></div>
-        <div class="progress-track"><div></div></div>
+      <div class="quote" id="contact"><div class="quote-bar">${button('heron',icon('back'),`data-prev aria-label="${t('Vissza','Back')}"`)}<strong>${t('Árazás','Pricing')}</strong><span data-progress role="status" aria-atomic="true"></span></div>
+        <ol class="progress-track" aria-label="${t('Az árazás lépései','Pricing steps')}">
+          ${[t('Szállás','Property'),t('Egységek','Units'),t('Forrás','Channel'),t('Csapat','Team')].map(label=>'<li><span aria-hidden="true"></span>'+label+'</li>').join('')}
+        </ol>
         ${steps.map(question).join('')}
         <div class="question" data-step="4" hidden><h2 tabindex="-1">${t('A te szálláshelyed','Your property')}</h2>
         <div class="summary-list"></div><div class="price-tag" data-nosnippet>XXX</div>
         <details class="contact-details"><summary>${icon('mail')}${t('Egyeztessünk e-mailben','Talk to us by email')}</summary>
         <form id="demo-form" aria-describedby="quote-notice" action="/api/demo-request" method="post">
           <input type="hidden" name="units"><input type="hidden" name="team">
-          <label>${t('Neved','Name')}<input name="name" autocomplete="name" maxlength="100" required pattern=".*[^ ].*"></label>
-          <label>${t('E-mail-címed','Email')}<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+          <label>${t('Neved','Name')}<input name="name" autocomplete="name" maxlength="100" required pattern=".*[^ ].*" aria-describedby="name-error"><span id="name-error" class="field-error" aria-live="polite"></span></label>
+          <label>${t('E-mail-címed','Email')}<input type="email" name="email" autocomplete="email" maxlength="254" required aria-describedby="email-error"><span id="email-error" class="field-error" aria-live="polite"></span></label>
           <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="language" value="${en?'en':'hu'}">
           <p class="form-privacy" id="quote-notice">${t('A nevedet, az e-mail-címedet és a válaszaidat az ajánlatadáshoz használjuk. Ha nem kötünk szerződést, a levelezést az utolsó üzenet után 90 nappal töröljük.','We use your name, email and answers to prepare your quote. If you don’t become a customer, we delete the correspondence 90 days after the last message.')}
           <a data-resource href="${path('privacy')}" target="_blank" rel="noopener">${t('Adatkezelési tájékoztató (új lapon)','Privacy notice (new tab)')}</a></p>

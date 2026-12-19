@@ -220,6 +220,8 @@
   });
   const wizard=q('.quote'),steps=[...wizard.querySelectorAll('[data-step]')],back=q('[data-prev]');
   const unit=q('[data-step] input[name=units]'),team=q('[data-step] input[name=team]'),form=q('#demo-form');
+  const milestones=wizard.querySelectorAll('.progress-track li');
+  const contactFields=[form.elements.namedItem('name'),form.elements.namedItem('email')];
   let index=0;
   function answers(){
     const picked=i=>steps[i].querySelector('[aria-pressed=true]').textContent.trim();
@@ -234,19 +236,36 @@
     const step=steps[index],field=step.querySelector('input[type=number]');
     if(field)sync(field);
     back.disabled=index===0;
-    q('[data-progress]').textContent=index===4?'✓':(index+1)+' / 4';
-    q('.progress-track div').style.width=Math.min(100,(index+1)*25)+'%';
+    q('[data-progress]').textContent=index===4?(en?'Done':'Kész'):(index+1)+' / 4';
+    milestones.forEach((marker,i)=>{
+      marker.classList.toggle('answered',i<index);
+      if(i===index)marker.setAttribute('aria-current','step');
+      else marker.removeAttribute('aria-current');
+    });
     if(index===4){
       q('.summary-list').replaceChildren(...answers().map(text=>{const el=document.createElement('span');el.textContent=text;return el}));
     }
     if(!focus)return;
     const rect=wizard.getBoundingClientRect();
-    if(rect.top<65||rect.bottom>innerHeight)wizard.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
+    if(rect.top<88||rect.bottom>innerHeight){
+      wizard.scrollIntoView({block:rect.height+100>innerHeight?'start':'center',behavior:reduced.matches?'instant':'smooth'});
+    }
     step.querySelector('h2').focus({preventScroll:true});
     if(!reduced.matches)step.animate([{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:245,easing:'ease-out'});
   }
+  function feedback(field,message){
+    const error=document.getElementById(field.name+'-error');
+    if(error.textContent!==message)error.textContent=message;
+    if(message)field.setAttribute('aria-invalid','true');
+    else field.removeAttribute('aria-invalid');
+  }
   function sync(field){
     const step=steps[index],n=field.valueAsNumber;
+    const limit=Number(field.max);
+    const error=field.validity.valid?'':n>limit
+      ?(en?'Choose '+limit+'+ for larger numbers.':'Nagyobb számhoz válaszd a '+limit+'+ gombot.')
+      :(en?'Enter a whole number from 1 to '+limit+'.':'1 és '+limit+' közötti egész számot adj meg.');
+    feedback(field,error);
     step.querySelector('[data-adjust="-1"]').disabled=n<=1;
     step.querySelector('[data-adjust="1"]').disabled=n>=Number(field.max);
     step.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.set)===n)));
@@ -269,12 +288,46 @@
     if(b.dataset.adjust)field.stepUp(Number(b.dataset.adjust));
     if(b.dataset.set)field.value=b.dataset.set;
     sync(field);
-    if(b.hasAttribute('data-next')&&field.reportValidity())show(index+1);
+    if(b.hasAttribute('data-next'))advance(field);
   });
+  function advance(field){
+    if(field.validity.valid)show(index+1);
+    else{sync(field);field.focus()}
+  }
   for(const field of [unit,team]){
     field.addEventListener('input',()=>sync(field));
-    field.addEventListener('keydown',e=>{if(e.key==='Enter'&&field.reportValidity())show(index+1)});
+    field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();advance(field)}});
   }
+  // Wait until blur or a submit attempt, then clear errors during correction.
+  function validateContact(field){
+    const value=field.value.trim();
+    field.setCustomValidity('');
+    let message='';
+    if(field.name==='name'){
+      if(!/\p{L}/u.test(value)||/[<>]/.test(value))message=en?'Enter your name.':'Add meg a neved.';
+    }else{
+      const local=value.split('@')[0];
+      if(!field.validity.valid||!value.split('@')[1]?.includes('.')||
+         local.length>64||local.startsWith('.')||local.endsWith('.')||local.includes('..')){
+        message=en?'Enter a full email address, such as name@example.com.':'Teljes e-mail-címet adj meg, például nev@example.com.';
+      }
+    }
+    field.setCustomValidity(message);
+    feedback(field,message);
+  }
+  for(const field of contactFields){
+    field.addEventListener('blur',()=>validateContact(field));
+    field.addEventListener('invalid',()=>validateContact(field));
+    field.addEventListener('input',()=>{
+      if(field.hasAttribute('aria-invalid'))validateContact(field);
+    });
+  }
+  form.addEventListener('submit',()=>{
+    for(const field of contactFields)validateContact(field);
+  },true);
+  form.addEventListener('reset',()=>{
+    for(const field of contactFields){field.setCustomValidity('');feedback(field,'')}
+  });
   form.addEventListener('formdata',e=>{
     e.formData.set('units',unit.value);e.formData.set('team',team.value);
     const selected=i=>steps[i].querySelector('[data-answer][aria-pressed=true]').dataset.answer;

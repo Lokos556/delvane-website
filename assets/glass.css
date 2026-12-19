@@ -1,4 +1,5 @@
 @font-face{font-family:Inter;src:url(vendor/inter/Inter-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(vendor/inter/inter-latin-hu.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0020-00FF,U+0150-0153,U+0170-0171,U+0178,U+0300-030B,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2713,U+FEFF,U+FFFD}
 html:root{color-scheme:only light;--paper:#f0f5ef;--mist:#e1ece0;--ink:#112f26;--acid:#e7fb82;--line:#17392521;--leaf:#245543;--dim:#51665a;--rim:inset 0 1px 2px #fff,inset 0 -1px 1px #0f352012,0 6px 24px #173a2609;--glass:#ffffff8c;--soft:blur(22px) saturate(145%)}
 html body[data-page]{font-family:Inter,Arial,sans-serif;background:var(--paper);color:var(--ink);letter-spacing:-.026em}
 h1,h2,h3{letter-spacing:-.052em;line-height:1.07;font-weight:510}

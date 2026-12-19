@@ -158,14 +158,30 @@ html[lang=en] .opening .app-day img{margin-top:-41cqw}
 .pair .handset{width:46%;padding:clamp(6px,.51vw,10px)}
 .pair .handset+div{margin-top:17%}
 .pricing{display:block;background:linear-gradient(160deg,#d8e9da,#daead9 22%,#e5f1cf 78%,#e7f2ce);border-radius:var(--round);padding:clamp(25px,5.5vw,110px);scroll-margin-top:100px}
-.quote{width:min(100%,850px);margin:auto;text-align:center;border-radius:clamp(26px,3vw,54px);box-shadow:var(--rim);background:#ffffffa6;backdrop-filter:var(--soft);padding:clamp(20px,3.8vw,58px)}
+.quote{overflow-anchor:none;scroll-margin-top:88px;width:min(100%,850px);margin:auto;text-align:center;border-radius:clamp(26px,3vw,54px);box-shadow:var(--rim);background:#ffffffa6;backdrop-filter:var(--soft);padding:clamp(20px,3.8vw,58px)}
 .quote-bar{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;font-size:18px}
 .quote-bar span[data-progress]{text-align:right;font-size:15px}
 .quote-bar .action{justify-self:start}
 .quote .action:disabled{opacity:.3;cursor:default}
 .quote [data-prev]:disabled{visibility:hidden}
-.progress-track{margin:13px 0 38px;height:5px;border-radius:10px;overflow:hidden;background:#dbe4d9}
-.progress-track div{height:100%;background:#356743;border-radius:inherit;transition:width .26s}
+.progress-track{display:flex;list-style:none;padding:0;margin:13px 0 32px;font-size:clamp(12px,1.05vw,15px);font-weight:550;line-height:1.35}
+.progress-track li{flex:1;position:relative;color:#526655}
+.progress-track li+li:before{content:"";position:absolute;right:50%;top:10px;width:100%;height:2px;background:linear-gradient(to right,#316246 50%,#c4d5c7 50%) right/200% 100%}
+.progress-track li:is(.answered,[aria-current]):before{background-position:left}
+.progress-track li span{display:grid;place-items:center;position:relative;z-index:1;width:22px;height:22px;margin:0 auto 6px;border:2px solid #90ab97;border-radius:50%;background:#f2f8f2}
+.progress-track li[aria-current]{color:#102820;font-weight:700}
+.progress-track li[aria-current] span{border-color:#214d38;background:#d7ec69;box-shadow:0 0 0 4px #31624618}
+.progress-track li[aria-current] span:after{content:"";border-radius:50%;width:7px;height:7px;background:#214d38}
+.progress-track .answered span{background:#285841;border-color:#285841}
+.progress-track .answered span:after{content:"";width:9px;height:5px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+@media(prefers-reduced-motion:no-preference){
+ .progress-track li+li:before{transition:background-position .22s ease-out}
+ .progress-track li[aria-current] span{animation:mark-step .24s ease-out}
+ @keyframes mark-step{from{transform:scale(.85)}65%{transform:scale(1.12)}}
+}
+.quote .field-error:not(:empty){display:block;font-size:14px;line-height:1.4;color:#8a3026;margin:6px auto 0}
+#demo-form label input[aria-invalid],.quote .counter input[aria-invalid]{box-shadow:0 0 0 2px #a94236;border-radius:12px}
+@media(max-width:375px){.progress-track{font-size:11px;letter-spacing:-.02em}}
 .question{min-height:275px}
 #pricing h2{font-size:clamp(30px,3.33vw,55px);margin:0 auto 34px}
 .answers,.presets,.counter,.summary-list{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}

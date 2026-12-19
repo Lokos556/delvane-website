@@ -31,11 +31,20 @@
     const landscape=all('.estate-photo image[data-src]');
     if(landscape.length){
       const cover=new Image();
-      cover.src=landscape[0].dataset.src;
-      cover.decode().then(()=>landscape.forEach(node=>{
-        node.setAttribute('href',cover.src);
+      // The SVG uses "slice", so the source must also cover the portrait height.
+      const box=landscape[0].ownerSVGElement;
+      const slot=Math.ceil(Math.max(box.clientWidth,box.clientHeight*1197/786));
+      cover.sizes=slot+'px';
+      cover.srcset=landscape[0].dataset.avif;
+      const install=()=>landscape.forEach(node=>{
+        node.setAttribute('href',cover.currentSrc);
         node.removeAttribute('data-src');
-      })).catch(()=>{});
+      });
+      cover.decode().then(install,()=>{
+        cover.removeAttribute('srcset');
+        cover.src=landscape[0].dataset.src;
+        cover.decode().then(install).catch(()=>{});
+      });
     }
     const images=all('.pocket-capture');
     if(still.matches){images[0].loading='eager';loading=false;return}

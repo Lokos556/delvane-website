@@ -28,6 +28,18 @@ for(const route of routes){
   const image='/assets/brand/delvane-'+lang+'.jpg';
   for(const token of ['property="og:url" content="'+site+route+'"','property="og:image" content="'+site+image+'"','name="twitter:image" content="'+site+image+'"','href="/assets/brand/favicon.svg"'])assert(html.includes(token),token);
   for(const asset of [image.slice(1),'assets/vendor/echarts/pie-6.1.0.min.js','assets/vendor/inter/Inter-Variable.woff2','assets/fallingwater.webp','assets/fallingwater-thumb.webp','assets/fallingwater-landscape.webp'])assert(fs.statSync(path.join(__dirname,'..',asset)).size>0);
+  // Check localized hero preloads and every responsive source, including the SVG footer.
+  const preloads=[...html.matchAll(/<link rel="preload" href="\/(assets\/[^"]+)"/g)].map(m=>m[1]);
+  assert(preloads.includes('assets/vendor/inter/inter-latin-hu.woff2'));
+  assert.deepEqual(preloads.filter(p=>p.endsWith('.webp')),primary==='/'?['assets/app-screens/light-today-'+lang+'.webp']:[]);
+  const variants=new Set([...html.matchAll(/assets\/[a-z0-9-]+\.avif/g)].map(m=>m[0]));
+  assert(variants.has('assets/fallingwater-landscape.avif'));
+  if(primary==='/'){
+    for(const layer of ['wisps','billows','horizon']){
+      for(const size of ['','-1080'])assert(variants.has('assets/sky-'+layer+size+'.avif'));
+    }
+  }
+  for(const asset of [...variants,...preloads])assert(fs.statSync(path.join(__dirname,'..',asset)).size>0);
   assert(html.includes('href="/about'+(lang==='en'?'-en':'')+'"'));
   assert.equal(graph.find(o=>o['@type']==='SoftwareApplication').name,'Delvane Business');
   if(!['/booking','/check-in','/privacy'].includes(primary))assert(html.replace(/<[^>]+>/g,'').includes('Delvane Autopilot'));
