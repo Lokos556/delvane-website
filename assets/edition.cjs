@@ -65,12 +65,12 @@ module.exports = function renderPage(page,en,rev,localPhoto){
   const shortcuts=sections.filter(([id])=>['features','roi','tour','faq'].includes(id));
   const group=(title,items)=>`<div class="drawer-group">
     <p>${title}</p>
-    <ul>${items.map(([id,label])=>`<li><a class="way-link" data-page-link="${id}" href="${path(id)}"${id===page?' aria-current="page"':''}>${icon(symbols[id])}<span class="way-title">${label}</span></a></li>`).join('')}</ul>
+    <ul>${items.map(([id,label])=>`<li><a class="way-link" data-page-link="${id}" href="${path(id)}"${id===page?' aria-current="page"':''}><span class="way-title">${label}</span>${icon(symbols[id])}</a></li>`).join('')}</ul>
   </div>`;
   const triggerIcon='<span class="menu-sign" aria-hidden="true"><i></i><i></i></span>';
   const toggle=(close=false)=>button('heron',close?triggerIcon:t('Menü','Menu')+triggerIcon,
     close?`id="menu-close" aria-label="${t('Bezárás','Close')}" autofocus`:'id="menu-toggle" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"');
-  return `<header class="mast">${brand(false)}<nav class="mast-nav" aria-label="${navigationName}">${menu}</nav><div class="mast-end">${lang}${toggle()}</div></header>
+  return `<header class="mast">${brand(false)}<nav class="mast-nav" aria-label="${navigationName}">${menu}</nav><div class="mast-end">${toggle()}</div></header>
   <dialog class="nav-drawer" id="site-menu" aria-label="${navigationName}">
     <div class="drawer-paper">
       <div class="drawer-head"><span class="drawer-wordmark" aria-hidden="true">${darkLockup}</span>${toggle(true)}</div>
@@ -78,10 +78,7 @@ module.exports = function renderPage(page,en,rev,localPhoto){
         ${group(t('Főmenü','Main menu'),destinations.map(id=>[id,nav[id]]))}
         ${group('Delvane Business',shortcuts)}
       </nav>
-      <div class="drawer-foot">
-        ${ctl('heron',icon('mail')+t('Kapcsolat','Contact'),'href="mailto:hello@delvane.app"')}
-        ${language(icon('globe'))}
-      </div>
+      <div class="drawer-foot">${language(icon('globe'))}</div>
     </div>
   </dialog>
   <noscript><nav class="menu-fallback" aria-label="${navigationName}">${menu}${lang}</nav></noscript>`;
