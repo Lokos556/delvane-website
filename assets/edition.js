@@ -77,38 +77,62 @@
   const dialog=document.getElementById('site-menu');
   const closeButton=document.getElementById('menu-close');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  let closingTimer;
+  const rows=[...dialog.querySelectorAll('.drawer-head,.drawer-group p,.drawer-group li,.drawer-foot')];
+  let motion=[],destination;
+  function resetMotion(){
+    motion.forEach(animation=>animation.cancel());
+    motion=[];
+    dialog.style.removeProperty('--fade-delay');
+  }
   function finish(){
-    clearTimeout(closingTimer);
+    resetMotion();
     dialog.classList.remove('is-open');
     if(dialog.open)dialog.close();
     document.documentElement.classList.remove('drawer-open');
     trigger.setAttribute('aria-expanded','false');
+    const link=destination;
+    destination=null;
+    if(link)link.click();
   }
   function open(){
-    clearTimeout(closingTimer);
+    destination=null;
     if(!dialog.open){
       dialog.showModal();
       document.documentElement.classList.add('drawer-open');
-      // Establish the slide's starting position before changing the end position.
-      dialog.getBoundingClientRect();
+      dialog.scrollTop=0;
+      const distance=dialog.offsetWidth;
+      if(!reducedMotion.matches&&dialog.animate){
+        // Equal timelines let every row retrace its path even on an early reversal.
+        const step=36;
+        motion=rows.map((row,i)=>row.animate(
+          [{transform:'translateX('+distance+'px)'},{transform:'none'}],
+          {duration:360,delay:i*step,endDelay:(rows.length-1-i)*step,
+           easing:'cubic-bezier(.4,0,.22,1)',fill:'both'}
+        ));
+      }
+    }else if(!dialog.classList.contains('is-open')){
+      motion.forEach(animation=>animation.reverse());
     }
     dialog.classList.add('is-open');
     trigger.setAttribute('aria-expanded','true');
     closeButton.focus({preventScroll:true});
   }
-  function close(){
+  function close(link){
     if(!dialog.open||!dialog.classList.contains('is-open'))return;
+    destination=link;
+    const elapsed=motion[0]?.currentTime;
+    if(!elapsed||reducedMotion.matches){finish();return}
+    dialog.style.setProperty('--fade-delay',Math.max(0,elapsed-260)+'ms');
     dialog.classList.remove('is-open');
-    if(reducedMotion.matches)finish();
-    else closingTimer=window.setTimeout(finish,parseFloat(getComputedStyle(dialog).transitionDuration)*1000+80);
+    const closing=motion;
+    closing.forEach(animation=>animation.reverse());
+    Promise.all(closing.map(animation=>animation.finished)).then(()=>{
+      if(motion===closing&&!dialog.classList.contains('is-open'))finish();
+    },()=>{}); // Cancelling on a motion preference change rejects finished.
   }
   function toggle(){if(dialog.classList.contains('is-open'))close();else open()}
   trigger.addEventListener('click',open);
   closeButton.addEventListener('click',toggle);
-  dialog.addEventListener('transitionend',event=>{
-    if(event.target===dialog&&!event.pseudoElement&&event.propertyName==='transform'&&!dialog.classList.contains('is-open'))finish();
-  });
   dialog.addEventListener('cancel',event=>{event.preventDefault();close()});
   let startedOutside=false;
   function outside(event){
@@ -125,10 +149,18 @@
     if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
   });
-  reducedMotion.addEventListener('change',()=>{if(dialog.open&&!dialog.classList.contains('is-open'))finish()});
-  window.addEventListener('pagehide',finish);
+  reducedMotion.addEventListener('change',()=>{
+    if(!reducedMotion.matches||!dialog.open)return;
+    if(dialog.classList.contains('is-open'))resetMotion();
+    else finish();
+  });
+  window.addEventListener('pagehide',()=>{destination=null;finish()});
   dialog.addEventListener('click',event=>{
-    if(event.target.closest('a[href]'))finish();
+    const link=event.target.closest('a[href]');
+    if(!dialog.open||!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    if(!motion.length){finish();return}
+    event.preventDefault();
+    close(link);
   });
   })();
   // The page links and the section rail measure the same point in the viewport.

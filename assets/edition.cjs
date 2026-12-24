@@ -65,7 +65,7 @@ module.exports = function renderPage(page,en,rev,localPhoto){
   const shortcuts=sections.filter(([id])=>['features','roi','tour','faq'].includes(id));
   const group=(title,items)=>`<div class="drawer-group">
     <p>${title}</p>
-    <ul>${items.map(([id,label])=>`<li><a class="way-link" data-page-link="${id}" href="${path(id)}"${id===page?' aria-current="page"':''}><span class="way-title">${label}</span>${icon(symbols[id])}</a></li>`).join('')}</ul>
+    <ul>${items.map(([id,label])=>`<li><a class="way-link" data-page-link="${id}" href="${path(id)}"${id===page?' aria-current="page"':''}>${icon(symbols[id])}<span class="way-title">${label}</span></a></li>`).join('')}</ul>
   </div>`;
   const triggerIcon='<span class="menu-sign" aria-hidden="true"><i></i><i></i></span>';
   const toggle=(close=false)=>button('heron',close?triggerIcon:t('Menü','Menu')+triggerIcon,
