@@ -46,7 +46,8 @@ module.exports = function renderPage(page,en,rev,localPhoto){
   const link=(kind,label,p)=>ctl(kind,label,`href="${path(p)}"`);
   const button=(kind,label,attr)=>ctl(kind,label,`type="button" ${attr}`,'button');
   const brand = dark => `<a class="brand" href="${path('index')}" aria-label="Delvane">${dark ? darkLockup : lightLockup}</a>`;
-  const lang=ctl('heron',en?'HU':'EN',`href="${path(page,!en)}" hreflang="${en?'hu':'en'}" lang="${en?'hu':'en'}" aria-label="${en?'Magyar':'English'}"`);
+  const language=(prefix='')=>ctl('heron',prefix+(en?'HU':'EN'),`href="${path(page,!en)}" hreflang="${en?'hu':'en'}" lang="${en?'hu':'en'}" aria-label="${en?'Magyar':'English'}"`);
+  const lang=language();
   const destinations=['index','live','pricing'];
   const sections=[
     ['top',nav.index],['burden',t('Egy este','One evening')],['autopilot','Autopilot'],['features',nav.features],
@@ -60,20 +61,27 @@ module.exports = function renderPage(page,en,rev,localPhoto){
   function renderNavigation(){
   const navigationName=t('Főmenü','Main navigation');
 
-  const door='<svg class="way-door" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path class="frame" d="M3 27h24V3"/><path class="swing" d="M3 27A24 24 0 0 1 27 3"/><path class="leaf" d="M27 27H3"/></svg>';
-  const links=destinations.map(id=>{
-    const label=nav[id];
-    return `<li><a class="way-link" data-page-link="${id}" href="${path(id)}"${id===page?' aria-current="page"':''}>${door}<span class="way-mask"><span class="way-title">${label}</span></span></a></li>`;
-  }).join('');
+  const symbols={index:'home',live:'screen',pricing:'price',features:'layers',roi:'time',tour:'play',faq:'help'};
+  const shortcuts=sections.filter(([id])=>['features','roi','tour','faq'].includes(id));
+  const group=(title,items)=>`<div class="drawer-group">
+    <p>${title}</p>
+    <ul>${items.map(([id,label])=>`<li><a class="way-link" data-page-link="${id}" href="${path(id)}"${id===page?' aria-current="page"':''}>${icon(symbols[id])}<span class="way-title">${label}</span></a></li>`).join('')}</ul>
+  </div>`;
   const triggerIcon='<span class="menu-sign" aria-hidden="true"><i></i><i></i></span>';
-  const toggle=(close=false)=>button('heron',`<span>${close?t('Bezárás','Close'):t('Menü','Menu')}</span>${triggerIcon}`,
-    close?'id="menu-close" autofocus':'id="menu-toggle" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"');
+  const toggle=(close=false)=>button('heron',close?triggerIcon:t('Menü','Menu')+triggerIcon,
+    close?`id="menu-close" aria-label="${t('Bezárás','Close')}" autofocus`:'id="menu-toggle" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"');
   return `<header class="mast">${brand(false)}<nav class="mast-nav" aria-label="${navigationName}">${menu}</nav><div class="mast-end">${lang}${toggle()}</div></header>
   <dialog class="nav-drawer" id="site-menu" aria-label="${navigationName}">
     <div class="drawer-paper">
-      <div class="drawer-head"><span class="drawer-wordmark" aria-hidden="true">${lightLockup}</span>${toggle(true)}</div>
-      <nav id="navlinks" aria-label="${navigationName}"><ul>${links}</ul></nav>
-      <div class="drawer-foot">${lang}</div>
+      <div class="drawer-head"><span class="drawer-wordmark" aria-hidden="true">${darkLockup}</span>${toggle(true)}</div>
+      <nav id="navlinks" aria-label="${navigationName}">
+        ${group(t('Főmenü','Main menu'),destinations.map(id=>[id,nav[id]]))}
+        ${group('Delvane Business',shortcuts)}
+      </nav>
+      <div class="drawer-foot">
+        ${ctl('heron',icon('mail')+t('Kapcsolat','Contact'),'href="mailto:hello@delvane.app"')}
+        ${language(icon('globe'))}
+      </div>
     </div>
   </dialog>
   <noscript><nav class="menu-fallback" aria-label="${navigationName}">${menu}${lang}</nav></noscript>`;

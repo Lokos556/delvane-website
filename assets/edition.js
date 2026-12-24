@@ -133,6 +133,8 @@
   })();
   // The page links and the section rail measure the same point in the viewport.
   const mast=q('.mast'),rail=q('.rail'),menu=all('a[data-page-link]'),stops=all('[data-section]').map(link=>({link,target:document.getElementById(link.dataset.section)}));
+  const drawerLinks=new Set(all('#navlinks [data-page-link]'));
+  const drawerSections=new Set([...drawerLinks].map(link=>link.dataset.pageLink));
   const touch=matchMedia('(hover:none), (pointer:coarse)');
   let last=0,frame=0,active,timeout,navigating;
   function showRail(show){
@@ -164,9 +166,11 @@
       if(target.id===id)link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
     }
+    const mainId=id==='pricing'?'pricing':'index';
+    const drawerId=drawerSections.has(id)?id:'index';
     for(const link of menu){
-      const on=link.dataset.pageLink===(id==='pricing'?'pricing':'index');
-      if(on)link.setAttribute('aria-current',id==='pricing'?'location':'page');
+      const on=link.dataset.pageLink===(drawerLinks.has(link)?drawerId:mainId);
+      if(on)link.setAttribute('aria-current',link.dataset.pageLink==='index'?'page':'location');
       else link.removeAttribute('aria-current');
     }
   }

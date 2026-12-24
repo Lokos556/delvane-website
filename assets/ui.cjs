@@ -1,6 +1,9 @@
 'use strict';
 // Delvane's line icons share a 24-unit grid. Text or an accessible name lives on the control.
 const paths={
+  screen:'M4 4h16a1 1 0 0 1 1 1v12H3V5a1 1 0 0 1 1-1ZM2 20h20M10 8l4 2.5L10 13Z',
+  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c5 5 5 15 0 20C7 17 7 7 12 2Z',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4.5 2.6C12 12.5 12 13 12 14M12 17h.01',
   home:'M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z',
   building:'M3 21h18M5 21V4h10v17m0-12h5v12M8 8h1m2 0h1m-4 4h1m2 0h1m-4 4h1m2 0h1',
   key:'M14 12a5.5 5.5 0 1 0-2-2l-9 9v2h4v-3h3v-2Z M17 7h.1',
