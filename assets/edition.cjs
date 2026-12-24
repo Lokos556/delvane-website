@@ -61,8 +61,7 @@ module.exports = function renderPage(page,en,rev,localPhoto){
   function renderNavigation(){
   const navigationName=t('Főmenü','Main navigation');
 
-  const symbols={index:'home',live:'screen',pricing:'price',features:'layers',roi:'time',tour:'play',faq:'help'};
-  const shortcuts=sections.filter(([id])=>['features','roi','tour','faq'].includes(id));
+  const symbols={index:'home',live:'screen',pricing:'price'};
   const group=(title,items)=>`<div class="drawer-group">
     <p>${title}</p>
     <ul>${items.map(([id,label])=>`<li><a class="way-link" data-page-link="${id}" href="${path(id)}"${id===page?' aria-current="page"':''}>${icon(symbols[id])}<span class="way-title">${label}</span></a></li>`).join('')}</ul>
@@ -76,7 +75,6 @@ module.exports = function renderPage(page,en,rev,localPhoto){
       <div class="drawer-head"><span class="drawer-wordmark" aria-hidden="true">${darkLockup}</span>${toggle(true)}</div>
       <nav id="navlinks" aria-label="${navigationName}">
         ${group(t('Főmenü','Main menu'),destinations.map(id=>[id,nav[id]]))}
-        ${group('Delvane Business',shortcuts)}
       </nav>
       <div class="drawer-foot">${language(icon('globe'))}</div>
     </div>
