@@ -5,6 +5,20 @@ const readMark = name => fs.readFileSync(path.join(__dirname, 'brand', name + '.
 const mark = readMark('doorleaf-symbol');
 const lightLockup = readMark('doorleaf-horizontal');
 const darkLockup = readMark('doorleaf-horizontal-reverse');
+// Ship the link layout with the menu markup so a cached stylesheet cannot misalign the rows.
+const drawerLayout = `
+#navlinks{align-self:flex-end;width:min(100%,180px);text-align:left}
+.drawer-group p{margin:0 0 8px;color:#c3cec9;font-size:16px;font-weight:500;letter-spacing:0}
+.drawer-group ul{margin:0;padding:0;list-style:none}
+.way-link{
+  position:relative;display:flex;align-items:center;justify-content:flex-start;gap:var(--gutter);min-height:var(--row);
+  padding:8px;
+  margin-inline:-8px;border-radius:12px;font-size:clamp(18px,4.9vw,21px);line-height:1.3;
+  font-weight:400;letter-spacing:0;transition:background .16s ease;
+}
+.way-link .line-icon{width:var(--icon);height:var(--icon);stroke-width:1.7}
+.way-link[aria-current]::before{content:"";position:absolute;left:-12px;width:8px;height:8px;border-radius:50%;background:var(--acid)}
+`;
 
 module.exports = function renderPage(page,en,rev,localPhoto){
   const t=(hu,eng)=>en?eng:hu;
@@ -150,5 +164,6 @@ ${page==='live'?'<script defer src="assets/vendor/animejs/anime.umd.min.js"></sc
     <script defer src="assets/edition.js?v=${rev}"></script>
 ${page==='index'?'<script defer src="assets/stay-tour.js?v='+rev+'"></script>':''}
 ${entry?'':'<script defer src="assets/'+(page==='index'?'home':'live')+'.js?v='+rev+'"></script>'}
+    <style>${drawerLayout}</style>
     </head><body data-page="${page}">${defs}<a href="#main" class="skiplink">${t('Ugrás a tartalomra','Skip to content')}</a>${header}${highlight(content.replace('<main ', '<main tabindex="-1" ')+footer)}</body></html>`;
 }

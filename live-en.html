@@ -16,13 +16,26 @@
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-192.png"><link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" sizes="any"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/vendor/inter/inter-latin-hu.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="assets/edition.css?v=4cde173a6676"><link rel="stylesheet" href="assets/glass.css?v=4cde173a6676">
-    <link rel="stylesheet" href="assets/live.css?v=4cde173a6676">
-    <script src="assets/edition-boot.js?v=4cde173a6676"></script>
+  <link rel="stylesheet" href="assets/edition.css?v=2153eb788587"><link rel="stylesheet" href="assets/glass.css?v=2153eb788587">
+    <link rel="stylesheet" href="assets/live.css?v=2153eb788587">
+    <script src="assets/edition-boot.js?v=2153eb788587"></script>
 <script defer src="assets/vendor/animejs/anime.umd.min.js"></script>
-    <script defer src="assets/edition.js?v=4cde173a6676"></script>
+    <script defer src="assets/edition.js?v=2153eb788587"></script>
 
-<script defer src="assets/live.js?v=4cde173a6676"></script>
+<script defer src="assets/live.js?v=2153eb788587"></script>
+    <style>
+#navlinks{align-self:flex-end;width:min(100%,180px);text-align:left}
+.drawer-group p{margin:0 0 8px;color:#c3cec9;font-size:16px;font-weight:500;letter-spacing:0}
+.drawer-group ul{margin:0;padding:0;list-style:none}
+.way-link{
+  position:relative;display:flex;align-items:center;justify-content:flex-start;gap:var(--gutter);min-height:var(--row);
+  padding:8px;
+  margin-inline:-8px;border-radius:12px;font-size:clamp(18px,4.9vw,21px);line-height:1.3;
+  font-weight:400;letter-spacing:0;transition:background .16s ease;
+}
+.way-link .line-icon{width:var(--icon);height:var(--icon);stroke-width:1.7}
+.way-link[aria-current]::before{content:"";position:absolute;left:-12px;width:8px;height:8px;border-radius:50%;background:var(--acid)}
+</style>
     </head><body data-page="live"><svg class="defs" aria-hidden="true" width="0" height="0"><defs><filter id="merge"><feGaussianBlur in="SourceGraphic" stdDeviation="3"/><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"/></filter><filter id="glass-edge"><feTurbulence type="fractalNoise" baseFrequency=".045 .12" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs></svg><a href="#main" class="skiplink">Skip to content</a><header class="mast"><a class="brand" href="/index-en" aria-label="Delvane"><svg xmlns="http://www.w3.org/2000/svg" viewBox="25 24 1000 210" aria-hidden="true"><g fill="#102820"><path d="M29 29H124C184 29 226 70 226 127S184 225 124 225H107V182H124C159 182 182 160 182 127S159 72 124 72H83V197L29 228Z"/></g><g fill="#102820" transform="translate(268 49) scale(1.53)"><path transform="translate(0 0)" fill-rule="evenodd" d="M0 0H34C63 0 81 19 81 50S62 100 34 100H0ZM18 16V84H34C52 84 63 72 63 50S52 16 34 16Z"/><path transform="translate(88 0)" fill-rule="evenodd" d="M69 68H17C19 81 26 88 38 88C48 88 54 84 59 77L70 86C63 97 52 102 37 102C14 102 0 87 0 64S15 25 36 25C57 25 70 40 70 62Q70 65 69 68ZM17 55H53C51 45 46 39 36 39S20 45 17 55Z"/><path transform="translate(167 0)" fill-rule="evenodd" d="M0 0H17V92L0 102Z"/><path transform="translate(192 0)" fill-rule="evenodd" d="M0 27H18L36 81L54 27H72L45 100H27Z"/><path transform="translate(266 0)" fill-rule="evenodd" d="M4 43C10 31 22 25 37 25C57 25 68 36 68 55V100H52V90C47 98 38 102 28 102C11 102 0 93 0 79C0 64 12 56 30 54L51 52V51C51 43 46 39 37 39C29 39 23 42 19 49ZM51 64L33 66C22 67 17 71 17 78C17 84 22 88 30 88C42 88 51 80 51 70Z"/><path transform="translate(344 0)" fill-rule="evenodd" d="M0 27H16V38C21 29 30 25 40 25C58 25 68 37 68 56V100H51V59C51 46 46 40 36 40C25 40 17 49 17 61V100H0Z"/><path transform="translate(422 0)" fill-rule="evenodd" d="M69 68H17C19 81 26 88 38 88C48 88 54 84 59 77L70 86C63 97 52 102 37 102C14 102 0 87 0 64S15 25 36 25C57 25 70 40 70 62Q70 65 69 68ZM17 55H53C51 45 46 39 36 39S20 45 17 55Z"/></g></svg></a><nav class="mast-nav" aria-label="Main navigation"><a data-page-link="index" href="/index-en">Home</a><a data-page-link="live" href="/live-en" aria-current="page">Live demo</a><a data-page-link="pricing" href="/index-en#pricing">Pricing</a></nav><div class="mast-end"><button class="action heron" data-button="heron" type="button" id="menu-toggle" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><span class="fluid" aria-hidden="true"><i></i><i></i></span><span class="act-label">Menu<span class="menu-sign" aria-hidden="true"><i></i><i></i></span></span><span class="act-glyph" aria-hidden="true"><i></i></span></button></div></header>
   <dialog class="nav-drawer" id="site-menu" aria-label="Main navigation">
     <div class="drawer-paper">
